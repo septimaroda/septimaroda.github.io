@@ -2,7 +2,7 @@
 
 Juego y escuela de capoeira en 3D para el celular, en español y portugués, con personajes inspirados en la gente de la Séptima Roda (Región del Maule, Chile).
 
-**Jugar:** https://marcomarchant83-ux.github.io/septimaroda/
+**Jugar:** https://septimaroda.github.io/
 
 - Un jugador, en seis comunas del Maule, o en línea con quien esté en la sala, sin cuenta.
 - La sala usa relés públicos del protocolo Nostr para que los teléfonos se encuentren y WebRTC para la partida. No se guarda nada.
