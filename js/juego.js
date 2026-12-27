@@ -14,7 +14,7 @@ const CAIDAS={tirab:{d:1.75},sentada:{d:1.55},volta:{d:1.60}},SUAVE=new Set(['au
  GIRAN=new Set(['moinho','piaocab','relogio']),COLOR=g=>SALTOS[g]&&(!SUAVE.has(g)||GIRAN.has(g))||g==='arco';
 /* cada roda: su toque, su pulso, su gente (en el orden en que entra) y qué golpes trae */
 const RUTA=[
- {k:'li',n:'Linares',t:'angola',v:'b',g:['frente','bencao','rasteira','martelo'],r:[3,3,4],dur:.90,seg:0,q:[['rosinha','mohicano','pompinha','cabelinho','pigmeo'],['acaraje','monark','robert'],['jair']]},
+ {k:'li',n:'Linares',t:'angola',v:'b',g:['frente','bencao','rasteira','martelo'],r:[3,3,4],dur:.90,seg:0,q:[['rosinha','mohicano','pompinha','bailarina','cabelinho','pigmeo'],['acaraje','monark','robert'],['jair']]},
  {k:'ta',n:'Talca',t:'pequeno',v:'c',g:['frente','queixada','bencao','martelo'],r:[3,4,4],dur:.96,seg:0,q:[['fierro','hammer','baguira','dragao'],['cesar','baguira','hammer','dragao'],['formiga']]},
  {k:'co',n:'Constitución',t:'grande',v:'d',g:['martelo','queixada','bencao','rasteira','gancho','rodado'],r:[4,4,5],dur:1.04,seg:.12,q:[['tamiris','jucy','vale','maiguel'],['ariel','xevy','evelyn','anjo','malandro'],['juarez','dadinho','mironga']]},
  {k:'sj',n:'San Javier',t:'angola',v:'e',g:['queixada','chapa','rasteira','armada','gancho','rodado','frente'],r:[4,5,5],dur:1.12,seg:.25,q:[['onca'],['cicatriz','robinho','rasta','muzimba'],['moica','binho','remo']]},
