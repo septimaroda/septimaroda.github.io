@@ -1,2 +1,16 @@
-# septimaroda
-Séptima Roda, el juego de capoeira
+# Séptima Roda, el juego
+
+Juego y escuela de capoeira en 3D para el celular, en español y portugués, con personajes inspirados en la gente de la Séptima Roda (Región del Maule, Chile).
+
+**Jugar:** https://marcomarchant83-ux.github.io/septimaroda/
+
+- Un jugador, en seis comunas del Maule, o en línea con quien esté en la sala, sin cuenta.
+- La sala usa relés públicos del protocolo Nostr para que los teléfonos se encuentren y WebRTC para la partida. No se guarda nada.
+
+## Créditos
+
+- Berimbau y pandeiro: Paulo Gonçalves (Freesound), CC BY 4.0, adaptados.
+- Espíritus: dibujos propios y siluetas de Lorc, Delapouite y otros de [game-icons.net](https://game-icons.net), CC BY 3.0, modificadas.
+- Cuerpos: base anatómica de [MakeHuman](http://www.makehumancommunity.org), CC0.
+- Programas: three.js, @noble/curves y @noble/hashes, licencia MIT.
+- Los personajes son dibujos inspirados en personas reales; las caras son inventadas.
