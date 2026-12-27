@@ -7,7 +7,7 @@ const GB=['frente','queixada','armada','bencao','martelo','compasso','rasteira',
  GA=['frente','compasso','rasteira','bencao','costas','tesoura'],FA=['aufe','role','rins','banan'],ANG=[...GA,...FA],
  PREG=['martelo','armada','rasteira','rodado','compasso','gancho','queixada','solta','chapa','frente','bencao','arco','tesoura','costas'],
  PREF=['mortal','raiz','parafuso','dupla','seca','sdobrado','mariposa','batido','lua','macaco','bandeira','semmao','helico','piao','pirueta','macalat','piaocab','relogio','moinho','aucostas','au','banan','rins','troca','role','aufe'];
-const RANGO={n:1,N:1,a:2,s:2,v:2,t:2,d:3,D:3,e:3,o:4,f:4,i:5,I:5,p:6,P:6,c:7,m:8},BASE_N=[,[5,3],[6,5],[7,6],[8,8],[9,10],[10,13],[12,16],[14,20]];
+const RANGO={n:1,N:1,a:2,s:2,v:2,t:2,d:3,D:3,e:3,o:4,f:4,i:5,I:5,w:5,p:6,P:6,c:7,m:8},BASE_N=[,[5,3],[6,5],[7,6],[8,8],[9,10],[10,13],[12,16],[14,20]];
 const esGolpe=g=>!!GOLPES[g],rango=k=>{const g=quienEs(k);return g&&g.g?RANGO[g.g]:1},maestria=k=>(rango(k)-1)/7;
 const esA=k=>{const g=quienEs(k);return!!(g&&g.e==='a')};
 /* con qué movimientos parte cada uno */
