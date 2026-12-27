@@ -30,16 +30,24 @@ function espejo(v){const o=v.slice(),c=(a,b,s)=>{for(let k=0;k<3;k++){o[a+k]=v[b
   o[36]=-v[38];o[37]=v[39];o[38]=-v[36];o[39]=v[37];c(0,0,X);for(const k of[3,6,9])c(k,k,R);return o}
 /* mezcla de poses; los giros completos se acercan antes de mezclar */
 function mezcla(a,b,t){if(t<=0)return a;if(t>=1)return b;const o=new Array(NV);for(let i=0;i<NV;i++)o[i]=a[i]+(b[i]-a[i])*t;return o}
-function acerca(v,r){const k=Math.round((r[3]-v[3])/360)*360;if(!k&&Math.abs(v[5]-r[5])<200)return v;const o=v.slice();o[3]+=k;o[36]+=k;o[38]+=k;o[5]+=Math.round((r[5]-v[5])/360)*360;return o}
-function ik(S,T,a,b,polo){let D=res(T,S),L=lar(D),u=esc(D,1/Math.max(L,1e-6));const mx=(a+b)*.9985,mn=Math.abs(a-b)+.02;if(L>mx){L=mx;T=sum(S,esc(u,L))}else if(L<mn){L=mn;T=sum(S,esc(u,L))}
-  const x=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(a*a-x*x,0));let p=res(polo,esc(u,pun(polo,u)));if(lar(p)<1e-4)p=cru(u,[0,0,1]);p=uni(p);return[sum(sum(S,esc(u,x)),esc(p,h)),T]}
-function articula(b,v,pos,yaw){const S=b.s,Rw=Ry(yaw),o=pos,W=i=>sum(o,mv(Rw,[v[i]*S,v[i+1]*S,v[i+2]*S])),D=i=>mv(Rw,[v[i],v[i+1],v[i+2]]),J={};
+function acerca(v,r){const q=i=>Math.round((r[i]-v[i])/360)*360,a=q(3),b=q(4),c=q(5);if(!a&&!b&&!c)return v;const o=v.slice();o[3]+=a;o[36]+=a;o[38]+=a;o[4]+=b;o[5]+=c;return o}
+/* codos y rodillas giran, no saltan: cada uno recuerda hacia dónde apuntaba, medido desde el tronco, y llega a lo nuevo con una velocidad posible */
+function sigueme(mem,k,R,dt){if(!mem)return null;return(p,u)=>{const t=tra(R),n=mv(t,p),a=mem[k];if(a&&dt>0&&dt<.2){const w=mv(t,u);let q=res(a,esc(w,pun(a,w)));const l=lar(q);if(l>.2){q=esc(q,1/l);const m=cru(w,q),d=Math.atan2(pun(n,m),pun(n,q)),z=lim(d*(1-Math.exp(-dt*26)),-15*dt,15*dt);if(Math.abs(d-z)>1e-4){const o=uni(sum(esc(q,Math.cos(z)),esc(m,Math.sin(z))));mem[k]=o;return mv(R,o)}}}mem[k]=n;return p}}
+function ik(S,T,a,b,polo,g){let D=res(T,S),L=lar(D),u=esc(D,1/Math.max(L,1e-6));const mx=(a+b)*.9985,mn=Math.abs(a-b)+.02;if(L>mx){L=mx;T=sum(S,esc(u,L))}else if(L<mn){L=mn;T=sum(S,esc(u,L))}
+  const x=(a*a-b*b+L*L)/(2*L),h=Math.sqrt(Math.max(a*a-x*x,0));let p=res(polo,esc(u,pun(polo,u)));if(lar(p)<1e-4)p=cru(u,[0,0,1]);p=uni(p);if(g)p=g(p,u);return[sum(sum(S,esc(u,x)),esc(p,h)),T]}
+/* la rodilla dobla hacia donde puede doblar: se mide cuánto rota la cadera respecto de su posición natural y, si la pose pide más de lo que da el cuerpo, vuelve de a poco */
+function rodilla(Rp,Hp,An,pk,lado){const t=tra(Rp),b=uni(mv(t,res(An,Hp))),q=uni(mv(t,pk)),k=1/Math.max(1-b[1],.05),n=uni([-b[0]*b[2]*k,b[2],1-b[2]*b[2]*k]),m=cru(b,n),x=pun(q,n),y=pun(q,m)*lado,l=Math.hypot(x,y),g=Math.atan2(y,x)/RAD,f=(g>=0?(g<=80?g:.8*(180-g)):(g>=-50?g:-50*(180+g)/130))*sua(.08,.70,l)*sua(.10,.55,lar(pk))*RAD;return mv(Rp,sum(esc(n,Math.cos(f)),esc(m,Math.sin(f)*lado)))}
+/* el codo: cuelga hacia atrás y un poco afuera. Cuando el brazo pasa por la línea de su propia guía manda esa posición natural, y así no salta de lado */
+function codo(Rc,Sh,Tg,pk,g){const t=tra(Rc),u=uni(mv(t,res(Tg,Sh))),q=uni(mv(t,pk)),l=pun(q,u),X=g*.28,Z=-.96,s=u[0]*X+u[2]*Z,k=1/Math.max(1-u[1],.05),o=sua(.45,.92,u[1]);let n=[X-u[0]*s*k,s,Z-u[2]*s*k];if(o>0){const f=uni(res([g,0,-.25],esc(u,g*u[0]-.25*u[2])));n=uni(sum(esc(n,1-o),esc(f,o)))}return mv(Rc,sum(res(q,esc(u,l)),esc(n,.20+1.1*sua(.35,.95,Math.abs(l)))))}
+/* la mano no atraviesa el hombro: si el camino pasa muy cerca, se va por delante */
+function mano(Rc,Sh,Tg,g,S){const r=lar(res(Tg,Sh)),d=.33*S-r;return d>0?sum(Tg,mv(Rc,[g*.62*d,-.42*d,.88*d])):Tg}
+function articula(b,v,pos,yaw,mem,dt){const S=b.s,Rw=Ry(yaw),o=pos,W=i=>sum(o,mv(Rw,[v[i]*S,v[i+1]*S,v[i+2]*S])),D=i=>mv(Rw,[v[i],v[i+1],v[i+2]]),J={},crudo=mem==='bind';if(crudo)mem=null;
   const Rp=mm(Rw,Reul(v,3)),Rc=mm(Rp,Reul(v,6)),Rh=mm(Rc,Reul(v,9)),P=W(0);
   const Wa=sum(P,mv(Rp,[0,.13*S,0])),C=sum(Wa,mv(Rc,[0,.20*S,0])),N=sum(C,mv(Rc,[0,.165*S,-.012*S])),H=sum(sum(N,mv(Rc,[0,.045*S,.006*S])),mv(Rh,[0,.095*b.hs,.012*b.hs]));
   Object.assign(J,{Rp,Rc,Rh,P,W:Wa,C,N,H});const sw=b.sw||(b.sex!=='f'||b.kid?.178:.161)*b.wd,hw=b.hw||.092*b.wd;
-  for(const[q,g]of[['L',1],['R',-1]]){const l=q==='L';let Sh=sum(C,mv(Rc,[g*sw,.105*S,-.008*S]));const Hp=sum(P,mv(Rp,[g*hw,-.03*S,0])),Tg=W(l?12:15),r=res(Tg,Sh),k=.56*S;
+  for(const[q,g]of[['L',1],['R',-1]]){const l=q==='L';let Sh=sum(C,mv(Rc,[g*sw,.105*S,-.008*S]));const Hp=sum(P,mv(Rp,[g*hw,-.03*S,0])),Tg=crudo?W(l?12:15):mano(Rc,Sh,W(l?12:15),g,S),r=res(Tg,Sh),k=.56*S;
     Sh=[Sh[0]+lim(r[0]/k,-1,1)*.028*S,Sh[1]+lim(r[1]/k,-1,1)*.028*S,Sh[2]+lim(r[2]/k,-1,1)*.028*S];
-    const[E,Wr]=ik(Sh,Tg,.285*S,.262*S,D(l?18:21)),pk=D(l?30:33),[Kn,An]=ik(Hp,W(l?24:27),.435*S,.425*S,pk);
+    const[E,Wr]=ik(Sh,Tg,.285*S,.262*S,crudo?D(l?18:21):codo(Rc,Sh,Tg,D(l?18:21),g),sigueme(mem,'E'+q,Rc,dt)),Tf=W(l?24:27),pk=crudo?D(l?30:33):rodilla(Rp,Hp,Tf,D(l?30:33),-g),[Kn,An]=ik(Hp,Tf,.435*S,.425*S,pk,sigueme(mem,'K'+q,Rp,dt));
     J['S'+q]=Sh;J['E'+q]=E;J['H'+q]=Wr;J['T'+q]=Hp;J['K'+q]=Kn;J['A'+q]=An;
     const ti=l?36:38,Rf=mm(mm(Rw,Ry(v[ti])),Rx(v[ti+1])),up=sua(.16,.42,(An[1]-o[1])/S);let fw=mv(Rf,[0,0,1]),dn=mv(Rf,[0,-1,0]);
     if(up>0){const sh=uni(res(An,Kn)),kp=uni(res(An,Hp));let fr=res(Kn,sum(Hp,esc(kp,pun(res(Kn,Hp),kp))));if(lar(fr)<=.015)fr=pk;fr=uni(res(fr,esc(sh,pun(fr,sh))));const f2=uni(sum(esc(fr,.8),esc(sh,.6))),d2=uni(res(esc(sh,.8),esc(fr,.6)));fw=uni(sum(esc(fw,1-up),esc(f2,up)));dn=uni(sum(esc(dn,1-up),esc(d2,up)));dn=uni(res(dn,esc(fw,pun(dn,fw))))}
@@ -56,4 +64,4 @@ function huesos(b,J,out,suelo){const B=b.bind,put=(i,q,a,p)=>{const m=qMat(q),k=
     const Dt=sig(Dp,res(B['K'+q],B['T'+q]),res(J['K'+q],J['T'+q])),Ds=sig(Dt,res(B['A'+q],B['K'+q]),res(J['A'+q],J['K'+q])),G=B['F'+q],Q=J['F'+q],Dg=qDe(mm(col3(cru(Q[1],Q[0]),Q[1],Q[0]),tra(col3(cru(G[1],G[0]),G[1],G[0]))));
     put(l,qMez(Dp,Dt,.5),B['T'+q],J['T'+q]);put(l+1,Dt,B['T'+q],J['T'+q]);put(l+2,qMez(Dt,Ds,.5),B['K'+q],J['K'+q]);put(l+3,Ds,B['K'+q],J['K'+q]);put(l+4,qMez(Ds,Dg,.5),B['A'+q],J['A'+q]);put(l+5,Dg,B['A'+q],J['A'+q])}
 }
-function preparaCuerpo(d){const b={s:d.s,hs:d.hs,wd:d.wd,sex:d.sex,kid:d.kid,sinC:d.cord===false};b.bind=articula(b,d.bind,[0,0,0],0);for(const[q,g]of[['L',-1],['R',1]]){const h=uni(res(b.bind['H'+q],b.bind['E'+q]));let n=mv(b.bind.Rc,[g,0,.2]);n=uni(res(n,esc(h,pun(n,h))));b.bind['M'+q]=col3(cru(h,n),h,n)}return b}
+function preparaCuerpo(d){const b={s:d.s,hs:d.hs,wd:d.wd,sex:d.sex,kid:d.kid,sinC:d.cord===false};b.bind=articula(b,d.bind,[0,0,0],0,'bind');for(const[q,g]of[['L',-1],['R',1]]){const h=uni(res(b.bind['H'+q],b.bind['E'+q]));let n=mv(b.bind.Rc,[g,0,.2]);n=uni(res(n,esc(h,pun(n,h))));b.bind['M'+q]=col3(cru(h,n),h,n)}return b}

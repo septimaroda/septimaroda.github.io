@@ -1,25 +1,25 @@
 'use strict';
 /* El repertorio de cada jugador: con qué parte según su grado, qué aprende al ganar, su truco especial y su don.
    El grado no cambia nunca dentro del juego: ese se lo entrega su mestre. Lo que crece son los movimientos y la práctica. */
-const GB=['frente','queixada','armada','bencao','martelo','compasso','rasteira','gancho','rodado','solta','chapa','costas','tesoura'],
- FB=['au','role','macaco','mortal','raiz','banan','sdobrado','batido','rins','semmao','piao','seca','aufe','dupla','mariposa','parafuso'],
+const GB=['frente','queixada','armada','bencao','martelo','compasso','rasteira','gancho','rodado','solta','chapa','costas','tesoura','arco'],
+ FB=['au','role','macaco','mortal','raiz','banan','sdobrado','batido','rins','semmao','macalat','piao','seca','aufe','aucostas','dupla','mariposa','troca','lua','parafuso','bandeira','moinho','relogio','helico','piaocab','pirueta'],
  /* el juego de Angola: bajo, con las manos en el suelo y sin mortales */
  GA=['frente','compasso','rasteira','bencao','costas','tesoura'],FA=['aufe','role','rins','banan'],ANG=[...GA,...FA],
- PREG=['martelo','armada','rasteira','rodado','compasso','gancho','queixada','solta','chapa','frente','bencao','tesoura','costas'],
- PREF=['mortal','raiz','parafuso','dupla','seca','sdobrado','mariposa','batido','macaco','semmao','piao','au','banan','rins','role','aufe'];
-const RANGO={v:2,t:2,d:3,e:3,o:4,f:4,i:5,I:5,p:6,P:6,c:7,m:8},BASE_N=[,[5,3],[6,4],[6,5],[7,6],[8,7],[9,9],[10,10],[12,12]];
+ PREG=['martelo','armada','rasteira','rodado','compasso','gancho','queixada','solta','chapa','frente','bencao','arco','tesoura','costas'],
+ PREF=['mortal','raiz','parafuso','dupla','seca','sdobrado','mariposa','batido','lua','macaco','bandeira','semmao','helico','piao','pirueta','macalat','piaocab','relogio','moinho','aucostas','au','banan','rins','troca','role','aufe'];
+const RANGO={n:1,N:1,v:2,t:2,d:3,e:3,o:4,f:4,i:5,I:5,p:6,P:6,c:7,m:8},BASE_N=[,[5,3],[6,5],[7,6],[8,8],[9,10],[10,13],[12,16],[14,20]];
 const esGolpe=g=>!!GOLPES[g],rango=k=>{const g=quienEs(k);return g&&g.g?RANGO[g.g]:1},maestria=k=>(rango(k)-1)/7;
 const esA=k=>{const g=quienEs(k);return!!(g&&g.e==='a')};
 /* con qué movimientos parte cada uno */
 function base(k){const[a,b]=BASE_N[rango(k)],o=(x,y)=>esA(k)?[...x,...y.filter(q=>!x.includes(q))]:y;return[...o(GA,GB).slice(0,a),...o(FA,FB).slice(0,b)]}
 const ficha=k=>{const P=G.per||(G.per={}),f=P[k]||(P[k]={});f.ap=f.ap||[];f.u=f.u||{};f.gan=f.gan||0;return f};
 const truco=k=>{const f=G.per&&G.per[k];return f&&f.esp||(quienEs(k)||{}).t||'macaco'},don=k=>(quienEs(k)||{}).h||'oido';
-function sabe(k){const s=new Set([...base(k),truco(k),...ficha(k).ap]);return[...GB,...FB].filter(m=>s.has(m))}
+function sabe(k){const s=new Set([...base(k),truco(k),...secuDe(k),...ficha(k).ap]);return[...GB,...FB].filter(m=>s.has(m))}
 const faltan=k=>{const s=sabe(k);return[...GB,...FB].filter(m=>!s.includes(m))};
 const orden=L=>[...L.filter(esGolpe),...L.filter(m=>!esGolpe(m))];
 /* los diez botones de tu turno: los que elegiste, o una mano armada según lo que sabe el jugador */
-function botonesDe(k,angola){if(angola)return ANG;const s=sabe(k),m=(ficha(k).mios||[]).filter(x=>s.includes(x));if(m.length>=4)return orden(m).slice(0,10);
-  const t=truco(k),arma=(P,n)=>{const L=P.filter(x=>s.includes(x)),r=L.slice(0,n);if(P.includes(t)&&!r.includes(t))r[Math.min(r.length,n)-1]=t;return r};const g=arma(PREG,5),f=arma(PREF,5);
+function botonesDe(k,angola){if(angola)return[...GA,...faDe(k)];const s=sabe(k),m=(ficha(k).mios||[]).filter(x=>s.includes(x));if(m.length>=4)return orden(m).slice(0,10);
+  /* primero su secuencia, después lo que le gusta a su manera de jugar */const t=truco(k),z=familia(k),q=secuDe(k),arma=(P,n,gu)=>{const L=[...new Set([...q.filter(x=>P.includes(x)),...gu,...P])].filter(x=>s.includes(x)&&P.includes(x)),r=L.slice(0,n);if(P.includes(t)&&!r.includes(t))r[Math.min(r.length,n)-1]=t;return r};const g=arma(PREG,5,GUSTA[z]),f=arma(PREF,5,GUSTAF[z]);
   for(const x of s)if(g.length+f.length<10&&!g.includes(x)&&!f.includes(x))(esGolpe(x)?g:f).push(x);return[...g,...f]}
 /* la práctica: cada movimiento hecho justo en el pulso cuenta; con diez, treinta y ochenta gana una marca y quita un poco más de vida */
 const MARCAS=[10,30,80],marcas=(k,g)=>{const n=ficha(k).u[g]||0;return MARCAS.filter(x=>n>=x).length};
@@ -34,11 +34,11 @@ const nomDon=k=>DON[don(k)][0][lg()];
 const MI={esp:false};
 function pideMios(){pintaMios();muestra('mios');$('#mios').scrollTop=0}
 function pintaMios(){const g=GENTE[G.jug],k=g.k,s=sabe(k),A=G.jue==='a',L=botonesDe(k,A),o=$('#mios'),f=ficha(k),fal=faltan(k).length;
-  o.querySelector('h2').textContent=T('mios');o.querySelector('.fic i').style.backgroundImage=`url(${fotoDe(k)})`;o.querySelector('.fic b').textContent=nom(g);o.querySelector('.fic p').textContent=nomDon(k)+': '+DON[don(k)][1][lg()].toLowerCase()+'.';o.querySelector('.fic small').textContent=fal?T('sabeN',s.length,s.length+fal):T('sabeT');
+  o.querySelector('h2').textContent=T('mios');o.querySelector('.fic i').style.backgroundImage=`url(${fotoDe(k)})`;o.querySelector('.fic b').textContent=nom(g);o.querySelector('.fic p').textContent=comoJuega(k)+'.';o.querySelector('.fic small').textContent=nomDon(k)+': '+DON[don(k)][1][lg()].toLowerCase()+'.';{const Q=$('#msec');Q.querySelector('b').textContent=T('suSec');Q.querySelector('div').innerHTML=secuDe(k).map(m=>`<i class="${COLOR(m)?'mor':''}"><u></u><em></em></i>`).join('');[...Q.querySelectorAll('i')].forEach((e,i)=>{const m=secuDe(k)[i];ponIcono(e.firstChild,ICM[m]);e.lastChild.textContent=NOMBRE[m]})}$('#msabe').textContent=fal?T('sabeN',s.length,s.length+fal):T('sabeT');
   o.querySelector('.juem').innerHTML=JUES();const e=$('#bestr');ponIcono(e.querySelector('i'),ICM[truco(k)]);e.querySelector('b').textContent=T('esp');e.querySelector('span span').textContent=MI.esp?T('espToca'):(A&&NOMBRE_A[truco(k)]||NOMBRE[truco(k)]);e.setAttribute('aria-pressed',MI.esp);
   o.querySelector('.nota').textContent=A?T('miosA'):T('miosD',L.length);
-  const cel=m=>{const sb=s.includes(m),n=marcas(k,m);return`<button data-g="${m}" class="${SALTOS[m]&&!SUAVE.has(m)?'mor':''}${sb?'':' cand'}" aria-pressed="${L.includes(m)}" ${sb?'':'disabled'}><em><i></i></em><span>${A&&NOMBRE_A[m]||NOMBRE[m]}</span><small>${[1,2,3].map(x=>`<u class="${x<=n?'on':''}"></u>`).join('')}</small></button>`};
-  const F=A?[[T('golpes'),GA],[T('floreos'),FA]]:[[T('golpes'),GB],[T('floreos'),FB]];$('#lmios').innerHTML=F.map(([t,l])=>`<h3>${t}</h3><div>${l.map(cel).join('')}</div>`).join('');$$('#lmios button').forEach(b=>ponIcono(b.querySelector('i'),ICM[b.dataset.g]))}
+  const cel=m=>{const sb=s.includes(m),n=marcas(k,m);return`<button data-g="${m}" class="${COLOR(m)?'mor':''}${sb?'':' cand'}" aria-pressed="${L.includes(m)}" ${sb?'':'disabled'}><em><i></i></em><span>${A&&NOMBRE_A[m]||NOMBRE[m]}</span><small>${[1,2,3].map(x=>`<u class="${x<=n?'on':''}"></u>`).join('')}</small></button>`};
+  const F=A?[[T('golpes'),GA],[T('floreos'),faDe(k)]]:[[T('golpes'),GB],[T('floreos'),FB]];$('#lmios').innerHTML=F.map(([t,l])=>`<h3>${t}</h3><div>${l.map(cel).join('')}</div>`).join('');$$('#lmios button').forEach(b=>ponIcono(b.querySelector('i'),ICM[b.dataset.g]))}
 function tocaMio(m){const k=GENTE[G.jug].k,f=ficha(k),A=G.jue==='a';clic();
   if(MI.esp){f.esp=m;MI.esp=false;guarda();pintaMios();M.dice(A&&VOZ_A[m]||VOZ[m],1);return}
   if(A){M.dice(VOZ_A[m]||VOZ[m],1);return}
@@ -47,7 +47,7 @@ let tav;function aviso(t){const o=$('#aviso');o.textContent=t;o.classList.add('o
 
 /* ================= al ganar una roda se aprende algo nuevo, a elección */
 function ofrece(){const k=yo.quien,o=$('#apre'),L=opciones(k),f=ficha(k);f.gan++;guarda();if(window.Nube)Nube.guarda();o.hidden=!L.length;if(!L.length)return;o.classList.remove('ya');o.querySelector('b').textContent=T('aprendeE',quienEs(k).n||nom(quienEs(k)));
-  o.querySelector('div').innerHTML=L.map(g=>`<button data-g="${g}" class="${SALTOS[g]&&!SUAVE.has(g)?'mor':''}"><em><i></i></em><span>${esA(k)&&NOMBRE_A[g]||NOMBRE[g]}</span></button>`).join('');o.querySelectorAll('button').forEach(b=>{ponIcono(b.querySelector('i'),ICM[b.dataset.g]);b.onclick=()=>eligeNuevo(b)})}
+  o.querySelector('div').innerHTML=L.map(g=>`<button data-g="${g}" class="${COLOR(g)?'mor':''}"><em><i></i></em><span>${esA(k)&&NOMBRE_A[g]||NOMBRE[g]}</span></button>`).join('');o.querySelectorAll('button').forEach(b=>{ponIcono(b.querySelector('i'),ICM[b.dataset.g]);b.onclick=()=>eligeNuevo(b)})}
 function eligeNuevo(b){const o=$('#apre');if(o.classList.contains('ya'))return;o.classList.add('ya');const g=b.dataset.g,k=yo.quien;b.classList.add('va');aprende1(k,g);o.querySelector('b').textContent=T('aprendio',NOMBRE[g]);M.dice(esA(k)&&VOZ_A[g]||VOZ[g],1,M.ahora()+.25);M.toca('lv0',M.ahora(),.4);M.toca('ri0',M.ahora(),.12);E.confeti([0,1.2,-.3],50,1.2);muestraTruco(yo,g)}
 /* un jugador muestra un movimiento */
 function muestraTruco(q,g){const c=M.ciclo()-(J.desf||0);J.saluda=null;if(SALTOS[g])salta(q,g,c);else q.lanza({t:'golpe',g,esp:0,c0:c,ch:c+GOLPES[g].h*1.5/M.Tc,c1:c+1.5/M.Tc},c,.14/M.Tc)}
