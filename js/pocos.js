@@ -9,7 +9,7 @@ const ponGrande=(e,i)=>{const p=(i%9)*12.5+'% '+Math.floor(i/9)*20+'%';if(e.styl
 const NOMESQ={izq:'izq',der:'der',abajo:'coc',arriba:'au'};
 const Pocos={b:null,i:{g:0,r:0,f:0},q:new Map(),fan:null,
  /* ---------- armar */
- arma(){const o=$('#poc');if(!this.b){this.b={};o.innerHTML='<div id="cad" aria-hidden="true"><small></small><div></div></div>'+['e','g','r','f','t'].map(t=>`<button data-p="${t}"><em><i></i><u></u></em><b></b></button>`).join('')+'<div id="fan" hidden></div>';
+ arma(){const o=$('#poc');if(!this.b){this.b={};o.innerHTML='<div id="cad" aria-hidden="true"><small></small><div></div></div><div id="viene" aria-live="polite"></div>'+['e','g','r','f','t'].map(t=>`<button data-p="${t}"><em><i></i><u></u></em><b></b></button>`).join('')+'<div id="fan" hidden></div>';
    for(const x of $$('#poc>button')){const t=x.dataset.p;this.b[t]={o:x,i:x.querySelector('i'),u:x.querySelector('u'),b:x.querySelector('b')};
      x.addEventListener('pointerdown',e=>this.baja(t,e));x.addEventListener('pointermove',e=>this.mueve(e));for(const n of['pointerup','pointercancel'])x.addEventListener(n,e=>this.sube(t,e));x.addEventListener('contextmenu',e=>e.preventDefault());x.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)this.tecla(t)}})}
    $('#fan').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();const b=e.target.closest('button');if(b)this.elige(b.dataset.g)});
@@ -26,6 +26,8 @@ const Pocos={b:null,i:{g:0,r:0,f:0},q:new Map(),fan:null,
  truco(){if(!this.b)return;const f=J.modo!=='lec'&&J.arco>=1,b=this.b.t,g=trucoAhora();ponGrande(b.i,ICM[g]);b.o.classList.toggle('lista',f);b.o.setAttribute('aria-label',T('esp')+': '+nomMov(g))},
  /* cuando viene un golpe, el botón muestra con qué se esquiva */
  guia(L){if(!this.b)return;const v=!!L,d=v?L[0]:'abajo',b=this.b.e;if(this.gv===v&&this.gd===d)return;this.gv=v;this.gd=d;$('#poc').classList.toggle('guia',v);b.o.classList.toggle('va',v);ponGrande(b.i,ESQ[d]);b.b.textContent=v?NOMBRE[NOMESQ[d]]:T('pe');b.o.setAttribute('aria-label',b.b.textContent)},
+ /* el nombre del golpe que viene, justo sobre el botón con que se esquiva */
+ viene(g,es){const o=$('#viene');if(!o)return;o.textContent=nomMov(g);o.className='on'+(es?' es':'');this.vi=performance.now()},
  anillo(L,u){if(!this.b)return;const r=this.b.e.u,on=L&&u>0&&u<1.12;r.style.opacity=on?(u<1?.25+.75*u:Math.max(0,1-(u-1)*9)):0;if(on)r.style.transform=`scale(${mez(1.75,1,Math.min(u,1))})`},
  /* ---------- tocar */
  baja(t,e){e.preventDefault();e.stopPropagation();const b=this.b[t].o;b.classList.add('pulsa');if(t==='e'){this.esquiva();return}if(this.fan)this.cierra();if(!corre())return;if(t==='t'){ataca(null,M.ciclo()-J.desf,true);siguePulso();return}
@@ -42,7 +44,7 @@ const Pocos={b:null,i:{g:0,r:0,f:0},q:new Map(),fan:null,
  cierra(){if(!this.fan)return;this.fan=null;clearTimeout(this.kf);$('#fan').hidden=true},
  elige(g){const t=tipoDe(g);this.cierra();if(!corre())return;this.pasa(t,g);ataca(g,M.ciclo()-J.desf,false);siguePulso();this.pinta()},
  /* ---------- en cada cuadro */
- cuadro(c){if(!this.b||!pocos())return;const q=!!J.quieto;if(q!==this.qu){this.qu=q;$('#poc').classList.toggle('qu',q);if(q)this.cierra()}const r=J.reto;if(r&&r.p>0&&c-r.c>plazo()){r.p=0;this.pinta()}
+ cuadro(c){if(!this.b||!pocos())return;if(this.vi){const h=performance.now()-this.vi;if(h>2200||h>420&&(!J.at||J.at.res)){this.vi=0;$('#viene').classList.remove('on')}}const q=!!J.quieto;if(q!==this.qu){this.qu=q;$('#poc').classList.toggle('qu',q);if(q)this.cierra()}const r=J.reto;if(r&&r.p>0&&c-r.c>plazo()){r.p=0;this.pinta()}
   /* las primeras veces, un recordatorio de que se puede elegir */if(J.modo==='roda'&&!J.lin&&!(G.tip>1)&&c>9&&!this.di&&!J.at){this.di=1;G.tip=(G.tip||0)+1;guarda();$('#paraq').classList.remove('on');aviso(T('tip'))}},
  muestra(l){$('#poc').dataset.l=l||''}
 };
