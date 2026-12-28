@@ -17,7 +17,7 @@ for(const l in TXN)Object.assign(TXT[l],Object.fromEntries(Object.entries(TXN[l]
 const Tn=(k,...a)=>{let s=TXN[G.idi][k];a.forEach((x,i)=>s=s.split('{'+i+'}').join(x));return s};
 
 const LIN={R:null,est:'no',con:false,P:[],yo:null,a:null,aT:0,aN:'',m:null,vistas:new Set(),mudo:{},preg:null,e:'',hue:''};
-const DURA=100,ESPERA=30000;   // cuánto dura una roda en línea, en ciclos del berimbau; cuánto se espera una respuesta
+const DURA=()=>LIN.m&&LIN.m.cs?126:100,ESPERA=30000;   // cuánto dura una roda en línea, en ciclos del berimbau; cuánto se espera una respuesta
 const H=()=>performance.now(),r3=x=>Math.round(x*1000)/1000,num=x=>typeof x==='number'&&isFinite(x);
 const limpio=(s,n)=>typeof s==='string'?s.replace(/[\u0000-\u001f\u007f-\u009f\u00ad\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]/g,'').replace(/\s+/g,' ').trim().slice(0,n):'';
 /* los apodos feos no se muestran: sale el nombre del jugador elegido */
@@ -32,20 +32,22 @@ async function conecta(){if(LIN.est==='ok'||LIN.est==='va')return;LIN.est='va';L
   LIN.est='ok';G.lin=1;guarda();Mundo.carga().then(()=>{LIN.hue='';Mundo.llena();pintaLinea()}).catch(()=>{});R.onPeers(oyeSala,mal);R.onConnection(v=>{if(v&&!LIN.con)LIN.desde=H();LIN.con=v;if(v)LIN.tarda=false;pintaLinea()},mal);presenta();if(!LIN.reloj)LIN.reloj=setInterval(late,125);pintaLinea()}
 function presenta(){if(!LIN.R)return;LIN.e=miEstado();manda({v:1,n:apodo(),j:GENTE[G.jug].k,g:G.jue,e:LIN.e,a:LIN.a,u:miLugar()})}
 /* lo que dice otro teléfono, revisado campo por campo */
-function lee(p){const x=p.presence||{},a=x.a&&typeof x.a==='object'?x.a:null;return{id:String(p.peer),mia:!!p.isMe,n:decente(limpio(x.n,14),x.j),j:typeof x.j==='string'&&quienEs(x.j)?x.j:'p0',g:x.g==='a'?'a':'r',u:typeof x.u==='string'&&RELU.test(x.u)?x.u:'',e:['l','f'].includes(x.e)?x.e:'o',a:a?{p:String(a.p||''),id:limpio(a.id,16),s:['pide','ok','no'].includes(a.s)?a.s:'',g:a.g==='a'?'a':'r',l:lim(Math.floor(+a.l)||0,0,5),r:!!a.r}:null,x}}
+function lee(p){const x=p.presence||{},a=x.a&&typeof x.a==='object'?x.a:null;return{id:String(p.peer),mia:!!p.isMe,n:decente(limpio(x.n,14),x.j),j:typeof x.j==='string'&&quienEs(x.j)?x.j:'p0',g:x.g==='a'?'a':'r',u:typeof x.u==='string'&&RELU.test(x.u)?x.u:'',e:['l','f'].includes(x.e)?x.e:'o',a:a?{p:String(a.p||''),id:limpio(a.id,16),s:['pide','ok','no'].includes(a.s)?a.s:'',g:a.g==='a'?'a':'r',l:lim(Math.floor(+a.l)||0,0,5),r:!!a.r,b:!!a.b}:null,x}}
+/* la roda grabada suena en los dos teléfonos o en ninguno: cada uno avisa si ya la tiene */
+const tengoCasa=()=>M.casa&&M.quiere()?1:0;
 function oyeSala(){const R=LIN.R;if(!R)return;const L=R.peers(),y=L.find(p=>p.sameTab);LIN.yo=y?String(y.peer):LIN.yo;LIN.P=L.filter(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.v===1).slice(0,40).map(lee);
   /* quien va llegando: el mapa vuela hasta su lugar */const ya=LIN.ya||(LIN.ya=new Set()),nuevo=LIN.con&&LIN.desde&&H()-LIN.desde>4000;for(const p of LIN.P){if(ya.has(p.id)||p.mia)continue;ya.add(p.id);if(!nuevo||p.e==='o')continue;const l=Mundo.lugar(p.u);if(l)Mundo.llega(p);if($('#lin').hidden&&J.modo==='menu')aviso(l?Tn('entro',p.n,Mundo.texto(l)):Tn('entroS',p.n))}
   const m=LIN.m;if(m){const o=LIN.P.find(p=>p.id===m.otro);if(o){m.falta=0;leeOtro(o.x)}else if(!m.falta)m.falta=H()}
   invitaciones();pintaLinea()}
 /* invitar, aceptar y decir que no: todo va en lo que cada uno muestra de sí mismo */
-function invita(o,rev){if(LIN.a&&LIN.a.s==='pide')return;const id=Math.random().toString(36).slice(2,10);LIN.a={p:o.id,id,s:'pide',g:rev&&LIN.m?LIN.m.g:G.jue,l:al(6),r:rev?1:0};LIN.aT=H();LIN.aN=o.n;presenta();pintaLinea()}
+function invita(o,rev){if(LIN.a&&LIN.a.s==='pide')return;const id=Math.random().toString(36).slice(2,10);LIN.a={p:o.id,id,s:'pide',g:rev&&LIN.m?LIN.m.g:G.jue,l:al(6),r:rev?1:0,b:tengoCasa()};LIN.aT=H();LIN.aN=o.n;presenta();pintaLinea()}
 function sinInvitar(){LIN.a=null;presenta();pintaLinea()}
 function invitaciones(){const a=LIN.a,yo_=LIN.yo;if(a&&a.s==='pide'){const o=LIN.P.find(p=>p.id===a.p);if(!o){if(H()-LIN.aT>1500){aviso(Tn('seFue',LIN.aN));sinInvitar()}return}
     const b=o.a;if(b&&b.id===a.id&&b.s==='ok'){partida(o,a,true);return}if(b&&b.id===a.id&&b.s==='no'){aviso(Tn('noPuede',o.n));sinInvitar();return}
     /* los dos se invitaron a la vez: vale la de uno solo */if(b&&b.s==='pide'&&b.p===yo_&&o.id<yo_){acepta(o);return}return}
   if(LIN.preg){const o=LIN.P.find(p=>p.id===LIN.preg.id);if(!o||!o.a||o.a.id!==LIN.preg.a.id||o.a.s!=='pide')cierraPreg()}
   if(!LIN.preg&&['l','f'].includes(miEstado())){const o=LIN.P.find(p=>p.a&&p.a.p===yo_&&p.a.s==='pide'&&p.a.id&&!LIN.vistas.has(p.a.id)&&!(LIN.mudo[p.id]>H()));if(o){LIN.preg=o;const g=o.a.g==='a'||esA(o.j)||esA(GENTE[G.jug].k)?'a':'r';/* si uno de los dos es de Angola, se juega Angola */pregunta(Tn(o.a.r?'pideRev':'teInvita',o.n),T('jue'+g)+': '+T('jue'+g+'D').toLowerCase(),Tn('jugar'),Tn('noAhora'),()=>acepta(o),()=>{LIN.vistas.add(o.a.id);if(ABIERTA)LIN.mudo[o.id]=H()+90000;LIN.a={p:o.id,id:o.a.id,s:'no'};presenta()});M.toca('co0',M.ahora(),.5);M.toca('ri0',M.ahora()+.12,.12)}}}
-function acepta(o){LIN.vistas.add(o.a.id);LIN.a={p:o.id,id:o.a.id,s:'ok'};presenta();partida(o,o.a,false)}
+function acepta(o){LIN.vistas.add(o.a.id);LIN.a={p:o.id,id:o.a.id,s:'ok',b:tengoCasa()};presenta();partida(o,o.a,false)}
 function pregunta(t,sub,si,no,f,g){const q=$('#linq');q.querySelector('p').textContent=t;q.querySelector('small').textContent=sub;const[a,b]=q.querySelectorAll('button');a.textContent=si;b.textContent=no;a.onclick=()=>{clic();cierraPreg();f()};b.onclick=()=>{clic('ui1');cierraPreg();g&&g()};q.hidden=false}
 function cierraPreg(){LIN.preg=null;$('#linq').hidden=true}
 
@@ -80,16 +82,16 @@ function leeOtro(x){const m=LIN.m,n=H(),k=x.k,o=x.o,y=x.m;if(!y||typeof y!=='obj
 
 /* ================= la roda de a dos */
 const hasta=async(f,ms)=>{const t=H();while(!f()){if(H()-t>ms)return false;await espera(60)}return true};
-async function partida(o,a,host){if(J.ocupado||LIN.m&&LIN.m.id===a.id)return;if(host)LIN.a={...a,s:'va'};cierraPreg();oir(0);if(Mapa.on)Mapa.cierra();const id=a.id,rv=!!J.lin;LIN.m={id,host,otro:o.id,n:o.n,j:o.j,g:a.g,l:a.l,fase:'carga',listo:false,listoT:0,ol:false,T0:null,t0h:null,ot0:undefined,off:0,mu:[],pi:0,pT:0,oi:0,eT:0,eco:null,vivo:H(),falta:0,vio:false,act:[],res:[],seq:0,rs:0,va:0,vr:0,mio:null,mios:[],po:0,av:0,gana:null,ido:''};
+async function partida(o,a,host){if(J.ocupado||LIN.m&&LIN.m.id===a.id)return;const cs=!!(M.casa&&a.b&&(host?o.a&&o.a.b:LIN.a&&LIN.a.b)&&a.g!=='a'&&!esA(GENTE[G.jug].k)&&!esA(o.j));if(host)LIN.a={...a,s:'va'};cierraPreg();oir(0);if(Mapa.on)Mapa.cierra();const id=a.id,rv=!!J.lin;LIN.m={id,host,cs,otro:o.id,n:o.n,j:o.j,g:a.g,l:a.l,fase:'carga',listo:false,listoT:0,ol:false,T0:null,t0h:null,ot0:undefined,off:0,mu:[],pi:0,pT:0,oi:0,eT:0,eco:null,vivo:H(),falta:0,vio:false,act:[],res:[],seq:0,rs:0,va:0,vr:0,mio:null,mios:[],po:0,av:0,gana:null,ido:''};
   const m=LIN.m;if(LIN.R&&LIN.R.enlaza)LIN.R.enlaza(o.id,host);J.ocupado=true;LIN.e='o';presenta();publica();let bien=false;try{
     /* mientras se arma la roda, el mapa va de tu lugar al suyo. Con la misma persona se ve una sola vez */M.baja(.55,.2);const arma=prepara(m.l,[m.j]);arma.catch(()=>{});if(o.u&&!Mundo.vistos.has(o.id)&&!rv){Mundo.vistos.add(o.id);if(!await Mundo.viaje(miLugar(),o.u,m.n))Mundo.vistos.delete(o.id)}
     await velo(async()=>{await arma;Mundo.fin();if(LIN.m!==m)return;m.listo=true;m.listoT=H();publica();if(!await hasta(()=>LIN.m!==m||m.fase==='fin'||m.T0!==null,24000)||LIN.m!==m||m.fase==='fin')return;
     cero();J.modo='roda';J.libre=false;J.lin=JUEGO;J.angola=J.anA=m.g==='a'||esA(yo.quien)||esA(m.j);J.L=RUTA[m.l];[J.tq,J.tk]=J.angola?['angola','b']:['grande','d'];muestra('hud');$('#pts').hidden=false;$('#ctl').style.visibility='';$('#lint').hidden=false;$('#lug b').textContent=T('jue'+(J.angola?'a':'r'));$('#lug span').textContent=T('con',m.n);
-    M.empieza(J.tq,J.tk,{solo:true,espera:(m.T0-H())/1000-M.lat(),axe:.45,pura:J.angola});J.quieto=true;E.sinEspiritus();J.ev=[{c:.35,t:'esp',q:0},{c:.80,t:'esp',q:1},{c:2.3,t:'abre'}];m.fase='juego';m.vivo=H();LIN.a=host?null:LIN.a;hudGente();armaMandos();nuevoReto();const c=M.ciclo();cAnt=c;alPie(c,2);yo.pos=[-.586,0,-.75];el.pos=[.586,0,-.95];yo.yaw=100;el.yaw=-80;cartel(m.n,T('toque',M.T.n)+'\n'+T('jue'+(J.angola?'a':'r')),3);M.dice('g_'+m.j,1,M.ahora()+1.1);if(J.angola)M.dice(v2('v_angola'),1,M.ahora()+2.4);bien=true})}catch(e){}finally{J.ocupado=false}
+    const z=cs?3:2,es_=(m.T0-H())/1000-M.lat();if(cs)M.empiezaCasa({espera:es_,axe:.45,intro:z,k0:M.casa.i[m.l%M.casa.i.length],red:true});else M.empieza(J.tq,J.tk,{solo:true,espera:es_,axe:.45,pura:J.angola});J.quieto=true;E.sinEspiritus();J.ev=[{c:.35,t:'esp',q:0},{c:.40*z,t:'esp',q:1},{c:z+.3,t:'abre'}];m.fase='juego';m.vivo=H();LIN.a=host?null:LIN.a;hudGente();armaMandos();nuevoReto();const c=M.ciclo();cAnt=c;alPie(c,z);yo.pos=[-.586,0,-.75];el.pos=[.586,0,-.95];yo.yaw=100;el.yaw=-80;cartel(m.n,(cs?T('cantaF',nom(quienEs(M.casa.q))):T('toque',M.T.n))+'\n'+T('jue'+(J.angola?'a':'r')),3);M.dice('g_'+m.j,1,M.ahora()+1.1);if(J.angola)M.dice(v2('v_angola'),1,M.ahora()+2.4);bien=true})}catch(e){}finally{J.ocupado=false}
   if(!bien){const x=m.ido||'corto';if(LIN.m===m){LIN.m=null;LIN.a=null;manda({m:null,k:null,o:null});if(LIN.R&&LIN.R.suelta)LIN.R.suelta()}Mundo.fin();aviso(Tn(x,m.n));if(rv&&J.modo==='fin'&&J.lin)J.lin=null;await menu();abreLinea()}}
 /* se fue o se cortó: la roda termina ahí */
 function seFue(q){const m=LIN.m;if(!m||m.fase==='fin')return;m.ido=q;const j=m.fase==='juego';m.fase='fin';if(!j)return;m.gana=J.vida[0]>=J.vida[1]?true:null;aviso(Tn(q,m.n));acaba()}
-function acaba(){const c=M.ciclo()-J.desf,z=Math.ceil(Math.max(c+.4,J.piso||0));J.quieto=true;J.at=J.cola=J.colaD=null;guia(null);anillos(null);J.ev=[{c:z,t:'mano',gana:LIN.m&&LIN.m.gana===true},{c:z+2,t:'fin'}]}
+function acaba(){if(M.ban&&M.ban.casa)M.ban.remata();const c=M.ciclo()-J.desf,z=Math.ceil(Math.max(c+.4,J.piso||0));J.quieto=true;J.at=J.cola=J.colaD=null;guia(null);anillos(null);J.ev=[{c:z,t:'mano',gana:LIN.m&&LIN.m.gana===true},{c:z+2,t:'fin'}]}
 /* lo que hago yo sale con su hora; van siempre las últimas ocho cosas, por si una se pierde */
 function sale(o){const m=LIN.m;if(!m||m.fase!=='juego')return 0;o.i=++m.seq;m.act.push(o);if(m.act.length>8)m.act.shift();publica();return o.i}
 const JUEGO={
@@ -104,14 +106,14 @@ const JUEGO={
   mueve(d){sale({t:'d',d,s:r3(M.ciclo()-J.desf)})},
   res(a,v,q){const m=LIN.m;if(!m||a.id===undefined)return;m.res.push({i:++m.rs,r:a.id,v,q});if(m.res.length>8)m.res.shift();publica()},
   floreo(w){const k=J.vida[0];quita(0,Math.min(w,Math.max(0,k-.02)))},   // con un floreo no se gana la roda: se gana con el juego
-  reloj(c){const m=LIN.m;if(!m||m.fase!=='juego')return;const q=Math.max(0,Math.ceil((DURA-c)*M.Tc)),t=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');if(t!==m.t){m.t=t;$('#lint').textContent=t}
-    if(c>=DURA&&!m.corta){m.corta=c+1.6;J.quieto=true;J.cola=J.colaD=null;voz(Tn('tiempo'),'oro');M.toca('ie0',M.ahora(),.7,'voz')}else if(m.corta&&c>=m.corta){const a=r3(J.vida[0]),b=r3(J.vida[1]);JUEGO.fin(a>b?true:a<b?false:null)}},
+  reloj(c){const m=LIN.m;if(!m||m.fase!=='juego')return;const q=Math.max(0,Math.ceil((DURA()-c)*M.Tc)),t=Math.floor(q/60)+':'+String(q%60).padStart(2,'0');if(t!==m.t){m.t=t;$('#lint').textContent=t}
+    if(c>=DURA()&&!m.corta){m.corta=c+1.6;J.quieto=true;J.cola=J.colaD=null;voz(Tn('tiempo'),'oro');if(!m.cs)M.toca('ie0',M.ahora(),.7,'voz')}else if(m.corta&&c>=m.corta){const a=r3(J.vida[0]),b=r3(J.vida[1]);JUEGO.fin(a>b?true:a<b?false:null)}},
   fin(g){const m=LIN.m;if(!m||m.fase!=='juego')return;m.gana=J.vida[0]<=0&&J.vida[1]<=0?null:g;publica();m.fase='fin';if(g)J.venc++;acaba()},
   menu(v){if(!v||document.hidden||J.quieto&&J.ev.length||!$('#linq').hidden)return;pregunta(Tn('salirP',LIN.m?LIN.m.n:''),'',Tn('salir'),Tn('seguir'),()=>JUEGO.vuelve())},
   /* los resultados, con la revancha a un toque */
   resultado(){const m=LIN.m;if(!m)return;cierraPreg();const f=$('#fin>div'),g=m.gana;f.children[0].textContent=m.ido?Tn(m.ido,m.n):g===true?Tn('ganaste'):g===false?Tn('ganaO',m.n):Tn('empate');f.children[1].textContent=m.ido?'':Tn('buen');f.children[2].hidden=true;
     const D=[[Tn('puntos'),J.pts.toLocaleString('es-CL')],[Tn('puntosO',m.n),(m.po||0).toLocaleString('es-CL')],[T('marcados'),String(J.marcados)],[T('esqs'),String(J.esq)],[T('caidasN'),String(J.caidasN)]];f.children[3].textContent='';for(const[a,b]of D){const d=nodo('div');d.append(nodo('dt','',a),nodo('dd','',b));f.children[3].append(d)}
-    if(g===true&&!m.ido)ofrece();else $('#apre').hidden=true;$('#botra').hidden=true;$('#blug').style.gridColumn='1/-1';$('#bfin').onclick=()=>{clic();const o=LIN.P.find(p=>p.id===m.otro);if(o){invita(o,true);revancha()}};muestra('fin');revancha()},
+    if(g===true&&!m.ido)ofrece();else $('#apre').hidden=true;$('#botra').hidden=$('#bper').hidden=true;$('#blug').style.gridColumn='1/-1';$('#bfin').onclick=()=>{clic();const o=LIN.P.find(p=>p.id===m.otro);if(o){invita(o,true);revancha()}};muestra('fin');revancha()},
   vuelve(){M.toca('ui1',M.ahora(),.34);menu().then(()=>abreLinea())},
   suelta(){J.lin=null;$('#lint').hidden=true;if(LIN.m)LIN.m.fase='fin';LIN.m=null;LIN.a=null;manda({m:null,k:null,o:null,a:null});if(LIN.R&&LIN.R.suelta)LIN.R.suelta();cierraPreg()}};
 function revancha(){const m=LIN.m,b=$('#bfin');if(!m||!J.lin||J.modo!=='fin')return;const o=LIN.P.find(p=>p.id===m.otro),p=LIN.a&&LIN.a.s==='pide';b.textContent=p?Tn('espera',m.n):Tn('revancha');b.disabled=!o||p}

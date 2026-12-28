@@ -11,7 +11,7 @@ const RANGO={n:1,N:1,a:2,s:2,v:2,t:2,d:3,D:3,e:3,o:4,f:4,i:5,I:5,w:5,p:6,P:6,c:7
 const esGolpe=g=>!!GOLPES[g],rango=k=>{const g=quienEs(k);return g&&g.g?RANGO[g.g]:1},maestria=k=>(rango(k)-1)/7;
 const esA=k=>{const g=quienEs(k);return!!(g&&g.e==='a')};
 /* con qué movimientos parte cada uno */
-function base(k){const[a,b]=BASE_N[rango(k)],o=(x,y)=>esA(k)?[...x,...y.filter(q=>!x.includes(q))]:y;return[...o(GA,GB).slice(0,a),...o(FA,FB).slice(0,b)]}
+function base(k){const[a,b]=BASE_N[rango(k)],o=(x,y)=>esA(k)?[...x,...y.filter(q=>!x.includes(q))]:y;/* la rasteira la aprenden todos al empezar */return[...new Set([...o(GA,GB).slice(0,a),'rasteira',...o(FA,FB).slice(0,b)])]}
 const ficha=k=>{const P=G.per||(G.per={}),f=P[k]||(P[k]={});f.ap=f.ap||[];f.u=f.u||{};f.gan=f.gan||0;return f};
 const truco=k=>{const f=G.per&&G.per[k];return f&&f.esp||(quienEs(k)||{}).t||'macaco'},don=k=>(quienEs(k)||{}).h||'oido';
 function sabe(k){const s=new Set([...base(k),truco(k),...secuDe(k),...ficha(k).ap]);return[...GB,...FB].filter(m=>s.has(m))}
