@@ -6,6 +6,7 @@ Juego y escuela de capoeira en 3D para el celular, en español y portugués, con
 
 - Un jugador, en seis comunas del Maule, o en línea con quien esté en la sala, sin cuenta.
 - La sala usa relés públicos del protocolo Nostr para que los teléfonos se encuentren y WebRTC para la partida. No se guarda nada.
+- La sala tiene un chat público, con frases que cada uno lee en su idioma. Tapa las groserías, no deja pasar enlaces, correos ni teléfonos, y cada persona puede silenciar a quien quiera o apagarlo.
 
 ## Créditos
 

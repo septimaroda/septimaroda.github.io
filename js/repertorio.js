@@ -43,7 +43,7 @@ function tocaMio(m){const k=GENTE[G.jug].k,f=ficha(k),A=G.jue==='a';clic();
   if(MI.esp){f.esp=m;MI.esp=false;guarda();pintaMios();M.dice(A&&VOZ_A[m]||VOZ[m],1);return}
   if(A){M.dice(VOZ_A[m]||VOZ[m],1);return}
   const L=botonesDe(k,false).slice(),i=L.indexOf(m);if(i>=0){if(L.length<=4){aviso(T('minimo'));return}L.splice(i,1)}else{if(L.length>=10){aviso(T('lleno'));return}L.push(m);M.dice(VOZ[m],1)}f.mios=orden(L);guarda();const y=$('#mios').scrollTop;pintaMios();$('#mios').scrollTop=y;if(window.Nube)Nube.guarda()}
-let tav;function aviso(t){const o=$('#aviso');o.textContent=t;o.classList.add('on');clearTimeout(tav);tav=setTimeout(()=>o.classList.remove('on'),2600)}
+let tav;function aviso(t,ms=2600){const o=$('#aviso'),m=!$('#menu').hidden,v=innerHeight>innerWidth,q=m&&v?$('#mfic').getBoundingClientRect().top:0;/* en el inicio va sobre el nombre, o a un lado: que no tape los botones */o.style.bottom=q>120?innerHeight-q+8+'px':'';o.style.left=m&&!v?'27vw':'';o.textContent=t;o.classList.add('on');clearTimeout(tav);tav=setTimeout(()=>o.classList.remove('on'),ms)}
 
 /* ================= al ganar una roda se aprende algo nuevo, a elección */
 function ofrece(){const k=yo.quien,o=$('#apre'),L=opciones(k),f=ficha(k);f.gan++;guarda();if(window.Nube)Nube.guarda();o.hidden=!L.length;if(!L.length)return;o.classList.remove('ya');o.querySelector('b').textContent=T('aprendeE',quienEs(k).n||nom(quienEs(k)));
