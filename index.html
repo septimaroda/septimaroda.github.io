@@ -24,10 +24,11 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 .pri{background:linear-gradient(#ffd45c,#f7a72a);color:var(--vino);box-shadow:0 5px 0 #a8551a,0 10px 24px rgba(40,10,20,.35),inset 0 2px 0 rgba(255,255,255,.55)}.pri:active{transform:translateY(4px);box-shadow:0 1px 0 #a8551a,inset 0 2px 0 rgba(255,255,255,.4)}
 .sec{background:rgba(255,244,222,.17);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.sec:active{background:rgba(255,244,222,.3)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+#cine{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 78% 66% at 50% 46%,rgba(14,6,8,0) 55%,rgba(14,6,8,.20) 82%,rgba(10,4,8,.46) 100%)}
 </style>
 </head>
 <body>
-<canvas id="c" aria-label="Roda de capoeira"></canvas>
+<canvas id="c" aria-label="Roda de capoeira"></canvas><div id="cine" aria-hidden="true"></div>
 
 <style>
 #carga{z-index:30;background:radial-gradient(120% 70% at 50% 100%,#d9663a 0,#8e2f3f 45%,var(--vino) 100%);align-items:center;justify-content:center;gap:22px;transition:opacity .5s}
@@ -276,26 +277,26 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #fin>div{grid-template-columns:1fr 1fr;column-gap:26px;max-width:840px!important}#fin>div>*{grid-column:1}#fin #apre{grid-area:1/2/4/3;align-self:end}#fin #bfin{grid-area:4/2}#fin .dos{grid-area:5/2}#fin dl{grid-row:4/6;align-self:start}#fin .ig{grid-area:6/1/7/3}.hoja{overflow-y:auto;justify-content:safe flex-end}.hoja>div{gap:8px;max-width:560px}#fin .mon i{width:40px;height:40px}#fin dl{grid-template-columns:1fr 1fr;column-gap:26px}#fin h2{font-size:28px}#pausa h2{font-size:28px}#pausa .op{min-height:44px}#pausa>div{grid-template-columns:1fr 1fr 1fr}#pausa h2,#pausa .pri,#pausa .dos,#pausa small{grid-column:1/-1}
 }
 </style>
-<script src="js/three.min.js?8416959"></script>
-<script src="js/cuerpo.js?8416959"></script>
-<script src="js/escena.js?8416959"></script>
-<script src="js/real.js?8416959"></script>
-<script src="js/espiritu.js?8416959"></script>
-<script src="js/musica.js?8416959"></script>
-<script src="js/cancion.js?8416959"></script>
-<script src="js/textos.js?8416959"></script>
-<script src="js/repertorio.js?8416959"></script>
-<script src="js/mapa.js?8416959"></script>
-<script src="js/mundo.js?8416959"></script>
-<script src="js/estilo.js?8416959"></script>
-<script src="js/roda.js?8416959"></script>
-<script src="js/contacto.js?8416959"></script>
-<script src="js/juego.js?8416959"></script>
-<script src="js/escuela.js?8416959"></script>
-<script src="js/saber.js?8416959"></script>
-<script src="js/personajes.js?8416959"></script>
-<script src="js/historia.js?8416959"></script>
-<script src="js/sala.js?8416959"></script>
-<script src="js/linea.js?8416959"></script>
+<script src="js/three.min.js?8425013"></script>
+<script src="js/cuerpo.js?8425013"></script>
+<script src="js/escena.js?8425013"></script>
+<script src="js/real.js?8425013"></script>
+<script src="js/espiritu.js?8425013"></script>
+<script src="js/musica.js?8425013"></script>
+<script src="js/cancion.js?8425013"></script>
+<script src="js/textos.js?8425013"></script>
+<script src="js/repertorio.js?8425013"></script>
+<script src="js/mapa.js?8425013"></script>
+<script src="js/mundo.js?8425013"></script>
+<script src="js/estilo.js?8425013"></script>
+<script src="js/roda.js?8425013"></script>
+<script src="js/contacto.js?8425013"></script>
+<script src="js/juego.js?8425013"></script>
+<script src="js/escuela.js?8425013"></script>
+<script src="js/saber.js?8425013"></script>
+<script src="js/personajes.js?8425013"></script>
+<script src="js/historia.js?8425013"></script>
+<script src="js/sala.js?8425013"></script>
+<script src="js/linea.js?8425013"></script>
 </body>
 </html>
