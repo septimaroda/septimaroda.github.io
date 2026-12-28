@@ -66,7 +66,7 @@ class BandaCasa extends Banda{
   cicloEn(s){return this.qDe(s)+.25-this.k0+this.fc}
   hora(c){return this.t0+this.sDe(c-.25+this.k0-this.fc)}
   TcEn(s){const D=this.R.D,k=lim(Math.floor(this.plegado(this.qDe(s))),0,D.length-2);return lim(D[k+1]-D[k],.8,1.9)}
-  nodos(){if(this.g)return;super.nodos();const x=this.M.ax,h=this.eq=x.createBiquadFilter();h.type='highshelf';h.frequency.value=2600;h.gain.value=-3;h.connect(this.f);this.ea=-1}
+  nodos(){if(this.g)return;super.nodos();const x=this.M.ax,h=this.eq=x.createBiquadFilter();h.type='highshelf';h.frequency.value=2600;h.gain.value=0;h.connect(this.f);this.ea=-1}
   lanza_(n){const x=this.M.ax,R=this.R;if(!x||x.state!=='running'||this.M.des===undefined||this.acabando)return;const tI=this.hora(this.cI),t=Math.max(tI,n+.03),w=Math.max(t-this.M.des,x.currentTime+.01),s=w+this.M.des-this.t0;let p=s;if(p>=R.te){const L=R.te-R.ts;p=R.ts+(p-R.te)%L}const b=x.createBufferSource(),v=x.createGain();b.buffer=R.buf;b.loop=true;b.loopStart=R.ini+R.o+R.ts;b.loopEnd=R.ini+R.o+R.te;const en=this.src?.05:tI>n?.09:.22;v.gain.setValueAtTime(0,w);v.gain.linearRampToValueAtTime(1,w+en);b.connect(v);v.connect(this.eq);b.start(w,R.ini+R.o+Math.max(p,0));if(this.src)this.calla(w,.05);this.src=b;this.sg=v;this.w0=w;this.p0=s}
   calla(w,d){const b=this.src,v=this.sg;if(!b)return;try{v.gain.cancelScheduledValues(w);v.gain.setValueAtTime(1,w);v.gain.linearRampToValueAtTime(0,w+d);b.stop(w+d+.05)}catch(e){}this.src=null}
   para(){for(const b of[this.src,this.cola])if(b){try{b.stop()}catch(e){}try{b.disconnect()}catch(e){}}this.src=this.cola=null}
@@ -74,7 +74,7 @@ class BandaCasa extends Banda{
   /* todo lo que acompaña a la grabación cae en sus propios pulsos: el berimbau que llama antes de que entre la roda, y las palmas cuando el axé está alto */
   sigue(n){if(!this.M.ax)return;if(!this.g)this.nodos();if(this.src&&this.M.des!==undefined&&!this.acabando){const t=this.w0+this.M.des-this.p0;if(!this.red)this.t0=t;else if(Math.abs(t-this.t0)>.045)this.lanza_(n)}if(!this.src&&!this.acabando&&this.hora(this.cI)<n+.5)this.lanza_(n);
     const c0=Math.max(0,Math.floor(this.cicloEn(n-.3-this.t0)*8));if(this.n<c0)this.n=c0;const pre=this.M.largo?1.3:.30;for(let z=0;z<40;z++){const t=this.hora(this.n/8);if(t>n+pre)break;this.ritmo(this.n,t);this.n++}
-    const a=this.sordo?.4:lim(this.axe+(this.canto>this.cicloEn(n-this.t0)?.25:0),0,1);if(Math.abs(a-this.ea)>.035&&this.eq){this.ea=a;const T=this.M.ax.currentTime;this.eq.gain.setTargetAtTime(-5+7*a,T,.35)}}
+    const a=this.sordo?.4:lim(this.axe+(this.canto>this.cicloEn(n-this.t0)?.25:0),0,1);if(Math.abs(a-this.ea)>.035&&this.eq){this.ea=a;const T=this.M.ax.currentTime;this.eq.gain.setTargetAtTime(-1.5+3.5*a,T,.35)}}
   ritmo(n,t){const c=Math.floor(n/8),p=n%8,k='xxD.I...'[p];if(c<this.intro){const g=this.berimbau('g',['xxD.I.c.','xxD.I.c.','xxD.I.xD'],c,p,t,1,-.12);if(g)this.golpes.push(g);if(k==='D'||k==='I'){const v=this.toca('B'+k+n%2,t,.5,'gra',{p:.05});this.mono('b',v,t)}return}if(k!=='.')this.golpes.push({t,k});
     if(!this.sordo&&!this.tema&&!this.acabando&&p%4===0){const b=(c*2+p/4)%4,K=this.capa('k',lim((this.axe-.55)/.2,0,1)+(this.arco?.35:0));if(K>.05&&b!==3)this.toca('pa'+n%3,t+(Math.random()-.5)*.012,.62*K*(1+(Math.random()-.5)*.2),'pal')}}
   /* el final de verdad: en el hueco que sigue se pasa al cierre grabado. Devuelve a qué hora termina */

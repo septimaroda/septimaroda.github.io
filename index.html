@@ -92,7 +92,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #mov #esp.lista{opacity:1;background:linear-gradient(rgba(58,20,32,.86),rgba(58,20,32,.86)) padding-box,linear-gradient(90deg,var(--siete)) border-box;border:3px solid transparent;padding:1px 4px 1px 2px;box-shadow:0 0 22px 5px rgba(255,190,80,.75);animation:late .62s ease-in-out infinite}
 @media (max-width:379px){#ctl{grid-template-columns:120px minmax(0,1fr);gap:8px}#pad{width:120px;height:120px}#pad [data-d=arriba],#pad [data-d=abajo]{left:34px}#pad [data-d=izq],#pad [data-d=der]{top:34px}#mov button{font-size:10.2px}#mov #esp{gap:4px;padding-right:4px}#mov #esp em{width:32px;height:32px}#esp b{font-size:12px}#esp small{font-size:9.5px}}
 /* el cantador */
-#canta{position:absolute;left:50%;bottom:calc(var(--ab) + 262px);transform:translate(-50%,14px);opacity:0;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:11px;padding:6px 20px 6px 6px;border-radius:34px;background:rgba(42,14,24,.88);box-shadow:0 0 0 3px #ffc93f,0 8px 26px rgba(20,5,10,.5);line-height:1.15;white-space:nowrap}#canta.on{opacity:1;transform:translate(-50%,0)}#canta i{width:52px;height:52px;border-radius:50%;background:#e39a4c url(img/ret_cesar.jpg) center/cover}#canta b{display:block;font:400 21px/1.05 var(--tit);color:#ffd35c}#canta small{font-size:13.5px;font-weight:700}
+#canta{position:absolute;left:50%;bottom:calc(var(--ab) + 262px);transform:translate(-50%,14px);opacity:0;transition:opacity .25s,transform .25s;display:flex;align-items:center;gap:11px;padding:6px 20px 6px 6px;border-radius:34px;background:rgba(42,14,24,.88);box-shadow:0 0 0 3px #ffc93f,0 8px 26px rgba(20,5,10,.5);line-height:1.15;white-space:nowrap}#canta.on{opacity:1;transform:translate(-50%,0)}#canta i{width:52px;height:52px;border-radius:50%;background:#e39a4c url(img/ret_cesar.jpg) center/cover}#canta i.lo{background-color:#3a1420;background-size:80%;background-repeat:no-repeat}#canta b{display:block;font:400 21px/1.05 var(--tit);color:#ffd35c}#canta small{font-size:13.5px;font-weight:700}
 /* la segunda imagen, en cámara lenta */
 #lenta{position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:calc(var(--ar) + 124px);height:clamp(104px,20vh,190px);aspect-ratio:1.34;border:4px solid transparent;border-radius:11px;background:linear-gradient(90deg,var(--siete)) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}#lenta.gran{height:clamp(130px,27vh,260px)}
 #rotulo{position:absolute;left:calc(max(12px,env(safe-area-inset-left,0px)) + 10px);font-size:13px;line-height:1.15;font-weight:800;text-shadow:0 1px 3px #2a0e18,0 0 7px #2a0e18,0 0 3px #2a0e18;pointer-events:none}#rotulo b{display:block;font:400 18px/1.05 var(--tit);color:#ffd35c}
@@ -310,27 +310,27 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #fin>div{grid-template-columns:1fr 1fr;column-gap:26px;max-width:840px!important}#fin>div>*{grid-column:1}#fin #apre{grid-area:1/2/4/3;align-self:end}#fin #bfin{grid-area:4/2}#fin .tri{grid-area:5/2}#fin dl{grid-row:4/6;align-self:start}#fin .ig{grid-area:6/1/7/3}.hoja{overflow-y:auto;justify-content:safe flex-end}.hoja>div{gap:8px;max-width:560px}#fin .mon i{width:40px;height:40px}#fin dl{grid-template-columns:1fr 1fr;column-gap:26px}#fin h2{font-size:28px}#pausa h2{font-size:28px}#pausa .op,#mas .op{min-height:44px}#pausa>div,#mas>div{grid-template-columns:1fr 1fr;column-gap:22px;max-width:780px}#pausa h2,#mas h2,#pausa small{grid-column:1/-1}#pausa .dosop{grid-column:2;grid-row:2/4;align-content:start}#mas h2{display:none}#mas h3{margin:0}#mas .ig{padding:0}
 }
 </style>
-<script src="js/three.min.js?8430521"></script>
-<script src="js/cuerpo.js?8430521"></script>
-<script src="js/escena.js?8430521"></script>
-<script src="js/real.js?8430521"></script>
-<script src="js/espiritu.js?8430521"></script>
-<script src="js/musica.js?8430521"></script>
-<script src="js/cancion.js?8430521"></script>
-<script src="js/textos.js?8430521"></script>
-<script src="js/repertorio.js?8430521"></script>
-<script src="js/mapa.js?8430521"></script>
-<script src="js/mundo.js?8430521"></script>
-<script src="js/estilo.js?8430521"></script>
-<script src="js/pocos.js?8430521"></script>
-<script src="js/roda.js?8430521"></script>
-<script src="js/contacto.js?8430521"></script>
-<script src="js/juego.js?8430521"></script>
-<script src="js/escuela.js?8430521"></script>
-<script src="js/saber.js?8430521"></script>
-<script src="js/personajes.js?8430521"></script>
-<script src="js/historia.js?8430521"></script>
-<script src="js/sala.js?8430521"></script>
-<script src="js/linea.js?8430521"></script>
+<script src="js/three.min.js?8431181"></script>
+<script src="js/cuerpo.js?8431181"></script>
+<script src="js/escena.js?8431181"></script>
+<script src="js/real.js?8431181"></script>
+<script src="js/espiritu.js?8431181"></script>
+<script src="js/musica.js?8431181"></script>
+<script src="js/cancion.js?8431181"></script>
+<script src="js/textos.js?8431181"></script>
+<script src="js/repertorio.js?8431181"></script>
+<script src="js/mapa.js?8431181"></script>
+<script src="js/mundo.js?8431181"></script>
+<script src="js/estilo.js?8431181"></script>
+<script src="js/pocos.js?8431181"></script>
+<script src="js/roda.js?8431181"></script>
+<script src="js/contacto.js?8431181"></script>
+<script src="js/juego.js?8431181"></script>
+<script src="js/escuela.js?8431181"></script>
+<script src="js/saber.js?8431181"></script>
+<script src="js/personajes.js?8431181"></script>
+<script src="js/historia.js?8431181"></script>
+<script src="js/sala.js?8431181"></script>
+<script src="js/linea.js?8431181"></script>
 </body>
 </html>
