@@ -43,7 +43,7 @@ const Pocos={b:null,i:{g:0,r:0,f:0},q:new Map(),fan:null,
  elige(g){const t=tipoDe(g);this.cierra();if(!corre())return;this.pasa(t,g);ataca(g,M.ciclo()-J.desf,false);siguePulso();this.pinta()},
  /* ---------- en cada cuadro */
  cuadro(c){if(!this.b||!pocos())return;const q=!!J.quieto;if(q!==this.qu){this.qu=q;$('#poc').classList.toggle('qu',q);if(q)this.cierra()}const r=J.reto;if(r&&r.p>0&&c-r.c>plazo()){r.p=0;this.pinta()}
-  /* las primeras veces, un recordatorio de que se puede elegir */if(J.modo==='roda'&&!J.lin&&!(G.tip>1)&&c>9&&!this.di&&!J.at){this.di=1;G.tip=(G.tip||0)+1;guarda();aviso(T('tip'))}},
+  /* las primeras veces, un recordatorio de que se puede elegir */if(J.modo==='roda'&&!J.lin&&!(G.tip>1)&&c>9&&!this.di&&!J.at){this.di=1;G.tip=(G.tip||0)+1;guarda();$('#paraq').classList.remove('on');aviso(T('tip'))}},
  muestra(l){$('#poc').dataset.l=l||''}
 };
 /* cuánto espera la combinación entre un movimiento y otro */

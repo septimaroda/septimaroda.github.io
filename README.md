@@ -9,7 +9,7 @@ Juego y escuela de capoeira en 3D para el celular, en español y portugués, con
 
 ## Créditos
 
-- La roda que suena en el juego Regional: grabación de la Séptima Roda, canta Formado Baguira.
+- Las rodas que suenan en el juego Regional: tres grabaciones de la Séptima Roda. En una canta Formado Baguira.
 - Berimbau y pandeiro: Paulo Gonçalves (Freesound), CC BY 4.0, adaptados.
 - Espíritus: dibujos propios y siluetas de Lorc, Delapouite y otros de [game-icons.net](https://game-icons.net), CC BY 3.0, modificadas.
 - Cuerpos: base anatómica de [MakeHuman](http://www.makehumancommunity.org), CC0.
