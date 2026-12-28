@@ -49,6 +49,7 @@ const ESPIRITU={
   pompinha:["Paloma de la paz","Pomba da paz",[0.797,0.891,1]],
   bailarina:["Flamenco andino","Flamingo andino",[1,0.16,0.289]],
   gato:["Gato montés","Gato-do-mato",[1,0.701,0.399]],
+  scorpiao:["Escorpión de la noche","Escorpião da noite",[0.076,0.797,0.56]],
   mohicano:["Puercoespín","Porco-espinho",[0.379,0.752,0.205]],
   pigmeo:["Ranita de Darwin","Rãzinha-de-Darwin",[0.16,0.752,0.259]],
   zegrande:["Mamut","Mamute",[0.797,0.536,0.259]],
