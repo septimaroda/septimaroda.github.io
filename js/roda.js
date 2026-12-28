@@ -78,7 +78,7 @@ const suEsquiva=(tp,v)=>{const P=MO.poses,x=Math.random();if(tp==='recto')return
 function llega(r,c){J.resp=null;const s=mae(el.quien),J1=E.jug[yo.m]&&E.jug[yo.m].J,q=r.esp?'L':'R',f=J1?sum(J1['A'+q],esc(J1['F'+q][0],.14)):[0,1.2,0];
   if(r.marca){J.marcados++;J.ok++;J.combo++;combo();quita(1,r.dano);puntos(r.pts*(r.cae?2:1),yo);llena(.05);
     const pu=Contacto.llega(yo,el,r.g,r.cae?1:.55+.15*r.q,!!r.cae);if(r.cae)tumba(el,r.cae,c,r);else{voz(T(r.cruce?'contra':'marcaste'),'oro');el.cara(2,.5)}
-    if(!pu){M.toca('mk0',M.ahora(),.62);E.chispas(f,16,J.iris?'iris':[1,.82,.36],.9)}if(!r.esp)paraQue(r.g);J.golpeCam=pu?.026:.014;J.zoom=.035;J.sig=Math.max(J.sig,c+(r.cae?.2:.7)-.4*s)}
+    if(!pu){M.toca('mk0',M.ahora(),.62);E.chispas(f,16,J.iris?'iris':[1,.82,.36],.9)}if(!(J.cinA&&J.cinV>.15))paraQue(r.g);J.golpeCam=pu?.026:.014;J.zoom=.035;J.sig=Math.max(J.sig,c+(r.cae?.2:.7)-.4*s)}
   else{puntos(r.pts*.35,yo);if(r.q===3)voz(T('porpoco'),'med');
     /* esquivó: ¿te responde enseguida? */if(!J.lin&&!J.ev.length){if(Math.random()<(.42+.36*s+.06*Math.max(0,J.segui-2))*caracter(el.quien).co){J.dice='golpe';J.tras=r.g;J.sig=c;piensa(c,true)}else J.sig=Math.max(J.sig,c+.75)}}}
 /* una caída de las buenas: rueda, se levanta y vale doble */

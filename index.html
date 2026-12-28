@@ -71,7 +71,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #combo{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:var(--ba);text-align:center;opacity:0;line-height:1;transition:opacity .25s}#combo b{display:block;font:400 33px/1 var(--tit);color:#ffd35c;text-shadow:0 3px 0 rgba(58,20,32,.8)}#combo span{font-size:12.5px;font-weight:800;text-shadow:0 1px 5px rgba(40,10,20,.95)}#hud:has(#cartel.on) #combo{opacity:0!important;transition:none}#combo.on{opacity:1;animation:brinca .28s cubic-bezier(.2,1.7,.4,1)}@keyframes brinca{0%{transform:scale(1.5) rotate(-5deg)}100%{transform:none}}
 #flo b{position:absolute;font:400 27px/1 var(--tit);color:#ffe9b0;text-shadow:0 2px 0 rgba(58,20,32,.85),0 0 8px rgba(40,10,20,.6);animation:sube .95s ease-out both;margin:0 0 0 -24px;white-space:nowrap}@keyframes sube{0%{opacity:0;transform:translateY(16px) scale(.6)}18%{opacity:1;transform:translateY(0) scale(1.12)}30%{transform:translateY(-6px) scale(1)}70%{opacity:1}100%{opacity:0;transform:translateY(-64px)}}
 @keyframes sale{0%{opacity:0;transform:scale(.5)}18%{opacity:1;transform:scale(1.06)}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
-#cartel{position:absolute;left:16px;right:16px;top:24%;text-align:center;opacity:0;transition:opacity .35s;text-shadow:0 3px 0 rgba(58,20,32,.6),0 6px 26px rgba(40,10,20,.65)}#cartel.on{opacity:1}#cartel h2{font-size:clamp(46px,14vw,72px);width:max-content;max-width:100%;margin:0 auto}#cartel.largo h2{font-size:clamp(34px,10.4vw,58px)}#cartel.riri{top:calc(var(--ba) - 3px)}#cartel.riri h2{font-size:clamp(26px,7.9vw,42px)}#cartel.riri p{font-size:14.5px;margin-top:1px;line-height:1.2}#cartel p{font-size:19px;font-weight:700;margin-top:6px;white-space:pre-line}
+#cartel{position:absolute;left:16px;right:16px;top:24%;text-align:center;opacity:0;transition:opacity .35s;text-shadow:0 3px 0 rgba(58,20,32,.6),0 6px 26px rgba(40,10,20,.65)}#cartel.on{opacity:1}#cartel h2{font-size:clamp(46px,14vw,72px);width:max-content;max-width:100%;margin:0 auto}#cartel.largo h2{font-size:clamp(34px,10.4vw,58px)}#cartel.riri{top:calc(var(--ba) - 3px)}#cartel:not(.on){transition-duration:.14s}#cartel.riri h2{font-size:clamp(26px,7.9vw,42px)}#cartel.riri p{font-size:14.5px;margin-top:1px;line-height:1.2}#cartel p{font-size:19px;font-weight:700;margin-top:6px;white-space:pre-line}
 /* los mandos: esquivas a la izquierda, golpes y floreos a la derecha */
 #comb{align-self:center;display:flex;align-items:center;gap:11px;height:46px;margin:auto 0 9px;padding:0 15px;border-radius:23px;background:rgba(42,14,24,.70);opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;flex:none}#comb.on{opacity:1;transform:none}
 #comb i{position:relative;width:33px;height:33px;border-radius:50%;background:radial-gradient(circle,#f4cb74 0 60%,#d99f43 61% 70%,#f8d88c 71%);flex:none;transition:transform .16s}#comb i.mor{background:radial-gradient(circle,#fff0c6 0 58%,transparent 60%),conic-gradient(var(--siete),#ff3b46)}#comb i u{position:absolute;inset:9%;background:url(img/iconos.webp) 0 0/5400% 100% no-repeat}#comb i+i::before{content:'';position:absolute;left:-9px;top:50%;width:6px;height:6px;margin-top:-4px;border:solid rgba(255,244,222,.75);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
@@ -358,29 +358,29 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #fin>div{grid-template-columns:1fr 1fr;column-gap:26px;max-width:840px!important}#fin>div>*{grid-column:1}#fin #apre{grid-area:1/2/4/3;align-self:end}#fin #bfin{grid-area:4/2}#fin .tri{grid-area:5/2}#fin dl{grid-row:4/6;align-self:start}#fin .ig{grid-area:6/1/7/3}.hoja{overflow-y:auto;justify-content:safe flex-end}.hoja>div{gap:8px;max-width:560px}#fin .mon i{width:40px;height:40px}#fin dl{grid-template-columns:1fr 1fr;column-gap:26px}#fin h2{font-size:28px}#pausa h2{font-size:28px}#pausa .op,#mas .op{min-height:44px}#pausa>div,#mas>div{grid-template-columns:1fr 1fr;column-gap:22px;max-width:780px}#pausa h2,#mas h2,#pausa small{grid-column:1/-1}#pausa .dosop{grid-column:2;grid-row:2/4;align-content:start}#mas h2{display:none}#mas h3{margin:0}#mas .ig{padding:0}
 }
 </style>
-<script src="js/three.min.js?8468381"></script>
-<script src="js/cuerpo.js?8468381"></script>
-<script src="js/escena.js?8468381"></script>
-<script src="js/real.js?8468381"></script>
-<script src="js/espiritu.js?8468381"></script>
-<script src="js/musica.js?8468381"></script>
-<script src="js/cancion.js?8468381"></script>
-<script src="js/textos.js?8468381"></script>
-<script src="js/repertorio.js?8468381"></script>
-<script src="js/mapa.js?8468381"></script>
-<script src="js/mundo.js?8468381"></script>
-<script src="js/estilo.js?8468381"></script>
-<script src="js/pocos.js?8468381"></script>
-<script src="js/roda.js?8468381"></script>
-<script src="js/contacto.js?8468381"></script>
-<script src="js/juego.js?8468381"></script>
-<script src="js/escuela.js?8468381"></script>
-<script src="js/saber.js?8468381"></script>
-<script src="js/personajes.js?8468381"></script>
-<script src="js/historia.js?8468381"></script>
-<script src="js/torre.js?8468381"></script>
-<script src="js/sala.js?8468381"></script>
-<script src="js/linea.js?8468381"></script>
-<script src="js/charla.js?8468381"></script>
+<script src="js/three.min.js?8468499"></script>
+<script src="js/cuerpo.js?8468499"></script>
+<script src="js/escena.js?8468499"></script>
+<script src="js/real.js?8468499"></script>
+<script src="js/espiritu.js?8468499"></script>
+<script src="js/musica.js?8468499"></script>
+<script src="js/cancion.js?8468499"></script>
+<script src="js/textos.js?8468499"></script>
+<script src="js/repertorio.js?8468499"></script>
+<script src="js/mapa.js?8468499"></script>
+<script src="js/mundo.js?8468499"></script>
+<script src="js/estilo.js?8468499"></script>
+<script src="js/pocos.js?8468499"></script>
+<script src="js/roda.js?8468499"></script>
+<script src="js/contacto.js?8468499"></script>
+<script src="js/juego.js?8468499"></script>
+<script src="js/escuela.js?8468499"></script>
+<script src="js/saber.js?8468499"></script>
+<script src="js/personajes.js?8468499"></script>
+<script src="js/historia.js?8468499"></script>
+<script src="js/torre.js?8468499"></script>
+<script src="js/sala.js?8468499"></script>
+<script src="js/linea.js?8468499"></script>
+<script src="js/charla.js?8468499"></script>
 </body>
 </html>
