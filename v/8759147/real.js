@@ -29,6 +29,8 @@ vec3 relieve(vec3 N,vec2 uv,vec2 m){vec3 p1=dFdx(vW),p2=dFdy(vW);vec2 u1=dFdx(uv
 float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float hash3(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 `;
+/* cuánto se marcan los brazos de cada uno: sale de la contextura con que se armó su cuerpo */
+const BRAZO={jair:.73,juarez:.64,levi:.5,dadinho:.46,frademola:.73,formiga:.9,moica:1.15,xevy:.95,binho:.9,remo:1.02,casca:.85,evelyn:.3,repique:.95,monark:1.15,fierro:.95,cesar:.25,hammer:.6,onca:1,cicatriz:.6,vale:.3,baguira:.9,gunga:.95,rasta:.6,tamiris:.35,jucy:.3,robert:.8,rosinha:.3,cabelinho:.12,pompinha:.25,bailarina:.3,gato:.45,estrela:.22,scorpiao:.85,pigmeo:0,zegrande:1.05,joaozinho:.4,alegria:.25,nega:.3,mosquito:.4,p1:.3,p2:.85,p3:.3,talo:.1},brazoDe=(k,d)=>d&&d.kid?0:BRAZO[k]??(d&&d.sex==='f'?.3:.65);
 const F_PIEL=`
 uniform vec4 uTatu;uniform float uTaE;uniform float uDes;uniform vec3 uCue;
 /* relieve de los músculos (m), sobre un cuerpo de escala 1: pecho, abdomen, costados y espalda */
@@ -40,7 +42,18 @@ float musc(vec3 p){float x=abs(p.x),y=p.y,h=0.;
   for(int i=0;i<4;i++){float u=y-(1.225-.034*float(i))-.42*(x-.125);h-=.0030*surco(u,.0070)*smoothstep(.095,.112,x)*smoothstep(.160,.140,x);}h-=.0036*surco(y-1.030-1.05*(x-.060),.0100)*smoothstep(.050,.070,x)*smoothstep(.150,.120,x);}
  else{h-=.0060*surco(x,.0110)*smoothstep(1.02,1.06,y)*smoothstep(1.47,1.40,y);h+=.0045*surco(x-.040,.022)*smoothstep(1.03,1.08,y)*smoothstep(1.30,1.20,y);float es=1.285+.55*(x-.060);h-=.0045*surco(y-es,.0120)*smoothstep(.045,.070,x)*smoothstep(.165,.140,x);h-=.0038*surco(x-.066-.10*(1.40-y),.0120)*smoothstep(1.27,1.31,y)*smoothstep(1.45,1.40,y);h-=.0032*surco(y-1.115-.95*(x-.050),.0140)*smoothstep(.055,.080,x)*smoothstep(.170,.140,x);}
  return h;}
-uniform vec3 uHL[3],uHR[3];
+uniform vec3 uHL[3],uHR[3];uniform float uBra;
+/* brazos marcados. a: 0 por dentro, 1.57 adelante, 3.14 por fuera, -1.57 atrás; t: de hombro a codo y de codo a muñeca */
+float wa(float a){return mod(a+3.14159,6.28318)-3.14159;}
+float gau(float x,float y){return exp(-x*x-y*y);}
+float musb(float t,float a){float l=wa(a-3.14159),L=abs(l),h=0.,w=1.50*pow(max(1.-t/.50,0.),.62);
+ h+=.0046*smoothstep(w+.12,w-.40,L)*smoothstep(.54,.40,t)*smoothstep(-.1,.15,t);h-=.0034*surco(L-w-.06,.18)*smoothstep(.56,.46,t)*smoothstep(.0,.10,t);h-=.0008*(surco(l+.42*(1.-t/.5),.12)+surco(l-.46*(1.-t/.5),.12))*smoothstep(.40,.25,t)*smoothstep(.02,.12,t);
+ float b=wa(a-1.55);h+=.0062*gau((t-.62)/.21,b/.66);h-=.0036*surco(b-.96+.22*smoothstep(.6,.95,t),.17)*smoothstep(.36,.52,t)*smoothstep(1.,.84,t);h-=.0032*surco(b+.90-.20*smoothstep(.6,.95,t),.18)*smoothstep(.22,.44,t)*smoothstep(1.,.84,t);
+ float r=wa(a+1.50);h+=.0050*gau((t-.42)/.19,(r+.72)/.45)+.0048*gau((t-.46)/.22,(r-.62)/.45);h-=.0026*surco(abs(r)-.06-.55*smoothstep(.46,.74,t),.15)*smoothstep(.34,.52,t)*smoothstep(.99,.84,t);h+=.0030*gau((t-1.)/.065,r/.32);
+ h+=.0009*max(uBra-.6,0.)*surco(b-.52-.13*sin(t*10.),.060)*smoothstep(.40,.55,t)*smoothstep(1.04,.92,t);return h;}
+float musf(float t,float a){float h=.0046*gau((t-.12)/.20,wa(a-2.25)/.48)+.0038*gau((t-.28)/.22,wa(a-.30)/.62)+.0036*gau((t-.28)/.22,wa(a+2.35)/.58);
+ h-=.0024*surco(wa(a-1.45-.30*t),.20)*smoothstep(-.02,.12,t)*smoothstep(.80,.5,t);h-=.0018*surco(wa(a-2.92+.10*t),.16)*smoothstep(.02,.16,t)*smoothstep(.72,.45,t);h-=.0011*surco(wa(a+2.35),.13)*smoothstep(.12,.26,t)*smoothstep(.80,.55,t);h-=.0020*surco(wa(a+1.32),.17)*smoothstep(.05,.18,t)*smoothstep(.92,.7,t);
+ h+=.0010*(surco(wa(a-1.02),.085)+surco(wa(a-1.38),.075))*smoothstep(.68,.82,t)*smoothstep(1.02,.94,t);h+=.0010*max(uBra-.6,0.)*surco(wa(a-1.95-.42*sin(t*5.2)),.065)*smoothstep(.05,.18,t)*smoothstep(.86,.70,t);return h;}
 void main(){vec3 N=normalize(vN),e=vW-cameraPosition,rd=normalize(e);if(dot(N,rd)>.2)N=normalize(N-rd*dot(N,rd));float ao=vC.a;
 #ifdef CARA
  vec3 t=texture2D(tCara,vU).rgb,al=t*t;float l=dot(t,vec3(.33));vec2 g=vec2(dFdx(l),dFdy(l));vec3 p1=dFdx(vW),p2=dFdy(vW);float dt=dot(p1,cross(p2,N));vec3 gr=sign(dt)*(g.x*cross(p2,N)+g.y*cross(N,p1));N=normalize(abs(dt)*N-gr*.0006);
@@ -62,6 +75,12 @@ void main(){vec3 N=normalize(vN),e=vW-cameraPosition,rd=normalize(e);if(dot(N,rd
    float w=min(fwidth(f.y)+.5*min(fwidth(q.x),.3),.10);al=mix(al,al*.20+vec3(.010,.014,.018),smoothstep(.085+w,.045,g)*.80*smoothstep(1.9,1.35,abs(cu.x)));}}
 #endif
  #ifndef CARA
+ if(uBra>.02&&abs(vP.x)>.13&&vP.y>.62&&vU.x<.6){float sg=vP.x>0.?1.:-1.;vec3 h0=vP.x>0.?uHL[0]:uHR[0],h1=vP.x>0.?uHL[1]:uHR[1],h2=vP.x>0.?uHL[2]:uHR[2],a=h1-h0,b=h2-h1,q0=vP-h0,q1=vP-h1;float t=dot(q0,a)/dot(a,a),t2=dot(q1,b)/dot(b,b);vec3 ea=normalize(a),eb=normalize(b),r0=q0-ea*dot(q0,ea),r1=q1-eb*dot(q1,eb);
+  float w=smoothstep(-.10,.10,t2),k_=uBra*smoothstep(-.12,.06,t)*smoothstep(1.06,.96,t2),mu=0.;vec3 g=vec3(0.),z=vec3(0.,0.,1.);
+  /* la pendiente se saca sobre el cuerpo en reposo y viaja con la piel: así el relieve queda liso */
+  if(w<.999){vec3 c=cross(ea,z)*sg;float an=atan(r0.z,dot(r0,c)),m0=musb(t,an),r=max(length(r0),.012);g+=(1.-w)*(ea*(musb(t+.012,an)-m0)/(.012*length(a))+normalize(cross(ea,r0))*-sg*(musb(t,an+.03)-m0)/(.03*r));mu+=(1.-w)*m0;}
+  if(w>.001){vec3 c=cross(eb,z)*sg;float an=atan(r1.z,dot(r1,c)),m0=musf(t2,an),r=max(length(r1),.012);g+=w*(eb*(musf(t2+.012,an)-m0)/(.012*length(b))+normalize(cross(eb,r1))*-sg*(musf(t2,an+.03)-m0)/(.03*r));mu+=w*m0;}
+  g*=k_;mu*=k_;vec3 px=dFdx(vW),py=dFdy(vW),k1=cross(py,N),k2=cross(N,px);float dt=dot(px,k1);N=normalize(abs(dt)*N-sign(dt)*(dot(g,dFdx(vP))*k1+dot(g,dFdy(vP))*k2));ao*=clamp(1.+mu*52.,.60,1.08);}
  if(uDes>.5&&vP.y>.95&&abs(vP.x)<.24){float mu=musc(vP/uDes);vec3 px=dFdx(vW),py=dFdy(vW),r1=cross(py,N),r2=cross(N,px);float dt=dot(px,r1);N=normalize(abs(dt)*N-sign(dt)*(dFdx(mu)*r1+dFdy(mu)*r2));ao*=clamp(1.+mu*42.,.62,1.08);}
  #endif
  float nl=dot(N,uL),sh=somb(normalize(vN));float lu=dot(al,vec3(.3,.59,.11)),osc=smoothstep(.34,.06,lu);
@@ -94,8 +113,8 @@ void main(){vec3 N=normalize(vN),e=vW-cameraPosition,rd=normalize(e);float cara=
  {float w=max(fwidth(vR.x),.004);if(uMangaD>0.){float d=vR.y+.5-uMangaD/2.2,z=max(fwidth(vR.y),.0015);al=mix(al,uManga,smoothstep(-z,z,d));al*=1.-.42*smoothstep(z*1.5+.004,0.,abs(d-.002));}else al=mix(al,MANGA,smoothstep(-w,w,vR.x));al*=1.-.16*smoothstep(.018,.004,abs(vR.x));}
  if(vE>1.5){float s=.5+.5*sin(vU.x*1900.);al*=.80+.20*s;ao*=1.-.35*smoothstep(.10,0.,vU.y);}
  else{vec3 m=texture2D(tRopa,vU).rgb;vec2 q=(m.rg*2.-1.)*(1.-canto);
-  /* trama del tejido */vec2 w=vU*vec2(560.);float lod=clamp(1.5-length(fwidth(w))*1.2,0.,1.);q=q*1.55+vec2(sin(w.x*6.283),sin(w.y*6.283))*.035*lod;
-  N=relieve(N,vU,clamp(q,-.93,.93));ao*=mix(1.,mix(1.,m.b,.80),1.-canto);
+  /* trama del tejido */vec2 w=vU*vec2(560.);float lod=clamp(1.5-length(fwidth(w))*1.2,0.,1.);q*=1.30;q/=sqrt(1.+dot(q,q)*.62);q+=vec2(sin(w.x*6.283),sin(w.y*6.283))*.030*lod;
+  N=relieve(N,vU,clamp(q,-.93,.93));ao*=mix(1.,mix(1.,smoothstep(.02,1.,m.b),.86),1.-canto);
   if(canto<.5&&dentro<.5){vec2 a=(vU-uLogo.xy)/uLogo.zw,z=clamp(a,0.,1.);vec4 k=texture2D(tLogo,z);if(z==a&&uLogo.x<5.&&k.a>.004){vec3 q=k.rgb/k.a;al=mix(al,q*q,k.a*.96);}}}
  /* por dentro la tela también se ve: más oscura, pero no un hoyo negro */al*=mix(1.,.56,dentro);ao*=mix(1.,.66,dentro);
  float nl=dot(N,uL),sh=somb(N);float d=clamp((nl+.16)/1.16,0.,1.);d=mix(d,d*d*(3.-2.*d),.25);vec3 c=al*(uSun*d*sh+ambiente(N)*ao*mix(vec3(1.),vec3(1.05,.97,.92),1.-ao));
@@ -194,7 +213,7 @@ Object.assign(Escena.prototype,{
     const vac=function(){this.array=new this.array.constructor(0)},at=(k,T,s,nm)=>g.setAttribute(k,new THREE.BufferAttribute(T,s,nm).onUpload(vac));at('position',P,3,true);at('aN',N,4);at('aC',C,4,true);at('aU',U,2);at('aB',H,4);at('aW',W,4,true);at('aM1',A1,3);at('aM2',A2,3);at('aM3',A3,3);g.setIndex(new THREE.BufferAttribute(I,1));
     const b=preparaReal(d),B=[];if(d.cord)alCostado(M,P,N,H,W,b,ladoCuerda(((cara||'').match(/(\w+)\.jpg/)||[])[1]));for(let k=0;k<NHR*3;k++)B.push(new THREE.Vector4());const f=x=>({value:x}),v3=a=>({value:new THREE.Vector3(...a)}),v2=(x,y)=>({value:new THREE.Vector2(x,y)}),[tc,tr,tl]=await Promise.all([this.textura(cara,{mip:true}),this.textura(`real/r_${d.molde}.jpg`,{mip:true}),d.logo?this.textura(d.logo[0],{mip:true,pre:true}):null]),pt=c=>c.map(x=>Math.pow(x,1.1));
     this.U.uContra=this.U.uContra||v3([.10,.16,.26]);this.U.uFrente=this.U.uFrente||v3([.10,.085,.075]);
-    const gG=v3([0,.12,0]),u={B:{value:B},uG:gG,uGf:{value:gG.value},uBo:f(M.st?P[M.st[0]*3+1]/32767*2+.040*d.hs:-9),uLuz:f(0),uAura:v3([0,0,0]),tCara:f(tc),tRopa:f(tr),tLogo:f(tl),uLogo:{value:new THREE.Vector4(...(d.logo?d.logo.slice(1):[9,9,1,1]))},uMira:v2(...(d.ojo?d.ojo.slice(0,2):[0,0])),uOjo:v3(d.ojo?d.ojo.slice(2):[.53,9,-9]),uIriC:v3(d.iris),uCie:f(0),uSudor:f(.55),uTatu:{value:new THREE.Vector4(...(d.tatu||[0,0,0,0]))},uTaE:f(d.tatuE||0),uCue:v3(d.cue||[9,0,.02]),uDes:f(d.desn?d.s:0),uHL:{value:['SL','EL','HL'].map(k=>new THREE.Vector3(...b.bind[k]))},uHR:{value:['SR','ER','HR'].map(k=>new THREE.Vector3(...b.bind[k]))},uMangaD:f(d.mangaD||0),uManga:v3(d.ropa[2].map(x=>Math.pow(x,2.2))),uC1:v3(pt(d.cord2[0])),uC2:v3(pt(d.cord2[1])),uLisoC:f(d.cord?0:1),uCara:v2(0,0)};if(d.tinte){u.uTi1=v3(pt(d.tinte[0]));u.uTi2=v3(pt(d.tinte[1]))}
+    const gG=v3([0,.12,0]),u={B:{value:B},uG:gG,uGf:{value:gG.value},uBo:f(M.st?P[M.st[0]*3+1]/32767*2+.040*d.hs:-9),uLuz:f(0),uAura:v3([0,0,0]),tCara:f(tc),tRopa:f(tr),tLogo:f(tl),uLogo:{value:new THREE.Vector4(...(d.logo?d.logo.slice(1):[9,9,1,1]))},uMira:v2(...(d.ojo?d.ojo.slice(0,2):[0,0])),uOjo:v3(d.ojo?d.ojo.slice(2):[.53,9,-9]),uIriC:v3(d.iris),uCie:f(0),uSudor:f(.55),uTatu:{value:new THREE.Vector4(...(d.tatu||[0,0,0,0]))},uTaE:f(d.tatuE||0),uCue:v3(d.cue||[9,0,.02]),uDes:f(d.desn?d.s:0),uBra:f(brazoDe((((cara||'').match(/(\w+)\.jpg/)||[])[1]),d)),uHL:{value:['SL','EL','HL'].map(k=>new THREE.Vector3(...b.bind[k]))},uHR:{value:['SR','ER','HR'].map(k=>new THREE.Vector3(...b.bind[k]))},uMangaD:f(d.mangaD||0),uManga:v3(d.ropa[2].map(x=>Math.pow(x,2.2))),uC1:v3(pt(d.cord2[0])),uC2:v3(pt(d.cord2[1])),uLisoC:f(d.cord?0:1),uCara:v2(0,0)};if(d.tinte){u.uTi1=v3(pt(d.tinte[0]));u.uTi2=v3(pt(d.tinte[1]))}
     const V=m=>GLSL_HR.replace('GESTO',m===1||m===3?'vec3(0.)':GESTO_)+`varying vec3 vN,vW,vR,vP;varying vec4 vC;varying vec2 vU;varying float vE;void main(){vP=position*2.;vec3 n;vec3 p=mueve(position,n);vN=n;vW=p;vC=aC;vU=aU;vE=aN.w;vR=${m===2?'gT':'aM1'};gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);${m===3?'/* la basta gana por poco al talón que se levanta */{float k=.050*smoothstep(.42,.26,vP.y)*min(1.,max(dot(normalize(n),normalize(cameraPosition-p)),0.)*2.5);vec4 a=viewMatrix*vec4(p,1.),z=projectionMatrix*vec4(a.xy,a.z+k,1.);gl_Position.z=z.z/z.w*gl_Position.w;}':''}}`;
     const Q=(fs,def,op,m,ex)=>{const z=this.mat(ex?Object.assign({},u,ex):u,V(m),(def||'')+'uniform float uSudor,uCie;uniform sampler2D tCara;'+GLSL_CUERPO+fs,op||{});z.extensions={derivatives:true};return z},D2={side:THREE.DoubleSide},TR={transparent:true,depthWrite:true},hz={0:()=>Q(F_PIEL,'#define CARA 1\n'),1:()=>Q(F_PIEL),2:()=>Q(F_ROPA,d.tinte?'#define TINTE 1\n':'',D2,3),3:()=>Q(F_OJO),5:()=>Q(F_PESTANA,'',{...TR,...D2}),6:()=>Q(F_CORDEL),7:()=>Q(F_MECHON,'',{...TR,...D2},2),8:()=>Q(F_TRENZA,'',{},1),9:()=>Q(F_LISO,'',D2,1)},he={};
     const mats=li.map(t=>{if(t>=100){const c=cap[t-100];return Q(F_PELO,'',{...TR},1,{uDens:f(c.dens),uEsc:f(c.esc),uRiz:f(c.riz)})}return he[t]||(he[t]=hz[t]())});
