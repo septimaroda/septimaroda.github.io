@@ -17,4 +17,4 @@ Juego y escuela de capoeira en 3D para el celular, en español, portugués, ingl
 - Espíritus: dibujos propios y siluetas de Lorc, Delapouite y otros de [game-icons.net](https://game-icons.net), CC BY 3.0, modificadas.
 - Cuerpos: base anatómica de [MakeHuman](http://www.makehumancommunity.org), CC0.
 - Programas: three.js, @noble/curves y @noble/hashes, licencia MIT.
-- Los personajes son dibujos inspirados en personas reales; las caras son inventadas.
+- Los personajes son dibujos inspirados en personas reales. A quienes tienen foto de cerca se les dibujó la cara con medidas; ninguna foto va dentro del juego.
