@@ -34,6 +34,9 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 <style>
 #carga{z-index:30;background:radial-gradient(120% 70% at 50% 100%,#d9663a 0,#8e2f3f 45%,var(--vino) 100%);align-items:center;justify-content:center;gap:22px;transition:opacity .5s}
 #carga img{width:min(300px,70vw);height:auto}#carga p{font-size:17px}
+.idis{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:min(330px,90vw)}.idis button{min-height:40px;padding:0 14px;border-radius:20px;font-weight:700;font-size:15.5px;background:rgba(255,244,222,.15);color:var(--crema)}.idis button[aria-pressed=true]{background:var(--crema);color:var(--vino)}
+.globo{display:flex!important;align-items:center;justify-content:center;gap:6px}.globo i{width:21px;height:21px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 2.6 4.2 5.6 4.2 9s-1.2 6.4-4.2 9c-3-2.6-4.2-5.6-4.2-9S9 5.6 12 3z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M3 12h18M12 3c3 2.6 4.2 5.6 4.2 9s-1.2 6.4-4.2 9c-3-2.6-4.2-5.6-4.2-9S9 5.6 12 3z'/%3E%3C/svg%3E") center/contain no-repeat}.globo b{font-weight:800;font-size:15px}
+#lidi{position:fixed;inset:0;z-index:31;display:grid;place-items:center;background:rgba(20,6,12,.68)}#lidi>div{width:min(350px,90vw);max-height:92vh;overflow-y:auto;padding:22px 20px 24px;border-radius:26px;background:#4a1a2a;color:var(--crema);box-shadow:0 0 0 2px rgba(247,183,51,.55),0 18px 50px rgba(0,0,0,.5)}#lidi h2{font-size:27px;text-align:center;margin:0 0 16px}#lidi .idis{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:none}#lidi .idis button{min-height:52px;border-radius:26px;font:400 19px/1 var(--tit)}
 #autor{position:absolute;left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12.5px;line-height:1.45;font-weight:500;opacity:.78}#autor span{display:inline-block}@media(orientation:landscape),(min-width:540px){#autor span+span::before{content:'· '}}@media(max-width:350px){#autor{font-size:10.5px}}#mas .autor{font-size:12px;line-height:1.4;text-align:center;opacity:.7;margin:0}
 #carga .pri{width:min(300px,78vw);min-height:64px;font-size:25px;animation:late 1.2s ease-in-out infinite}#carga.lista .barra,#carga.lista #ct{display:none}#carga.lista{cursor:pointer}@keyframes late{50%{transform:scale(1.045)}}
 .barra{width:min(260px,64vw);height:10px;border-radius:5px;background:rgba(255,244,222,.22);overflow:hidden}.barra i{display:block;height:100%;width:3%;border-radius:5px;background:linear-gradient(90deg,var(--siete)) 0 0/min(260px,64vw) 100%;transition:width .2s}
@@ -41,9 +44,10 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #iris{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0}
 #bandas{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}#bandas i{position:absolute;left:0;right:0;height:14vh;background:rgba(6,3,5,.94);transform:translateY(-101%);transition:transform .22s cubic-bezier(.2,.8,.3,1)}#bandas i+i{top:auto;bottom:0;height:19vh;transform:translateY(101%)}#bandas.on i{transform:none}@media(orientation:landscape){#bandas i{height:10vh}#bandas i+i{height:10vh}}#iris::before{content:'';position:absolute;inset:0;padding:9px;background:conic-gradient(from 210deg,var(--siete),#ff3b46);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}#iris::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(255,90,220,.42),inset 0 0 26px rgba(80,200,255,.45)}
 </style>
-<div id="carga" class="capa"><img src="img/logo.png" alt="7ma Roda Capoeira" width="640" height="442"><div class="barra" role="progressbar" aria-label="Carga"><i id="cb"></i></div><p id="ct">Armando la roda</p><button id="bempieza" class="pri" hidden>Toca para empezar</button><small id="autor"><span data-t="autor">Creador: Marco Marchant Muñoz (Instructor Monark)</span> <span data-t="autorG">Centro Cultural y Deportivo Biriba Nativa</span></small></div>
+<div id="carga" class="capa"><img src="img/logo.png" alt="7ma Roda Capoeira" width="640" height="442"><div class="barra" role="progressbar" aria-label="Carga"><i id="cb"></i></div><p id="ct">Armando la roda</p><button id="bempieza" class="pri" hidden>Toca para empezar</button><div class="idis" role="group"></div><small id="autor"><span data-t="autor">Creador: Marco Marchant Muñoz (Instructor Monark)</span> <span data-t="autorG">Centro Cultural y Deportivo Biriba Nativa</span></small></div>
 <audio id="sal" playsinline preload="none"></audio>
 <div id="iris" aria-hidden="true"></div>
+<div id="lidi" role="dialog" aria-modal="true" hidden><div><h2></h2><div class="idis" role="group"></div></div></div>
 <div id="bandas" aria-hidden="true"><i></i><i></i></div>
 <div id="velo"></div>
 
@@ -149,7 +153,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 <style>
 #menu{z-index:6;pointer-events:none;background:linear-gradient(rgba(58,20,32,.58),rgba(58,20,32,0) 20%,rgba(58,20,32,0) 40%,rgba(58,20,32,.80) 60%,rgba(58,20,32,.96) 74%)}#menu>*{pointer-events:auto}
 #menu .cab{display:flex;justify-content:space-between;align-items:flex-start;flex:none}#menu .cab img{width:min(148px,38vw);height:auto;margin:2px 0 0 0;filter:drop-shadow(0 2px 10px rgba(40,10,20,.7));pointer-events:none}
-.ops{display:flex;gap:8px}.ops button{width:44px;height:44px;border-radius:50%;background:rgba(58,20,32,.62);font-weight:800;font-size:15px;display:grid;place-items:center}.ops svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ops{display:flex;gap:8px}.ops .globo{width:auto!important;padding:0 13px 0 11px;border-radius:22px!important}.ops button{width:44px;height:44px;border-radius:50%;background:rgba(58,20,32,.62);font-weight:800;font-size:15px;display:grid;place-items:center}.ops svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 /* tu jugador al centro, con una flecha a cada lado para cambiarlo */
 #vit{flex:1;min-height:90px;display:flex;align-items:center;justify-content:space-between;touch-action:pan-y;margin:0 -6px}#vit button{width:58px;height:58px;border-radius:50%;background:linear-gradient(#ffd45c,#f7a72a);box-shadow:0 5px 0 #a8551a,0 10px 22px rgba(40,10,20,.5),inset 0 2px 0 rgba(255,255,255,.55);display:grid;place-items:center;flex:none}#vit button:active{transform:translateY(4px);box-shadow:0 1px 0 #a8551a}#vit i{width:17px;height:17px;border:solid var(--vino);border-width:0 0 6px 6px;border-radius:2px;transform:rotate(45deg);margin-left:7px}#vit #bsig i{transform:rotate(225deg);margin:0 7px 0 0}
 #menu .pie{display:grid;gap:11px;width:100%;max-width:460px;align-self:center;flex:none}
@@ -159,11 +163,11 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 .tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tri .sec{font-size:17.5px;padding:7px 5px;min-height:50px;white-space:nowrap}#menu .tri{grid-template-columns:.86fr 1fr 1.02fr 1.02fr;gap:7px}#menu .tri .sec{font-size:clamp(14.5px,4.25vw,17.5px);padding:7px 2px}
 @media (max-height:660px) and (orientation:portrait){#menu .pie{gap:8px}#mele{display:none}#mret i{width:52px;height:52px}#mret button{width:62px;font-size:12px;gap:5px}#mfic b{font-size:33px}#mfic span{font-size:13.5px;margin-top:2px}#vit button{width:52px;height:52px}#menu .cab img{width:112px}.tri .sec{min-height:44px;font-size:16px}#menu .pri{min-height:52px}}
 /* todo lo demás, en una hoja aparte */
-#mas>div{max-height:100%;overflow-y:auto;scrollbar-width:none}#mas{z-index:8;background:linear-gradient(rgba(58,20,32,.62),rgba(58,20,32,.975) 34%)}#mas h2{font-size:34px;text-align:center}#mas .bl{display:grid;gap:8px}#mas h3{font:400 18px/1 var(--tit);color:#ffd35c;margin:4px 0 0}#mas .ig{font-size:15px;text-align:center}#mas .ig a{font-weight:800;padding:9px;display:inline-block}
+#mas>div{max-height:100%;overflow-y:auto;scrollbar-width:none}@media(orientation:portrait){#mas .hoja>div,#mas>div{gap:9px}#mas .op{min-height:44px}#mas .dosop{gap:8px}#mas .ig{margin:0}#mas .ig a{padding:4px 9px}}#mas{z-index:8;background:linear-gradient(rgba(58,20,32,.62),rgba(58,20,32,.975) 34%)}#mas h2{font-size:34px;text-align:center}#mas .bl{display:grid;gap:8px}#mas h3{font:400 18px/1 var(--tit);color:#ffd35c;margin:4px 0 0}#mas .ig{font-size:15px;text-align:center}#mas .ig a{font-weight:800;padding:9px;display:inline-block}
 .dosop{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dosop>.op:last-child:nth-child(odd){grid-column:1/-1}.op{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:50px;padding:0 16px;border-radius:25px;background:rgba(255,244,222,.14);width:100%;font-size:16px;font-weight:700;text-align:left;line-height:1.1}.op b{color:#ffd35c;white-space:nowrap}
 </style>
 <section id="menu" class="capa" hidden>
-  <div class="cab"><img src="img/logo.png" alt="7ma Roda Capoeira" width="640" height="442"><div class="ops"><button id="bidi" aria-label="Português"></button><button id="bson"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path id="ond" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path id="tac" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="bmas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div></div>
+  <div class="cab"><img src="img/logo.png" alt="7ma Roda Capoeira" width="640" height="442"><div class="ops"><button id="bidi" class="globo"></button><button id="bson"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path id="ond" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path id="tac" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="bmas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button></div></div>
   <div id="vit"><button id="bant"><i></i></button><button id="bsig"><i></i></button></div>
   <div class="pie"><div id="mfic" aria-live="polite"><small></small><b></b><span></span></div><div id="mele"><b data-t="eligeP"></b><button id="bquien"></button></div><div id="mret" role="group"></div><button class="pri" id="bjugar"></button><div class="tri"><button class="sec" id="btorre" data-t="torB"></button><button class="sec" id="blin"></button><button class="sec" id="bruta" data-t="ciudades"></button><button class="sec" id="baprende" data-t="e_escuela"></button></div></div>
 </section>
@@ -205,7 +209,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 /* la introducción: un folleto de cordel */
 #his{z-index:8;padding:0;touch-action:none;color:var(--ht,#1c1310);--hp:#f3dfa2;--hc:#c4281c}
 #hbar{position:absolute;top:var(--ar);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:4px}#hbar i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ht) 24%,transparent);overflow:hidden}#hbar b{display:block;height:100%;width:0;border-radius:2px;background:var(--ht)}
-#hidi{position:absolute;top:calc(var(--ar) + 9px);left:max(12px,env(safe-area-inset-left,0px));width:44px;height:36px;border-radius:18px;font:400 17px/1 var(--tit);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ht) 55%,transparent)}#his.vivo #hidi{box-shadow:inset 0 0 0 2px rgba(255,244,222,.6)}
+#hidi{position:absolute;top:calc(var(--ar) + 9px);left:max(12px,env(safe-area-inset-left,0px));min-width:44px;height:40px;padding:0 13px 0 11px;border-radius:20px;font:400 17px/1 var(--tit);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ht) 55%,transparent)}#his.vivo #hidi{box-shadow:inset 0 0 0 2px rgba(255,244,222,.6)}
 #hsalta{position:absolute;top:calc(var(--ar) + 7px);right:max(12px,env(safe-area-inset-right,0px));min-height:40px;padding:0 15px 0 18px;border-radius:20px;font:400 18px/1 var(--tit);background:var(--ht);color:var(--hp);display:flex;align-items:center;gap:9px}#hsalta::after{content:'';width:15px;height:13px;background:currentColor;clip-path:polygon(0 0,53% 50%,53% 0,100% 50%,53% 100%,53% 50%,0 100%)}#his.vivo #hsalta{background:rgba(30,8,16,.72);color:var(--crema)}#his.espera #htxt{display:none}#htxt small{display:none;font-size:13.5px;font-weight:600;opacity:.62;margin-top:12px}#his.primera #htxt small{display:block}#his.espera::after{content:attr(data-e);position:absolute;left:0;right:0;top:46%;text-align:center;font:400 22px/1.2 var(--tit);color:#171a22;opacity:.75}
 #htxt{position:absolute;opacity:0;transform:translateY(8px);transition:opacity .28s,transform .28s;pointer-events:none}#htxt.on{opacity:1;transform:none}#htxt h2{font-size:clamp(23px,6.6vw,34px);color:var(--hc);margin-bottom:5px}#htxt p{font-size:clamp(16px,4.35vw,21px);line-height:1.34;font-weight:700;text-wrap:pretty}#htxt span{opacity:.36;transition:opacity .16s}#htxt span.on{opacity:1}
 #his.vivo #htxt.ho{left:50%!important;top:auto!important;bottom:26px;height:auto!important;width:min(620px,70vw)!important;transform:translateX(-50%);text-align:center!important}#htxt.ho{display:flex;flex-direction:column;justify-content:center}#htxt.ho h2{font-size:clamp(28px,4.2vh + 1vw,46px);margin-bottom:12px}#htxt.ho p{font-size:clamp(17px,2.4vh + .5vw,26px);line-height:1.42}
@@ -213,7 +217,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #his.vivo{color:var(--crema)!important}#his.vivo #hbar i{background:rgba(255,244,222,.34)}#his.vivo #hbar b{background:#fff4de}#his.vivo #htxt h2{color:#ffd35c}#his.vivo #hsalta{text-shadow:0 1px 6px #2a0e18}#his.vivo #htxt{text-shadow:0 2px 0 rgba(58,20,32,.8),0 0 14px rgba(30,8,16,.95),0 0 4px rgba(30,8,16,.9)}
 @media (max-height:620px) and (orientation:portrait){#htxt h2{font-size:21px;margin-bottom:3px}#htxt p{font-size:15px;line-height:1.28}}
 </style>
-<section id="his" class="capa" hidden><img id="hlogo" src="img/logo.png" alt="" width="640" height="442"><div id="hbar" aria-hidden="true"></div><button id="hidi"></button><button id="hsalta"></button><div id="htxt" aria-live="polite"><h2></h2><p></p><small data-t="avanzaH"></small></div><button id="hentra" class="pri" hidden></button></section>
+<section id="his" class="capa" hidden><img id="hlogo" src="img/logo.png" alt="" width="640" height="442"><div id="hbar" aria-hidden="true"></div><button id="hidi" class="globo"></button><button id="hsalta"></button><div id="htxt" aria-live="polite"><h2></h2><p></p><small data-t="avanzaH"></small></div><button id="hentra" class="pri" hidden></button></section>
 <section id="quien" class="capa" hidden><div class="cab"><button id="bvolver2" aria-label="Volver"><i></i></button><h2 id="qtit" data-t="quien"></h2></div><div id="qmap" class="sin"><canvas aria-hidden="true"></canvas><div><b></b><small></small></div></div><div id="qpie"><div id="qfic" aria-live="polite"><small></small><b></b><span><svg viewBox="0 0 15 18" aria-hidden="true"><path fill="currentColor" d="M7.5 0a7 7 0 0 1 7 7c0 4.6-7 11-7 11s-7-6.4-7-11a7 7 0 0 1 7-7zm0 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg><em style="font-style:normal"></em></span><p></p></div><div id="qlug" role="group"></div><div id="gentes"></div><button class="pri" id="bjugarc"></button></div></section>
 <section id="lin" class="capa" hidden><div class="cab"><button id="blinv" aria-label="Volver"><i></i></button><h2 data-t="n_linea"></h2></div><div id="linyo" class="col"><button id="lincam"><i></i><em data-t="cambiar"></em></button><label><small data-t="n_apodo"></small><input id="linn" type="text" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label></div><label id="linlu" class="col" hidden><small data-t="n_lugar"></small><select id="linu"></select></label><div class="juem col" id="linj"></div><div id="linmapa" class="col" hidden><canvas id="lmapa" aria-hidden="true"></canvas><p id="lmtx"><b></b><span></span></p></div><div id="linl" class="col" role="status"></div><div id="lincomo" class="col"><h3 data-t="n_como"></h3><ol></ol><p data-t="n_ve"></p></div></section>
 <button id="chbot" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path fill="currentColor" d="M14 3C7.4 3 2 7.4 2 12.9c0 3 1.6 5.6 4.1 7.4-.2 1.6-.9 3-1.9 4.1-.4.4 0 1 .5.9 2.700-.400 4.800-1.500 6.200-2.700 1 .2 2 .3 3.100.3 6.600 0 12-4.500 12-10S20.600 3 14 3z"/><g fill="#ffb52e"><circle cx="8.700" cy="13" r="1.900"/><circle cx="14" cy="13" r="1.900"/><circle cx="19.300" cy="13" r="1.900"/></g></svg><span></span><b hidden></b></button>
@@ -342,7 +346,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 </style>
 <section id="torre" class="capa" hidden><div class="cab"><button id="btorv" aria-label="Volver"><i></i></button><h2 data-t="torT"></h2><div id="tormed"></div></div><p id="tord"></p><div id="torp"></div><div class="jue difs" role="group"></div><button class="pri" id="btor"></button></section>
 <section id="pausa" class="capa hoja" hidden><div><h2 data-t="pausa"></h2><button class="pri" id="bsigue" data-t="seguir"></button><button class="sec" id="bcamb" data-t="cambiarP"></button><div class="dos"><button class="sec" id="brep" data-t="repetir"></button><button class="sec" id="bsale" data-t="salir"></button></div><div class="dosop"><button class="op" id="bdif"><span data-t="difT"></span><b></b></button><button class="op" id="bbot2"><span data-t="botones"></span><b></b></button><button class="op" id="blen2"><span data-t="rep"></span><b></b></button><button class="op" id="bayu"><span data-t="ayudas"></span><b></b></button><button class="op" id="bmus2"><span data-t="musica"></span><b></b></button><button class="op" id="bson2"><span data-t="sonido"></span><b></b></button></div><button class="op" id="bcorre" hidden><span data-t="e_corre"></span></button><small class="tec" data-t="teclas"></small></div></section>
-<section id="mas" class="capa hoja" hidden><div><h2 data-t="mas"></h2><div class="bl"><h3 data-t="jueT"></h3><div id="juem"></div></div><div class="bl"><h3 data-t="difT"></h3><div class="jue difs" role="group"></div></div><div class="bl"><h3 data-t="musica"></h3><div class="jue" role="group" id="musm"></div></div><div class="dosop"><button class="op" id="bbot"><span data-t="botones"></span><b></b></button><button class="op" id="bluz"><span data-t="luzT"></span><b></b></button><button class="op" id="blen"><span data-t="rep"></span><b></b></button><button class="op" id="bprueba"><span data-t="probar"></span></button></div><div class="dos"><button class="sec" id="bmov" data-t="mios"></button><button class="sec" id="bhis"></button></div><button class="pri" id="bmascer" data-t="listo"></button><p class="ig"><a href="https://www.instagram.com/septima_roda/" target="_blank" rel="noopener">@septima_roda</a></p><p class="autor"><span data-t="autor"></span><br><span data-t="autorG"></span></p></div></section>
+<section id="mas" class="capa hoja" hidden><div><h2 data-t="mas"></h2><div class="bl"><h3 data-t="jueT"></h3><div id="juem"></div></div><div class="bl"><h3 data-t="difT"></h3><div class="jue difs" role="group"></div></div><div class="bl"><h3 data-t="musica"></h3><div class="jue" role="group" id="musm"></div></div><div class="dosop"><button class="op" id="bidi2"><span data-t="idiomaT"></span><b></b></button><button class="op" id="bbot"><span data-t="botones"></span><b></b></button><button class="op" id="bluz"><span data-t="luzT"></span><b></b></button><button class="op" id="blen"><span data-t="rep"></span><b></b></button><button class="op" id="bprueba"><span data-t="probar"></span></button></div><div class="dos"><button class="sec" id="bmov" data-t="mios"></button><button class="sec" id="bhis"></button></div><button class="pri" id="bmascer" data-t="listo"></button><p class="ig"><a href="https://www.instagram.com/septima_roda/" target="_blank" rel="noopener">@septima_roda</a></p><p class="autor"><span data-t="autor"></span><br><span data-t="autorG"></span></p></div></section>
 <section id="fin" class="capa hoja" hidden><div><h2></h2><p class="txt"></p><div class="mon"></div><dl></dl><div id="apre" hidden><b></b><div></div></div><button class="pri" id="bfin"></button><div class="tri"><button class="sec" id="botra" data-t="otra"></button><button class="sec" id="bper" data-t="persona"></button><button class="sec" id="blug" data-t="lugares"></button></div><p class="ig"><a href="https://www.instagram.com/septima_roda/" target="_blank" rel="noopener">@septima_roda</a></p></div></section>
 
 <style>
@@ -362,30 +366,31 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #fin>div{grid-template-columns:1fr 1fr;column-gap:26px;max-width:840px!important}#fin>div>*{grid-column:1}#fin #apre{grid-area:1/2/4/3;align-self:end}#fin #bfin{grid-area:4/2}#fin .tri{grid-area:5/2}#fin dl{grid-row:4/6;align-self:start}#fin .ig{grid-area:6/1/7/3}.hoja{overflow-y:auto;justify-content:safe flex-end}.hoja>div{gap:8px;max-width:560px}#fin .mon i{width:40px;height:40px}#fin dl{grid-template-columns:1fr 1fr;column-gap:26px}#fin h2{font-size:28px}#pausa h2{font-size:28px}#pausa .op,#mas .op{min-height:44px}#pausa>div,#mas>div{grid-template-columns:1fr 1fr;column-gap:22px;max-width:780px}#pausa h2,#mas h2,#pausa small{grid-column:1/-1}#pausa .dosop{grid-column:2;grid-row:2/4;align-content:start}#mas h2{display:none}#mas h3{margin:0}#mas .ig{padding:0}
 }
 </style>
-<script src="v/8683064/three.min.js"></script>
-<script src="v/8683064/cuerpo.js"></script>
-<script src="v/8683064/escena.js"></script>
-<script src="v/8683064/real.js"></script>
-<script src="v/8683064/espiritu.js"></script>
-<script src="v/8683064/musica.js"></script>
-<script src="v/8683064/cancion.js"></script>
-<script src="v/8683064/textos.js"></script>
-<script src="v/8683064/repertorio.js"></script>
-<script src="v/8683064/mapa.js"></script>
-<script src="v/8683064/mundo.js"></script>
-<script src="v/8683064/estilo.js"></script>
-<script src="v/8683064/pocos.js"></script>
-<script src="v/8683064/roda.js"></script>
-<script src="v/8683064/contacto.js"></script>
-<script src="v/8683064/juego.js"></script>
-<script src="v/8683064/escuela.js"></script>
-<script src="v/8683064/saber.js"></script>
-<script src="v/8683064/personajes.js"></script>
-<script src="v/8683064/historia.js"></script>
-<script src="v/8683064/torre.js"></script>
-<script src="v/8683064/pelicula.js"></script>
-<script src="v/8683064/sala.js"></script>
-<script src="v/8683064/linea.js"></script>
-<script src="v/8683064/charla.js"></script>
+<script src="v/8690084/three.min.js"></script>
+<script src="v/8690084/cuerpo.js"></script>
+<script src="v/8690084/escena.js"></script>
+<script src="v/8690084/real.js"></script>
+<script src="v/8690084/espiritu.js"></script>
+<script src="v/8690084/musica.js"></script>
+<script src="v/8690084/cancion.js"></script>
+<script src="v/8690084/textos.js"></script>
+<script src="v/8690084/repertorio.js"></script>
+<script src="v/8690084/mapa.js"></script>
+<script src="v/8690084/mundo.js"></script>
+<script src="v/8690084/estilo.js"></script>
+<script src="v/8690084/pocos.js"></script>
+<script src="v/8690084/roda.js"></script>
+<script src="v/8690084/contacto.js"></script>
+<script src="v/8690084/juego.js"></script>
+<script src="v/8690084/escuela.js"></script>
+<script src="v/8690084/saber.js"></script>
+<script src="v/8690084/personajes.js"></script>
+<script src="v/8690084/historia.js"></script>
+<script src="v/8690084/torre.js"></script>
+<script src="v/8690084/pelicula.js"></script>
+<script src="v/8690084/lente.js"></script>
+<script src="v/8690084/sala.js"></script>
+<script src="v/8690084/linea.js"></script>
+<script src="v/8690084/charla.js"></script>
 </body>
 </html>

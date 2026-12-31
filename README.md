@@ -1,6 +1,6 @@
 # Séptima Roda, el juego
 
-Juego y escuela de capoeira en 3D para el celular, en español y portugués, con personajes inspirados en la gente de la Séptima Roda (Región del Maule, Chile).
+Juego y escuela de capoeira en 3D para el celular, en español, portugués, inglés, francés, italiano y alemán, con personajes inspirados en la gente de la Séptima Roda (Región del Maule, Chile).
 
 **Jugar:** https://septimaroda.github.io/
 

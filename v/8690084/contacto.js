@@ -22,7 +22,7 @@ const Contacto={fr:null,
     const k=w*a.kk;p=p.slice();p[ix+1]+=a.dy*k;return{p,o:[a.e[0]*k,a.e[2]*k]}},
   /* quién recibe: zona, dirección y fuerza */
   llega(A,B,g,f,cae,tarde){const Z=TOCA[g];if(!Z||!this.vale(A,B))return false;const a=A.act,d=a&&a.dh?a.dh:uni(res(B.pos,A.pos)),o=E.jug[A.m],q=a&&a.esp?'L':'R',oB=E.jug[B.m];let s=o&&o.J?this.punto(o.J,Z[1],q):sum(B.pos,[0,1.2,0]);if(tarde&&oB&&oB.J)s=this.blanco(oB.J,Z[0],d,oB.b.s,s);
-    B.im={t:performance.now()/1000,d:[d[0],d[2]],z:Z[0],f,cae,y0:B.yaw,m:0,pie:Z[0]==='pie'?(o&&E.jug[B.m].J&&lar(res(E.jug[B.m].J.AL,s))<lar(res(E.jug[B.m].J.AR,s))?24:27):0};this.fr={c:M.ciclo()-J.desf,T:cae?.095:.07};E.impacto(s,f);
+    B.im={t:performance.now()/1000,d:[d[0],d[2]],z:Z[0],f,cae,y0:B.yaw,m:0,pie:Z[0]==='pie'?(o&&E.jug[B.m].J&&lar(res(E.jug[B.m].J.AL,s))<lar(res(E.jug[B.m].J.AR,s))?24:27):0};this.fr={c:M.ciclo()-J.desf,T:cae?.095:.07};E.impacto(s,f);golpazo(s,f,cae,B,[d[0],d[2]]);
     const n=M.ahora();M.toca('BD0',n,.55*f+.2,'fx',{r:1.5});M.toca('mk0',n,.55+.25*f);return s},
   /* un instante detenido: el ojo alcanza a ver dónde llegó */
   freno(c){const f=this.fr;if(!f)return 0;const x=(c-f.c)*M.Tc;if(x<0||x>.9)return 0;return(x<f.T?x:f.T*Math.exp(-(x-f.T)*9))/M.Tc},
@@ -37,7 +37,7 @@ const Contacto={fr:null,
     return{p,o:[0,0]}},
   /* lo que se ve en pantalla este cuadro */
   ajusta(A,B,p,dt){let o=[0,0];if(J.modo==='esc'||J.modo==='lec')return{p,o};const a=A.act;if(a&&a.t==='golpe'&&B){const r=this.busca(A,B,p,dt);if(r){p=r.p;o=r.o}}if(A.im){const r=this.siente(A,p,dt);if(r)p=r.p}return{p,o}},
-  texto(g){const t=PARA[g];return t?t[lg()]:''}
+  texto(g){const t=PARA[g];return t?tl(t):''}
 };
 /* el destello del golpe: polvo de tiza, luz corta y un aro que se abre */
 Object.assign(Escena.prototype,{
