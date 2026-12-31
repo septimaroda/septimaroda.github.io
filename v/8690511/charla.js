@@ -18,7 +18,7 @@ const limpioC=s=>typeof s==='string'?limpio(s.slice(0,400).normalize('NFC').repl
 
 const Charla={
   log:[],vis:new Map(),lleg:new Map(),mud:new Map(),mios:[],ult:[],des:new Map(),sin:0,en:'',ab:false,sel:'',esc:false,tl:0,avT:0,
-  on:()=>G.chat!=='n',dice:m=>typeof m.x==='number'?FRASES[m.x][lg()]:m.x,
+  on:()=>G.chat!=='n',dice:m=>typeof m.x==='number'?tl(FRASES[m.x]):m.x,
   /* ---------- lo que escriben los demás. Llega repetido, por la sala y por la conexión directa: se cuenta una vez */
   oye(p,L){let v=this.vis.get(p.id);const pri=!v;if(pri){this.vis.set(p.id,v=new Set());if(this.vis.size>300)this.vis.delete(this.vis.keys().next().value)}if(!Array.isArray(L))return;
     for(const e of L.slice(-CHAT.caben)){if(!Array.isArray(e)||!num(e[0])||v.has(e[0]))continue;v.add(e[0]);if(v.size>50)v.delete(v.values().next().value);
@@ -54,7 +54,7 @@ const Charla={
   /* ---------- la hoja. En plena roda es chica y queda arriba, para seguir viendo los botones */
   abre(){if(!this.en||this.ab)return;clic();this.ab=true;this.sin=0;this.sel='';const c=$('#charla');c.className=this.en;c.hidden=false;$('#chglo').textContent='';this.arma();this.insignia();this.mide();this.pinta(true);if(matchMedia('(hover:hover) and (pointer:fine)').matches)$('#chi').focus()},
   cierra(){if(!this.ab)return;this.ab=false;this.sin=0;const i=$('#chi');if(document.activeElement===i)i.blur();$('#charla').hidden=true;$('#chglo').style.top='';this.escribe(false);this.insignia()},
-  arma(){const c=$('#charla'),on=this.on(),o=$('#chfra');c.classList.toggle('no',!on);$('#chtit').textContent=T('ht');$('#chx').setAttribute('aria-label',T('hc'));$('#chno').textContent=T('hap');$('#chi').placeholder=T('hp');$('#chi').setAttribute('aria-label',T('hp'));$('#chf button').setAttribute('aria-label',T('he'));o.textContent='';o.scrollLeft=0;for(const k of FRA[this.en]||[]){const b=nodo('button','',FRASES[k][lg()]);b.type='button';b.onclick=()=>{if(this.di(k)&&this.en==='roda')this.cierra()};o.append(b)}},
+  arma(){const c=$('#charla'),on=this.on(),o=$('#chfra');c.classList.toggle('no',!on);$('#chtit').textContent=T('ht');$('#chx').setAttribute('aria-label',T('hc'));$('#chno').textContent=T('hap');$('#chi').placeholder=T('hp');$('#chi').setAttribute('aria-label',T('hp'));$('#chf button').setAttribute('aria-label',T('he'));o.textContent='';o.scrollLeft=0;for(const k of FRA[this.en]||[]){const b=nodo('button','',tl(FRASES[k]));b.type='button';b.onclick=()=>{if(this.di(k)&&this.en==='roda')this.cierra()};o.append(b)}},
   pinta(fin){if(!this.ab)return;const c=$('#chlog'),ab=c.scrollHeight-c.scrollTop-c.clientHeight<70,n=Date.now(),k=LIN.P.filter(p=>!p.mia).length;$('#charla header small').textContent=k?T('hn',k+1):T('hn1');if(this.en==='roda')return;c.textContent='';
     if(!this.on()){c.append(nodo('p','inf',T('hoff')));const b=nodo('button','pri',T('hen'));b.onclick=()=>this.prende(true);c.append(b);return}
     c.append(nodo('p','inf',T('hinf')));if(!this.log.length)c.append(nodo('p','inf vac',T(k?'hvac':'hvac1')));let u=null;

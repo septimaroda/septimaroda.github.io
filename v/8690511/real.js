@@ -71,7 +71,7 @@ void main(){vec3 N=normalize(vN),e=vW-cameraPosition,rd=normalize(e);float cara=
   /* trama del tejido */vec2 w=vU*vec2(560.);float lod=clamp(1.5-length(fwidth(w))*1.2,0.,1.);q=q*1.55+vec2(sin(w.x*6.283),sin(w.y*6.283))*.035*lod;
   N=relieve(N,vU,clamp(q,-.93,.93));ao*=mix(1.,mix(1.,m.b,.80),1.-canto);
   if(canto<.5&&dentro<.5){vec2 a=(vU-uLogo.xy)/uLogo.zw,z=clamp(a,0.,1.);vec4 k=texture2D(tLogo,z);if(z==a&&uLogo.x<5.&&k.a>.004){vec3 q=k.rgb/k.a;al=mix(al,q*q,k.a*.96);}}}
- al*=mix(1.,.42,dentro);ao*=mix(1.,.55,dentro);
+ /* por dentro la tela también se ve: más oscura, pero no un hoyo negro */al*=mix(1.,.56,dentro);ao*=mix(1.,.66,dentro);
  float nl=dot(N,uL),sh=somb(N);float d=clamp((nl+.16)/1.16,0.,1.);d=mix(d,d*d*(3.-2.*d),.25);vec3 c=al*(uSun*d*sh+ambiente(N)*ao*mix(vec3(1.),vec3(1.05,.97,.92),1.-ao));
  /* luz que atraviesa el género */c+=al*al*uSun*max(-nl,0.)*sh*.10*(1.-dentro);
  vec3 h=normalize(uL-rd);c+=uSun*.022*pow(max(dot(N,h),0.),12.)*sh*step(0.,nl);float fr=1.-max(dot(N,-rd),0.);c+=al*(uSky*.45+uSun*.05*sh)*pow(fr,3.)*ao;
@@ -104,7 +104,7 @@ void main(){float u=vU.x*9.,i=floor(u),f=fract(u)-.5,h=hash(vec2(i,floor(vU.x)+3
  vec3 q=normalize(uL-rd);float a1=dot(T,q)+.06,a2=a1+.16,s1=pow(sqrt(max(1.-a1*a1,0.)),70.),s2=pow(sqrt(max(1.-a2*a2,0.)),18.);vec3 c=al*(uSun*clamp((nl+.40)/1.40,0.,1.)*sh+ambiente(N)*ao*1.05);c+=uSun*sh*clamp(nl+.35,0.,1.)*(s1*.030+al*s2*.9)*ao;float b1=dot(T,normalize(vec3(0.,1.,0.)-rd))+.05;c+=uSky*pow(sqrt(max(1.-b1*b1,0.)),50.)*.035*ao;c+=bordes(N,rd,sh,ao,.35)*mix(vec3(.16),al*2.2,.6);gl_FragColor=vec4(bajada(c,e),k);}`;
 /* rastas y rulos largos */
 const F_TRENZA=`
-void main(){vec3 N=normalize(vN),e=vW-cameraPosition,rd=normalize(e);float a=vU.x*6.283,v=vU.y;float ri=step(.5,vE),r=mix(sin(v*75.+a*2.+vC.r*40.)*.5+.5,.72,ri),n=mix(hash(floor(vec2(vU.x*9.,v*70.))),.5,ri);vec3 al=(vC.rgb*vC.rgb*1.35+.0035)*(.50+.62*r)*(.74+.52*n);vec3 N0=N;N=normalize(N+vec3(n-.5,(r-.5)*1.3,hash(floor(vec2(v*70.,vU.x*9.)))-.5)*.40*(1.-ri));float nl=dot(N,uL),sh=somb(N),ao=mix(.45,1.,smoothstep(0.,.3,v))*(.55+.45*r)*vC.a;vec3 c=al*(uSun*clamp((nl+.3)/1.3,0.,1.)*sh+ambiente(N)*ao);vec3 h=normalize(uL-rd);c+=uSun*mix(.016,.030,ri)*pow(max(dot(N,h),0.),mix(12.,26.,ri))*sh*ao;c+=bordes(N0,rd,sh,ao,.12)*(al*3.+.10);gl_FragColor=vec4(bajada(c,e),1.);}`;
+void main(){vec3 N=normalize(vN),e=vW-cameraPosition,rd=normalize(e);float a=vU.x*6.283,v=vU.y;float ri=step(.5,vE),r=mix(sin(v*75.+a*2.+vC.r*40.)*.5+.5,.72,ri),n=mix(hash(floor(vec2(vU.x*9.,v*70.))),.5,ri);vec3 al=(vC.rgb*vC.rgb*1.35+.0035)*(.50+.62*r)*(.74+.52*n);vec3 N0=N;N=normalize(N+vec3(n-.5,(r-.5)*1.3,hash(floor(vec2(v*70.,vU.x*9.)))-.5)*.40*(1.-ri));float nl=dot(N,uL),sh=somb(N),ao=mix(.45,1.,smoothstep(0.,.3,v))*(.55+.45*r)*vC.a;vec3 c=al*(uSun*clamp((nl+.3)/1.3,0.,1.)*sh+ambiente(N)*ao);vec3 h=normalize(uL-rd);c+=uSun*mix(.016,.030,ri)*pow(max(dot(N,h),0.),mix(12.,26.,ri))*sh*ao;c+=bordes(N0,rd,sh,ao,.12)*(al*3.+.10);/* el pelo guarda su color aunque la luna sea azul */{vec3 tn=al/max(dot(al,vec3(.3333)),1e-4);c=mix(c,dot(c,vec3(.3333))*mix(vec3(1.),tn,.8),.62);}gl_FragColor=vec4(bajada(c,e),1.);}`;
 /* sombrero, gorra, pañuelo */
 const F_LISO=`
 void main(){vec3 N=normalize(vN),e=vW-cameraPosition,rd=normalize(e);if(!gl_FrontFacing)N=-N;vec3 al=vC.rgb*vC.rgb;float br=.05,fw=max(length(fwidth(vU*vec2(90.,60.))),.001),l=clamp(1.6-fw,0.,1.);

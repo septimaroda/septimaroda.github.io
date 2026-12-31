@@ -9,12 +9,12 @@ Object.assign(TXT.pt,{difT:'Dificuldade',luzT:'Luz',luz0:'Automática',luz1:'Dia
 /* s: lo que sabe el rival; de: cuánto descansa; ad: cuánto avisa; yo: lo que me duele; el: lo que le duele; ve: cuánto perdona el pulso; pt: puntos */
 const DIF=[{n:['Fácil','Fácil'],s:-.22,de:1.40,ad:1.20,yo:.55,el:1.22,ve:1.38,pt:.7},{n:['Normal','Normal'],s:0,de:1,ad:1,yo:1,el:1,ve:1,pt:1},{n:['Difícil','Difícil'],s:.20,de:.80,ad:.92,yo:1.22,el:.90,ve:.86,pt:1.4},{n:['Experto','Expert'],s:.38,de:.62,ad:.85,yo:1.45,el:.80,ve:.74,pt:2}];
 /* en línea y en la clase nadie tiene ventaja: siempre normal */
-const difG=()=>G.dif===undefined||G.dif===null?1:lim(G.dif|0,0,3),difN=()=>J.lin||J.modo==='lec'?1:difG(),dif=()=>DIF[difN()],nomDif=i=>DIF[i].n[lg()];
+const difG=()=>G.dif===undefined||G.dif===null?1:lim(G.dif|0,0,3),difN=()=>J.lin||J.modo==='lec'?1:difG(),dif=()=>DIF[difN()],nomDif=i=>tl(DIF[i].n);
 const mae=k=>lim(maestria(k)+dif().s,0,1);
 /* qué tan adentro vas: la ciudad, o el piso de la torre. De 0 a 5 */
 const etapa=()=>J.torre>=0?Math.min(5,Math.floor(J.torre*.6)):Math.max(J.niv,0);
 function ponDif(i,mudo){G.dif=lim(i,0,3);J.difMin=Math.min(J.difMin===undefined?3:J.difMin,G.dif);if(!mudo)clic();guarda();pintaDif()}
-const DIFS=()=>DIF.map((d,i)=>`<button data-dif="${i}" aria-pressed="${difG()===i}">${d.n[lg()]}</button>`).join('');
+const DIFS=()=>DIF.map((d,i)=>`<button data-dif="${i}" aria-pressed="${difG()===i}">${tl(d.n)}</button>`).join('');
 function pintaDif(){$$('.difs').forEach(o=>o.innerHTML=DIFS());$('#bdif b').textContent=nomDif(difG());$('#bluz b').textContent=T('luz'+(G.luz|0))}
 
 /* ================= la hora */
@@ -55,13 +55,13 @@ const Torre={
   abre(sube){const t=this.t(),o=$('#torp');pintaDif();muestra('torre');luzA(luzMenu());this.pinta(sube?t.p-1:t.p);
     /* la primera vez se ve entera desde arriba y baja hasta tu piso */if(!this.vista&&!sube){this.vista=true;o.scrollTop=0;setTimeout(()=>{if(!$('#torre').hidden)this.baja(o,true)},650)}else this.baja(o);
     if(sube)setTimeout(()=>{if($('#torre').hidden)return;this.pinta(t.p,true);M.toca('lv0',M.ahora(),.4);this.baja(o,true)},620)},
-  pinta(p,sube){const t=this.t(),o=$('#torp'),mi=GENTE[G.jug].k;o.textContent='';for(let i=9;i>=0;i--){const g=quienEs(t.L[i]),f=nodo('div','pi'+(i<p?' ya':i===p?' hoy'+(sube?' sube':''):'')+(i===9?' fin':''));f.style.setProperty('--a',100-i*2.9+'%');const im=nodo('i');im.style.backgroundImage=`url(${fotoDe(g.k)})`;const s=nodo('span');s.append(nodo('small','',GRADO[g.g][lg()]),nodo('b','',g.n));f.append(nodo('em','',String(i+1)),im,s);if(i===p){const u=nodo('u');u.style.backgroundImage=`url(${fotoDe(mi)})`;f.append(u)}o.append(f)}
+  pinta(p,sube){const t=this.t(),o=$('#torp'),mi=GENTE[G.jug].k;o.textContent='';for(let i=9;i>=0;i--){const g=quienEs(t.L[i]),f=nodo('div','pi'+(i<p?' ya':i===p?' hoy'+(sube?' sube':''):'')+(i===9?' fin':''));f.style.setProperty('--a',100-i*2.9+'%');const im=nodo('i');im.style.backgroundImage=`url(${fotoDe(g.k)})`;const s=nodo('span');s.append(nodo('small','',tl(GRADO[g.g])),nodo('b','',g.n));f.append(nodo('em','',String(i+1)),im,s);if(i===p){const u=nodo('u');u.style.backgroundImage=`url(${fotoDe(mi)})`;f.append(u)}o.append(f)}
     $('#tord').textContent=p>9?T('torH'):T('torD',nom(quienEs(t.L[9])));$('#btor').textContent=p>9?T('torO'):T('torN',p+1);const m=$('#tormed');m.textContent='';for(let i=0;i<4;i++)if(t.gan[i])m.append(nodo('i','m'+i,nomDif(i)))},
   async juega(){if(J.ocupado)return;const t=this.t();if(t.p>9){this.nueva();clic();this.abre();return}clic();oir(0);const i=t.p;if(!await roda(this.donde(i),false,null,[t.L[i]],{torre:i,luz:G.luz===1?0:this.luz(i)})&&J.modo==='menu')this.abre()},
   /* cada piso es una sola roda, más larga que las de las ciudades */
   lugar(i,L){return{...vueltaDe(etapa()),k:L.k,n:L.n,dur:1.10+.045*i}},
   resultado(compra){const t=this.t(),i=J.torre,f=$('#fin>div'),ult=i===9,k=el.quien;if(!compra){t.d=Math.min(t.d,J.difMin);t.p=Math.max(t.p,i+1);if(ult)t.gan[t.d]=1;guarda()}
-    f.children[0].textContent=compra?T('torP',nomJ(1)):ult?T('torF'):T('torG',i+1);f.children[1].textContent=compra?T('torPD'):ult?T('torFD',nomDif(t.d)):T('puntos',J.pts.toLocaleString('es-CL'))+' '+T('enD',nomDif(J.difMin));f.children[2].hidden=true;
+    f.children[0].textContent=compra?T('torP',nomJ(1)):ult?T('torF'):T('torG',i+1);f.children[1].textContent=compra?T('torPD'):ult?T('torFD',nomDif(t.d)):T('puntos',J.pts.toLocaleString(locI()))+' '+T('enD',nomDif(J.difMin));f.children[2].hidden=true;
     f.children[3].textContent='';for(const[a,b]of[[T('marcados'),J.marcados],[T('esqs'),J.esq],[T('caidasN'),J.caidasN],[T('maxc'),'x'+J.maxc]]){const d=nodo('div');d.append(nodo('dt','',a),nodo('dd','',String(b)));f.children[3].append(d)}
     const b=$('#bfin');b.textContent=compra?T('otraV'):ult?T('torV'):T('torU',i+2);b.onclick=()=>{if(compra)this.juega();else{clic();this.abre(true)}};if(!compra)ofrece();else $('#apre').hidden=true;
     bajaD(compra);$('#bper').hidden=true;$('#blug').textContent=T(ult&&!compra?'salir':'torV');$('#blug').style.gridColumn='';$('#fin .tri').style.gridTemplateColumns=$('#botra').hidden?'1fr':'1.15fr 1fr';muestra('fin')}

@@ -37,7 +37,7 @@ const Contacto={fr:null,
     return{p,o:[0,0]}},
   /* lo que se ve en pantalla este cuadro */
   ajusta(A,B,p,dt){let o=[0,0];if(J.modo==='esc'||J.modo==='lec')return{p,o};const a=A.act;if(a&&a.t==='golpe'&&B){const r=this.busca(A,B,p,dt);if(r){p=r.p;o=r.o}}if(A.im){const r=this.siente(A,p,dt);if(r)p=r.p}return{p,o}},
-  texto(g){const t=PARA[g];return t?t[lg()]:''}
+  texto(g){const t=PARA[g];return t?tl(t):''}
 };
 /* el destello del golpe: polvo de tiza, luz corta y un aro que se abre */
 Object.assign(Escena.prototype,{

@@ -8,7 +8,7 @@ const RESP={frente:['rasteira','compasso','bencao'],queixada:['rasteira','armada
 let combn_=null;const combinaciones=()=>{if(!combn_){combn_=[];for(const k in COMBOS)COMBOS[k].forEach((c,i)=>combn_.push([c.join(),k,i]))}return combn_};
 const nomMov=g=>J.angola&&NOMBRE_A[g]||NOMBRE[g],vozMov=g=>J.angola&&VOZ_A[g]||VOZ[g],nomCorto=g=>J.angola&&CORTO_A[g]||CORTO[g]||NOMBRE[g];
 const trucoAhora=()=>{const t=truco(yo.quien);return J.angola&&!ANGT.has(t)?'rins':t};
-const v2=a=>a+(G.idi==='es'?'es':'pt');
+/* si la voz de ese idioma no llegó, habla en portugués */const v2=a=>M.son&&M.son[a+G.idi]?a+G.idi:a+(G.idi==='es'||a==='v_ini'&&G.idi!=='pt'?'es':'pt');
 /* con la roda grabada el pulso es siempre el suyo. Lo que cambia de una ciudad a otra es cuánto avisa el compañero antes del golpe y cuánto descansa */
 const holg=()=>M.ban&&M.ban.casa&&J.tk?lim(TEMPO[J.tk]/M.Tc,1,1.6):1,adel=()=>.5*holg()*dif().ad-.25,pausado=()=>lim(holg(),1,1.22);
 
