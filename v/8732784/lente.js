@@ -1,7 +1,7 @@
 'use strict';
 /* El lente: lo último por lo que pasa la imagen. Los fuegos, los arcoíris y los espíritus desbordan luz, el detalle queda más nítido
    y los colores se ordenan como en una película. Son unas pocas pasadas chicas; si el teléfono se atrasa, es lo primero que se apaga */
-const LENTE={on:G.len!=='n'};
+const LENTE={on:G.len!=='n'&&!IOS&&!GUAR.n};
 Object.assign(Escena.prototype,{
   _armaLente(){const R=this.R,g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array([-1,-1,0,3,-1,0,-1,3,0]),3));const V='varying vec2 vU;void main(){vU=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',P='precision highp float;varying vec2 vU;';
     const m=(f,u)=>new THREE.ShaderMaterial({uniforms:u,vertexShader:V,fragmentShader:P+f,depthTest:false,depthWrite:false}),v=()=>({value:null}),p=()=>({value:new THREE.Vector2()});
