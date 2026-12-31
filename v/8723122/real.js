@@ -3,20 +3,21 @@
    La base anatómica es la de MakeHuman (CC0); la ropa, la piel y el pelo son propios. */
 const NHR=36;
 const GLSL_HR=`
-attribute vec4 aB,aW,aN,aC;attribute vec2 aU;attribute vec3 aM1,aM2,aM3;uniform vec4 B[${NHR*3}];uniform vec3 uG;
+attribute vec4 aB,aW,aN,aC;attribute vec2 aU;attribute vec3 aM1,aM2,aM3;uniform vec4 B[${NHR*3}];uniform vec3 uG;uniform float uBo;
 vec3 gT;
 vec3 mueve(vec3 p,out vec3 n){int a=int(aB.x+.5)*3,b=int(aB.y+.5)*3,c=int(aB.z+.5)*3,d=int(aB.w+.5)*3;
  vec4 r0=B[a]*aW.x+B[b]*aW.y+B[c]*aW.z+B[d]*aW.w,r1=B[a+1]*aW.x+B[b+1]*aW.y+B[c+1]*aW.z+B[d+1]*aW.w,r2=B[a+2]*aW.x+B[b+2]*aW.y+B[c+2]*aW.z+B[d+2]*aW.w;
  gT=vec3(dot(r0.xyz,aM1),dot(r1.xyz,aM1),dot(r2.xyz,aM1));vec4 q=vec4(p*2.+GESTO,1.);n=vec3(dot(r0.xyz,aN.xyz),dot(r1.xyz,aN.xyz),dot(r2.xyz,aN.xyz));return vec3(dot(r0,q),dot(r1,q),dot(r2,q));}
 `;
-const GESTO_=`(aM1*uG.x+aM2*uG.y+aM3*uG.z)*.025`;
+/* aM1: arriba de la nariz es el parpadeo; abajo, la boca que se abre recién con la sonrisa grande */
+const GESTO_=`(aM1*(p.y*2.<uBo?max(0.,uG.y*1.45-.45):uG.x)+aM2*uG.y+aM3*uG.z)*.025`;
 const GLSL_LUGAR=`uniform vec3 uSH[9];
 /* la luz que llega de todo el lugar, medida en el centro de la roda */
 vec3 lugar(vec3 n){return max(uSH[0]*.282095+uSH[1]*.488603*n.y+uSH[2]*.488603*n.z+uSH[3]*.488603*n.x+uSH[4]*1.092548*n.x*n.y+uSH[5]*1.092548*n.y*n.z+uSH[6]*.315392*(3.*n.z*n.z-1.)+uSH[7]*1.092548*n.x*n.z+uSH[8]*.546274*(n.x*n.x-n.y*n.y),0.);}
 `;
 /* luz de los cuerpos: sol con sombra, la luz de todo el lugar, contraluz y brillo */
 const GLSL_CUERPO=`
-varying vec3 vN,vW,vR,vP;varying vec4 vC;varying vec2 vU;varying float vE;uniform float uLuz;uniform vec3 uAura,uContra,uFrente;
+varying vec3 vN,vW,vR,vP;varying vec4 vC;varying vec2 vU;varying float vE;uniform float uLuz;uniform vec3 uAura,uContra,uFrente,uGf;
 vec3 bajada(vec3 c,vec3 e){float t=length(e);c=tono(c);return mix(c,uFog,uFogK*(1.-exp(-max(t-uFog0,0.)/uFog1)));}
 /* cerca del borde entre luz y sombra manda la forma, no el mapa: así no quedan parches */
 float somb(vec3 N){float n=dot(N,uL),k=smoothstep(-.02,.26,n);return k>0.?mix(.48,sombra(vW+N*.018,1.6),k):.48;}
@@ -44,7 +45,7 @@ void main(){vec3 N=normalize(vN),e=vW-cameraPosition,rd=normalize(e);if(dot(N,rd
 #ifdef CARA
  vec3 t=texture2D(tCara,vU).rgb,al=t*t;float l=dot(t,vec3(.33));vec2 g=vec2(dFdx(l),dFdy(l));vec3 p1=dFdx(vW),p2=dFdy(vW);float dt=dot(p1,cross(p2,N));vec3 gr=sign(dt)*(g.x*cross(p2,N)+g.y*cross(N,p1));N=normalize(abs(dt)*N-gr*.0006);
 #else
- vec3 al=vC.rgb*vC.rgb;{vec3 z=vP*150.,i=floor(z),u=fract(z);u=u*u*(3.-2.*u);float n=mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),u.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),u.x),u.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),u.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),u.x),u.y),u.z)-.5;al*=1.+n*vec3(.10,.15,.15);}
+ vec3 al=vC.rgb*vC.rgb;if(vU.x>.6){/* dientes: s va a lo largo del arco y h desde el filo, en milímetros */float s=abs(vU.x-2.)*50.,h=abs(vU.y)*20.;al*=mix(.07,1.,smoothstep(.10,.60,max(uGf.y*1.45-.45,uGf.z*.8)*1.7));/* con la boca cerrada no asoman */vec3 k=vU.y>0.?vec3(8.6,15.2,22.8):vec3(5.4,11.3,18.);float d=min(min(s,abs(s-k.x)),min(min(abs(s-k.y),abs(s-k.z)),abs(s-k.z-7.5))),w=.22+.55*smoothstep(1.8,0.,h);al*=1.-.55*exp(-d*d/(w*w));al*=mix(.80,1.,smoothstep(26.,9.,s));al=mix(al,vec3(.36,.10,.09),smoothstep(9.2,10.4,h+1.2*exp(-d*d*.8)));}{vec3 z=vP*150.,i=floor(z),u=fract(z);u=u*u*(3.-2.*u);float n=mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),u.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),u.x),u.y),mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),u.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),u.x),u.y),u.z)-.5;al*=1.+n*vec3(.10,.15,.15);}
  /* tatuajes: tinta oscura entre dos alturas de cada brazo (0 hombro, 1 codo, 2 muñeca) */
  vec2 tz=vP.x>0.?uTatu.xy:uTatu.zw;if(tz.y>0.&&abs(vP.x)>(uTaE>1.5?.085:.15)&&vP.y>.7){vec3 h0=vP.x>0.?uHL[0]:uHR[0],h1=vP.x>0.?uHL[1]:uHR[1],h2=vP.x>0.?uHL[2]:uHR[2],a=h1-h0,b=h2-h1;float t=dot(vP-h0,a)/dot(a,a),t2=dot(vP-h1,b)/dot(b,b);t=t2>0.&&t>.85?1.+t2:min(t,1.);
   vec3 e_=normalize(t>1.?b:a),r_=vP-(t>1.?h1:h0);r_-=e_*dot(r_,e_);float an=atan(r_.z,dot(r_,cross(e_,vec3(0.,0.,1.))));vec2 q=vec2(t*9.5,an*2.2);float n=sin(q.x+1.3*sin(q.y*1.1))+sin(q.y*1.9+1.9*sin(q.x*.8))+sin((q.x-q.y)*1.4),f=smoothstep(.06,.24,abs(fract(n*.62)-.5)),m=smoothstep(.35,.75,.5+.5*sin(q.x*.9+q.y*1.7));float bo=smoothstep(tz.x-.03,tz.x+.03,t+.03*n)*smoothstep(tz.y+.03,tz.y-.03,t+.03*n);if(uTaE<.5)al=mix(al,al*.24+vec3(.010,.015,.020),bo*mix(f*.80,.55,m*.6));
@@ -169,6 +170,13 @@ Object.assign(Escena.prototype,{
 
 /* ---- formato compacto: un molde compartido y, por jugador, solo su cuerpo, su pelo y su cara */
 const MOLDES={};
+/* la cuerda va amarrada al costado, como en la roda de verdad: a la izquierda de cada uno desde instructor hacia arriba, a la derecha los alumnos. El nudo recorre la vuelta de la cintura y toma el movimiento del lugar donde queda */
+const ladoCuerda=k=>rango(k)>=5?1:-1;
+function alCostado(M,P,N,H,W,b,la){const c0=M.cl.indexOf(8),K=2/32767,S=b.s;if(c0<0||!b.nudo)return;const ce=i=>{const o=[0,0,0];for(let j=0;j<8;j++)for(let e=0;e<3;e++)o[e]+=P[(c0+i*9+j)*3+e]*K/8;return o},f=28+la*11.4,i=Math.floor(f),t=f-i,A=ce(28),p=ce(i),q=ce(i+1),B=p.map((x,e)=>x+(q[e]-x)*t),d=res(ce(i+2),ce(i-1)),T=uni([d[0],0,d[2]]),O=[-T[2],0,T[0]],va=(x,y,z)=>[T[0]*x+O[0]*z,y,T[2]*x+O[2]*z],r=c0+Math.round(f)*9;
+  for(let v=c0+513;v<c0+744;v++){const l=[0,1,2].map(e=>P[v*3+e]*K-A[e]),m=sum(B,va(...l)),n=va(N[v*4],N[v*4+1],N[v*4+2]);for(let e=0;e<3;e++){P[v*3+e]=Math.round(m[e]/K);N[v*4+e]=n[e]}for(let e=0;e<4;e++){H[v*4+e]=H[r*4+e];W[v*4+e]=W[r*4+e]}}
+  const l=[.004*S,0,.0084*S];b.nudo=sum(sum(b.nudo,res(B,A)),res(va(...l),l));b.nudoT=T;
+  /* qué tan ancho es el pantalón por ese costado, para que las puntas caigan por fuera de la tela */
+  const z=la>0?'L':'R',an=[[],[]];b.panta=[['T','K',9],['K','A',7]].map(([u,w,n],g)=>{const p=b.bind[u+z],e=res(b.bind[w+z],p),L2=pun(e,e),R=new Float32Array(n);for(let v=0;v<M.n;v++){if(M.cl[v]!==3||P[v*3]*la<0)continue;const x=[P[v*3]*K,P[v*3+1]*K,P[v*3+2]*K],h=pun(res(x,p),e)/L2;if(h<-.12||h>1.02)continue;const y=res(x,sum(p,esc(e,h))),l=lar(y);if(pun(y,O)<l*.62)continue;const k=Math.max(0,Math.round(h*(n-1)));if(l<.30*S)R[k]=Math.max(R[k],l)}for(let k=1;k<n;k++)if(!R[k])R[k]=R[k-1];return R})}
 function octa(a,n){const o=new Float32Array(n*3);for(let i=0;i<n;i++){let u=a[i*2]/127,v=a[i*2+1]/127;const z=1-Math.abs(u)-Math.abs(v);let x=u,y=v;if(z<0){x=(1-Math.abs(v))*(u>=0?1:-1);y=(1-Math.abs(u))*(v>=0?1:-1)}const l=Math.hypot(x,y,z)||1;o[i*3]=x/l;o[i*3+1]=y/l;o[i*3+2]=z/l}return o}
 const moldeDe=n=>MOLDES[n]||(MOLDES[n]=trae(`real/m_${n}.json`).then(d=>({...d,uv:deB64(d.uv,Int16Array),hue:deB64(d.hue,Uint8Array),pes:deB64(d.pes,Uint8Array),cl:deB64(d.cl,Uint8Array),ms:deB64(d.ms,Uint8Array),ao:deB64(d.ao,Uint8Array),cap:deB64(d.cap,Uint8Array),mor:deB64(d.mor,Int8Array),ind:deB64(d.ind,Uint16Array)})).catch(e=>{delete MOLDES[n];throw e}));
 Object.assign(Escena.prototype,{
@@ -184,9 +192,9 @@ Object.assign(Escena.prototype,{
     const sinCapas=x+(cap.length?cap[0].I.length*Math.min(cap[0].k,2):0);
     cap.forEach((c,z)=>{const x0=x,D=deB64(c.dir,Int16Array),uv=deB64(c.uv,Uint16Array),ma=deB64(c.mas,Uint8Array),cc=c.col.map(pw);for(let k=0;k<c.k;k++){const a_=(k+.5)/c.k;pone(c,a_,D,(a,i)=>{U[a*2]=uv[i*2]/40;U[a*2+1]=uv[i*2+1]/40;for(let j=0;j<3;j++)C[a*4+j]=cc[j];C[a*4+3]=255;N[a*4+3]=a_;A1[a*3]=ma[i]/255})}g.addGroup(x0,x-x0,li.length);li.push(100+z)});
     const at=(k,T,s,nm)=>g.setAttribute(k,new THREE.BufferAttribute(T,s,nm));at('position',P,3,true);at('aN',N,4);at('aC',C,4,true);at('aU',U,2);at('aB',H,4);at('aW',W,4,true);at('aM1',A1,3);at('aM2',A2,3);at('aM3',A3,3);g.setIndex(new THREE.BufferAttribute(I,1));
-    const b=preparaReal(d),B=[];for(let k=0;k<NHR*3;k++)B.push(new THREE.Vector4());const f=x=>({value:x}),v3=a=>({value:new THREE.Vector3(...a)}),v2=(x,y)=>({value:new THREE.Vector2(x,y)}),[tc,tr,tl]=await Promise.all([this.textura(cara,{mip:true}),this.textura(`real/r_${d.molde}.jpg`,{mip:true}),d.logo?this.textura(d.logo[0],{mip:true,pre:true}):null]),pt=c=>c.map(x=>Math.pow(x,1.1));
+    const b=preparaReal(d),B=[];if(d.cord)alCostado(M,P,N,H,W,b,ladoCuerda(((cara||'').match(/(\w+)\.jpg/)||[])[1]));for(let k=0;k<NHR*3;k++)B.push(new THREE.Vector4());const f=x=>({value:x}),v3=a=>({value:new THREE.Vector3(...a)}),v2=(x,y)=>({value:new THREE.Vector2(x,y)}),[tc,tr,tl]=await Promise.all([this.textura(cara,{mip:true}),this.textura(`real/r_${d.molde}.jpg`,{mip:true}),d.logo?this.textura(d.logo[0],{mip:true,pre:true}):null]),pt=c=>c.map(x=>Math.pow(x,1.1));
     this.U.uContra=this.U.uContra||v3([.10,.16,.26]);this.U.uFrente=this.U.uFrente||v3([.10,.085,.075]);
-    const u={B:{value:B},uG:v3([0,.12,0]),uLuz:f(0),uAura:v3([0,0,0]),tCara:f(tc),tRopa:f(tr),tLogo:f(tl),uLogo:{value:new THREE.Vector4(...(d.logo?d.logo.slice(1):[9,9,1,1]))},uMira:v2(...(d.ojo?d.ojo.slice(0,2):[0,0])),uOjo:v3(d.ojo?d.ojo.slice(2):[.53,9,-9]),uIriC:v3(d.iris),uCie:f(0),uSudor:f(.55),uTatu:{value:new THREE.Vector4(...(d.tatu||[0,0,0,0]))},uTaE:f(d.tatuE||0),uCue:v3(d.cue||[9,0,.02]),uDes:f(d.desn?d.s:0),uHL:{value:['SL','EL','HL'].map(k=>new THREE.Vector3(...b.bind[k]))},uHR:{value:['SR','ER','HR'].map(k=>new THREE.Vector3(...b.bind[k]))},uMangaD:f(d.mangaD||0),uManga:v3(d.ropa[2].map(x=>Math.pow(x,2.2))),uC1:v3(pt(d.cord2[0])),uC2:v3(pt(d.cord2[1])),uLisoC:f(d.cord?0:1),uCara:v2(0,0)};if(d.tinte){u.uTi1=v3(pt(d.tinte[0]));u.uTi2=v3(pt(d.tinte[1]))}
+    const gG=v3([0,.12,0]),u={B:{value:B},uG:gG,uGf:{value:gG.value},uBo:f(M.st?P[M.st[0]*3+1]/32767*2+.040*d.hs:-9),uLuz:f(0),uAura:v3([0,0,0]),tCara:f(tc),tRopa:f(tr),tLogo:f(tl),uLogo:{value:new THREE.Vector4(...(d.logo?d.logo.slice(1):[9,9,1,1]))},uMira:v2(...(d.ojo?d.ojo.slice(0,2):[0,0])),uOjo:v3(d.ojo?d.ojo.slice(2):[.53,9,-9]),uIriC:v3(d.iris),uCie:f(0),uSudor:f(.55),uTatu:{value:new THREE.Vector4(...(d.tatu||[0,0,0,0]))},uTaE:f(d.tatuE||0),uCue:v3(d.cue||[9,0,.02]),uDes:f(d.desn?d.s:0),uHL:{value:['SL','EL','HL'].map(k=>new THREE.Vector3(...b.bind[k]))},uHR:{value:['SR','ER','HR'].map(k=>new THREE.Vector3(...b.bind[k]))},uMangaD:f(d.mangaD||0),uManga:v3(d.ropa[2].map(x=>Math.pow(x,2.2))),uC1:v3(pt(d.cord2[0])),uC2:v3(pt(d.cord2[1])),uLisoC:f(d.cord?0:1),uCara:v2(0,0)};if(d.tinte){u.uTi1=v3(pt(d.tinte[0]));u.uTi2=v3(pt(d.tinte[1]))}
     const V=m=>GLSL_HR.replace('GESTO',m===1||m===3?'vec3(0.)':GESTO_)+`varying vec3 vN,vW,vR,vP;varying vec4 vC;varying vec2 vU;varying float vE;void main(){vP=position*2.;vec3 n;vec3 p=mueve(position,n);vN=n;vW=p;vC=aC;vU=aU;vE=aN.w;vR=${m===2?'gT':'aM1'};gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);${m===3?'/* la basta gana por poco al talón que se levanta */{float k=.050*smoothstep(.42,.26,vP.y)*min(1.,max(dot(normalize(n),normalize(cameraPosition-p)),0.)*2.5);vec4 a=viewMatrix*vec4(p,1.),z=projectionMatrix*vec4(a.xy,a.z+k,1.);gl_Position.z=z.z/z.w*gl_Position.w;}':''}}`;
     const Q=(fs,def,op,m,ex)=>{const z=this.mat(ex?Object.assign({},u,ex):u,V(m),(def||'')+'uniform float uSudor,uCie;uniform sampler2D tCara;'+GLSL_CUERPO+fs,op||{});z.extensions={derivatives:true};return z},D2={side:THREE.DoubleSide},TR={transparent:true,depthWrite:true},hz={0:()=>Q(F_PIEL,'#define CARA 1\n'),1:()=>Q(F_PIEL),2:()=>Q(F_ROPA,d.tinte?'#define TINTE 1\n':'',D2,3),3:()=>Q(F_OJO),5:()=>Q(F_PESTANA,'',{...TR,...D2}),6:()=>Q(F_CORDEL),7:()=>Q(F_MECHON,'',{...TR,...D2},2),8:()=>Q(F_TRENZA,'',{},1),9:()=>Q(F_LISO,'',D2,1)},he={};
     const mats=li.map(t=>{if(t>=100){const c=cap[t-100];return Q(F_PELO,'',{...TR},1,{uDens:f(c.dens),uEsc:f(c.esc),uRiz:f(c.riz)})}return he[t]||(he[t]=hz[t]())});

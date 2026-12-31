@@ -10,7 +10,9 @@ Object.assign(TXT.pt,{difT:'Dificuldade',luzT:'Luz',luz0:'Automática',luz1:'Dia
 const DIF=[{n:['Fácil','Fácil'],s:-.22,de:1.40,ad:1.20,yo:.55,el:1.22,ve:1.38,pt:.7},{n:['Normal','Normal'],s:0,de:1,ad:1,yo:1,el:1,ve:1,pt:1},{n:['Difícil','Difícil'],s:.20,de:.80,ad:.92,yo:1.22,el:.90,ve:.86,pt:1.4},{n:['Experto','Expert'],s:.38,de:.62,ad:.85,yo:1.45,el:.80,ve:.74,pt:2}];
 /* en línea y en la clase nadie tiene ventaja: siempre normal */
 const difG=()=>G.dif===undefined||G.dif===null?1:lim(G.dif|0,0,3),difN=()=>J.lin||J.modo==='lec'?1:difG(),dif=()=>DIF[difN()],nomDif=i=>tl(DIF[i].n);
-const mae=k=>lim(maestria(k)+dif().s,0,1);
+/* el rival se despierta cuando vas ganando y afloja un poco cuando vas perdiendo: así la roda queda peleada hasta el final. En Fácil solo afloja; en línea, nunca */
+const aprieta=()=>{if(J.modo!=='roda'||J.lin||!J.vida)return 0;const d=J.vida[0]-J.vida[1],b=difN();return b?lim(d*.44+(J.venc||0)*.07,-.24,.36)*(b===1?1:.7):Math.min(0,d*.30)};
+const mae=k=>lim(maestria(k)+dif().s+aprieta(),0,1);
 /* qué tan adentro vas: la ciudad, o el piso de la torre. De 0 a 5 */
 const etapa=()=>J.torre>=0?Math.min(5,Math.floor(J.torre*.6)):Math.max(J.niv,0);
 function ponDif(i,mudo){G.dif=lim(i,0,3);J.difMin=Math.min(J.difMin===undefined?3:J.difMin,G.dif);if(!mudo)clic();guarda();pintaDif()}

@@ -6,8 +6,10 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const GOLPES={frente:{h:.50,en:.5,va:1,tipo:'redondo'},queixada:{h:.52,en:.5,va:-1,tipo:'redondo'},armada:{h:.63,en:.625,va:-1,tipo:'redondo'},compasso:{h:.56,en:.5,va:-1,tipo:'redondo'},bencao:{h:.50,en:.5,va:0,tipo:'recto'},rasteira:{h:.52,en:.5,va:1,tipo:'barrida'},
  martelo:{h:.51,en:.5,va:1,tipo:'redondo'},rodado:{h:.48,en:.5,va:1,tipo:'redondo'},gancho:{h:.52,en:.5,va:-1,tipo:'redondo'},solta:{h:.56,en:.5,va:-1,tipo:'redondo'},chapa:{h:.56,en:.5,va:0,tipo:'recto'},costas:{h:.55,en:.5,va:0,tipo:'recto'},tesoura:{h:.47,en:.625,va:1,tipo:'barrida'},arco:{h:.46,en:.5,va:1,tipo:'redondo'}};
 /* mortales y floreos: d = segundos, cae = momento del clip en que toca el suelo, s = sonido del aire */
-const SALTOS={mortal:{d:1.04,cae:.76,s:'mo0'},macaco:{d:1.10,cae:.71,s:'mo1'},semmao:{d:.98,cae:.69,s:'mo2'},batido:{d:1.06,cae:.86,s:'mo0'},seca:{d:1.06,cae:.79,s:'mo1'},parafuso:{d:1.02,cae:.70,s:'mo2'},mariposa:{d:1.02,cae:.71,s:'mo1'},dupla:{d:1.06,cae:.71,s:'mo2'},raiz:{d:1.04,cae:.69,s:'mo1'},sdobrado:{d:1.16,cae:.75,s:'mo0'},piao:{d:1.24,cae:.74,s:'mo2'},au:{d:.86,cae:.80,s:'wh0'},aufe:{d:1.02,cae:.82,s:'wh0'},role:{d:1.15,cae:.95,s:'wh0'},banan:{d:1.40,cae:.90,s:'wh0'},rins:{d:1.40,cae:.92,s:'wh0'},
+const SALTOS={mortal:{d:1.04,cae:.76,s:'mo0'},macaco:{d:1.10,cae:.71,s:'mo1'},semmao:{d:.98,cae:.69,s:'mo2'},batido:{d:1.06,cae:.86,s:'mo0'},seca:{d:1.06,cae:.79,s:'mo1'},parafuso:{d:1.02,cae:.70,s:'mo2'},mariposa:{d:1.44,cae:.60,s:'mo1'},dupla:{d:1.06,cae:.71,s:'mo2'},raiz:{d:1.04,cae:.69,s:'mo1'},sdobrado:{d:1.16,cae:.75,s:'mo0'},piao:{d:1.24,cae:.74,s:'mo2'},au:{d:.86,cae:.80,s:'wh0'},aufe:{d:1.02,cae:.82,s:'wh0'},role:{d:1.15,cae:.95,s:'wh0'},banan:{d:2.15,cae:.79,s:'wh0'},rins:{d:1.40,cae:.92,s:'wh0'},
  lua:{d:1.10,cae:.78,s:'mo1'},helico:{d:1.14,cae:.81,s:'mo2'},bandeira:{d:1.78,cae:.83,s:'mo0'},macalat:{d:1.12,cae:.72,s:'mo1'},aucostas:{d:1.34,cae:.84,s:'wh0'},pirueta:{d:1.12,cae:.75,s:'mo2'},moinho:{d:1.70,cae:.76,s:'mo0'},piaocab:{d:2.05,cae:.88,s:'mo2'},relogio:{d:2.10,cae:.86,s:'wh0'},troca:{d:2.05,cae:.88,s:'wh0'}};
+/* los que se sacaron de un video llevan su tiempo de verdad: no se estiran en el aire */
+const DEVERAS=new Set(['mariposa','banan']),LCLIP={role:1.9,piso:2.4,vaiven:2.35,moica:1.7};
 /* las caídas y los floreos que van por el suelo, sin estela de arcoíris */
 const CAIDAS={tirab:{d:1.75},sentada:{d:1.55},volta:{d:1.60}},SUAVE=new Set(['au','aufe','role','banan','rins','aucostas','moinho','piaocab','relogio','troca']),
  /* los que giran en el suelo también dejan su arcoíris */
@@ -62,7 +64,7 @@ class Actor{
     if(a.t==='golpe'){if(c>=a.c1){this.suelta(c,.30);return this.ginga(c)}const g=GOLPES[a.g];u=c<a.ch?mez(a.u0||0,g.h,lim((c-a.c0)/(a.ch-a.c0),0,1)):mez(g.h,1,lim((c-a.ch)/(a.c1-a.ch),0,1));a.u=u;p=CL[a.g].en(u);if(a.cc!==undefined){/* la tijera que no llega: el cuerpo avanza menos */const d=p[2]*.42*sua(0,.16,c-a.cc);p=p.slice();for(const k of[2,14,17,26,29])p[k]-=d}return a.esp?espejo(p):p}
     if(a.t==='clip'){if(c>=a.c1){this.suelta(c,.22);return this.ginga(c)}p=CL[a.g].en(lim((c-a.c0)/(a.c1-a.c0),0,1));return a.esp?espejo(p):p}
     if(a.t==='finta'){if(c>=a.c1){this.suelta(c,.2);return this.ginga(c)}const g=GOLPES[a.g];u=g.h*.56*Math.pow(Math.sin(Math.PI*lim((c-a.c0)/(a.c1-a.c0),0,1)),.8);p=CL[a.g].en(u);return a.esp?espejo(p):p}
-    if(a.t==='au'||a.t==='salto'){if(c>=a.c1){this.suelta(c,.28);return this.objetivo(c,Tc)}u=lim((c-a.c0)/(a.c1-a.c0),0,1);u=a.t==='au'?u-.045*Math.sin(u*Math.PI*2):a.cae?u:vuela(u);const n=a.t==='au'?a.g||'au':a.g;p=CL[n].en(u);if(a.esp)p=espejo(p);const x=p[0],z=n==='au'||n==='aufe'?0:p[2]+.04;p=p.slice();for(const k of[0,12,15,24,27]){p[k]-=x;p[k+2]-=z}
+    if(a.t==='au'||a.t==='salto'){if(c>=a.c1){this.suelta(c,.28);return this.objetivo(c,Tc)}u=lim((c-a.c0)/(a.c1-a.c0),0,1);u=a.t==='au'?u-.045*Math.sin(u*Math.PI*2):a.cae||DEVERAS.has(a.g)?u:vuela(u);const n=a.t==='au'?a.g||'au':a.g;p=CL[n].en(u);if(a.esp)p=espejo(p);const x=p[0],z=n==='au'||n==='aufe'?0:p[2]+.04;p=p.slice();for(const k of[0,12,15,24,27]){p[k]-=x;p[k+2]-=z}
       const y=a.yaw*RAD,s=(E.jug[this.m]?E.jug[this.m].b.s:1)*(a.k||1),cy=Math.cos(y),sy=Math.sin(y);this.pos=[a.p0[0]+(cy*x+sy*z)*s,0,a.p0[2]+(-sy*x+cy*z)*s];a.u=u;return p}
     if(a.t==='triunfo'){/* respira y sostiene la pose */const s=Math.sin(c*2.6),p=a.p.slice();p[1]+=.006*s;p[7]+=1.3*s;p[10]+=.8*s;p[13]+=.011*s;p[16]+=.011*Math.sin(c*2.6-.5);return p}if(c>=a.hasta){this.suelta(c,a.sale||(.30/Tc));return this.ginga(c)}return a.p}
   /* ir de un punto a otro con aús encadenados, como quien entra o sale de la roda */
@@ -83,7 +85,7 @@ class Actor{
   cara(k,s){this.gesto=k;this.gestoH=performance.now()+s*1000}
 }
 /* un mortal, con su sonido, su caída y su aro de luz */
-const DELADO=new Set(['semmao','batido','aufe','au','banan','bandeira','macalat','troca']),VIAJAN={semmao:.62,aufe:.74,au:.74,bandeira:.60,macalat:.70,troca:.85};
+const DELADO=new Set(['semmao','batido','aufe','au','banan','bandeira','macalat','troca']),VIAJAN={banan:1,semmao:.62,aufe:.74,au:.74,bandeira:.60,macalat:.70,troca:.85};
 function salta(q,g,c,o={}){const S=SALTOS[g],Tc=M.Tc,D=Math.min(S.d,Tc*(S.d>1.5?1.55:1.0)),esp=o.esp===undefined?(DELADO.has(g)&&q.pos[0]*(q.i?-1:1)<0?1:0):o.esp,l=(alPulso(c+S.cae*D/Tc*1.03)-c)/(S.cae*1.03);let y=q.yaw;const atras=g==='macaco'||g==='sdobrado'||g==='aucostas';if(atras&&!q.viaje){const bx=-q.pos[0]*.75,bz=q.i?-1:1.05;y=Math.atan2(-bx,-bz)/RAD;y=q.yaw+(((y-q.yaw)%360+540)%360-180)}q.lanza({t:'salto',g,esp,c0:c,c1:c+l,yaw:y,k:o.k||VIAJAN[g]||1},c,.17/Tc);if(VIAJAN[g]&&g!=='troca'&&!q.i)J.lado*=-1;if(atras)J.cen+=(q.i?-1:1)*.62;const n=M.ahora();M.toca(S.s,n+.10*D,q.i?.34:.52);J.caidas.push({q,c:c+S.cae*l*1.03,g,suave:SUAVE.has(g),...(o.caida||{})});return l}
 
 /* ---------- carga */
