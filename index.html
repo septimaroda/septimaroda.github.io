@@ -40,8 +40,8 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #autor{position:absolute;left:14px;right:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:center;font-size:12.5px;line-height:1.45;font-weight:500;opacity:.78}#autor span{display:inline-block}@media(orientation:landscape),(min-width:540px){#autor span+span::before{content:'· '}}@media(max-width:350px){#autor{font-size:10.5px}}#mas .autor{font-size:12px;line-height:1.4;text-align:center;opacity:.7;margin:0}
 #carga .pri{width:min(300px,78vw);min-height:64px;font-size:25px;animation:late 1.2s ease-in-out infinite}#carga.lista .barra,#carga.lista #ct{display:none}#carga.lista{cursor:pointer}@keyframes late{50%{transform:scale(1.045)}}
 .barra{width:min(260px,64vw);height:10px;border-radius:5px;background:rgba(255,244,222,.22);overflow:hidden}.barra i{display:block;height:100%;width:3%;border-radius:5px;background:linear-gradient(90deg,var(--siete)) 0 0/min(260px,64vw) 100%;transition:width .2s}
-#velo small{display:block;font-size:13px;font-weight:500;opacity:.72;max-width:82vw;text-align:center;overflow-wrap:anywhere}#velo{align-content:center;gap:10px;padding:0 26px;box-sizing:border-box;text-align:center;line-height:1.3;position:fixed;inset:0;background:var(--vino);opacity:0;pointer-events:none;transition:opacity .32s;z-index:12;display:grid;place-items:center;font-size:19px;font-weight:700}#velo.on{opacity:1}
-#iris{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0}
+#velo small{display:block;font-size:13px;font-weight:500;opacity:.72;max-width:82vw;text-align:center;overflow-wrap:anywhere}#velo{align-content:center;gap:10px;padding:0 26px;box-sizing:border-box;text-align:center;line-height:1.3;position:fixed;inset:0;background:var(--vino);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s,visibility 0s .32s;z-index:12;display:grid;place-items:center;font-size:19px;font-weight:700}#velo.on{opacity:1;visibility:visible;transition:opacity .32s}
+#iris{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;display:none}
 #bandas{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}#bandas i{position:absolute;left:0;right:0;height:14vh;background:rgba(6,3,5,.94);transform:translateY(-101%);transition:transform .22s cubic-bezier(.2,.8,.3,1)}#bandas i+i{top:auto;bottom:0;height:19vh;transform:translateY(101%)}#bandas.on i{transform:none}@media(orientation:landscape){#bandas i{height:10vh}#bandas i+i{height:10vh}}#iris::before{content:'';position:absolute;inset:0;padding:9px;background:conic-gradient(from 210deg,var(--siete),#ff3b46);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}#iris::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(255,90,220,.42),inset 0 0 26px rgba(80,200,255,.45)}
 </style>
 <div id="carga" class="capa"><img src="img/logo.png" alt="7ma Roda Capoeira" width="640" height="442"><div class="barra" role="progressbar" aria-label="Carga"><i id="cb"></i></div><p id="ct">Armando la roda</p><button id="bempieza" class="pri" hidden>Toca para empezar</button><div class="idis" role="group"></div><small id="autor"><span data-t="autor">Creador: Marco Marchant Muñoz (Instructor Monark)</span> <span data-t="autorG">Centro Cultural y Deportivo Biriba Nativa</span></small></div>
@@ -366,32 +366,32 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #fin>div{grid-template-columns:1fr 1fr;column-gap:26px;max-width:840px!important}#fin>div>*{grid-column:1}#fin #apre{grid-area:1/2/4/3;align-self:end}#fin #bfin{grid-area:4/2}#fin .tri{grid-area:5/2}#fin dl{grid-row:4/6;align-self:start}#fin .ig{grid-area:6/1/7/3}.hoja{overflow-y:auto;justify-content:safe flex-end}.hoja>div{gap:8px;max-width:560px}#fin .mon i{width:40px;height:40px}#fin dl{grid-template-columns:1fr 1fr;column-gap:26px}#fin h2{font-size:28px}#pausa h2{font-size:28px}#pausa .op,#mas .op{min-height:44px}#pausa>div,#mas>div{grid-template-columns:1fr 1fr;column-gap:22px;max-width:780px}#pausa h2,#mas h2,#pausa small{grid-column:1/-1}#pausa .dosop{grid-column:2;grid-row:2/4;align-content:start}#mas h2{display:none}#mas h3{margin:0}#mas .ig{padding:0}
 }
 </style>
-<script src="v/8727954/three.min.js"></script>
-<script src="v/8727954/guardia.js"></script>
-<script src="v/8727954/cuerpo.js"></script>
-<script src="v/8727954/escena.js"></script>
-<script src="v/8727954/real.js"></script>
-<script src="v/8727954/espiritu.js"></script>
-<script src="v/8727954/musica.js"></script>
-<script src="v/8727954/cancion.js"></script>
-<script src="v/8727954/textos.js"></script>
-<script src="v/8727954/repertorio.js"></script>
-<script src="v/8727954/mapa.js"></script>
-<script src="v/8727954/mundo.js"></script>
-<script src="v/8727954/estilo.js"></script>
-<script src="v/8727954/pocos.js"></script>
-<script src="v/8727954/roda.js"></script>
-<script src="v/8727954/contacto.js"></script>
-<script src="v/8727954/juego.js"></script>
-<script src="v/8727954/escuela.js"></script>
-<script src="v/8727954/saber.js"></script>
-<script src="v/8727954/personajes.js"></script>
-<script src="v/8727954/historia.js"></script>
-<script src="v/8727954/torre.js"></script>
-<script src="v/8727954/pelicula.js"></script>
-<script src="v/8727954/lente.js"></script>
-<script src="v/8727954/sala.js"></script>
-<script src="v/8727954/linea.js"></script>
-<script src="v/8727954/charla.js"></script>
+<script src="v/8731399/three.min.js"></script>
+<script src="v/8731399/guardia.js"></script>
+<script src="v/8731399/cuerpo.js"></script>
+<script src="v/8731399/escena.js"></script>
+<script src="v/8731399/real.js"></script>
+<script src="v/8731399/espiritu.js"></script>
+<script src="v/8731399/musica.js"></script>
+<script src="v/8731399/cancion.js"></script>
+<script src="v/8731399/textos.js"></script>
+<script src="v/8731399/repertorio.js"></script>
+<script src="v/8731399/mapa.js"></script>
+<script src="v/8731399/mundo.js"></script>
+<script src="v/8731399/estilo.js"></script>
+<script src="v/8731399/pocos.js"></script>
+<script src="v/8731399/roda.js"></script>
+<script src="v/8731399/contacto.js"></script>
+<script src="v/8731399/juego.js"></script>
+<script src="v/8731399/escuela.js"></script>
+<script src="v/8731399/saber.js"></script>
+<script src="v/8731399/personajes.js"></script>
+<script src="v/8731399/historia.js"></script>
+<script src="v/8731399/torre.js"></script>
+<script src="v/8731399/pelicula.js"></script>
+<script src="v/8731399/lente.js"></script>
+<script src="v/8731399/sala.js"></script>
+<script src="v/8731399/linea.js"></script>
+<script src="v/8731399/charla.js"></script>
 </body>
 </html>
