@@ -9,13 +9,13 @@ Object.assign(TXT.pt,{difT:'Dificuldade',luzT:'Luz',luz0:'Automática',luz1:'Dia
 /* s: lo que sabe el rival; de: cuánto descansa; ad: cuánto avisa; yo: lo que me duele; el: lo que le duele; ve: cuánto perdona el pulso; pt: puntos */
 const DIF=[{n:['Fácil','Fácil'],s:-.22,de:1.40,ad:1.20,yo:.55,el:1.22,ve:1.38,pt:.7},{n:['Normal','Normal'],s:0,de:1,ad:1,yo:1,el:1,ve:1,pt:1},{n:['Difícil','Difícil'],s:.20,de:.80,ad:.92,yo:1.22,el:.90,ve:.86,pt:1.4},{n:['Experto','Expert'],s:.38,de:.62,ad:.85,yo:1.45,el:.80,ve:.74,pt:2}];
 /* en línea y en la clase nadie tiene ventaja: siempre normal */
-const difN=()=>J.lin||J.modo==='lec'?1:lim(G.dif===undefined?1:G.dif|0,0,3),dif=()=>DIF[difN()],nomDif=i=>DIF[i].n[lg()];
+const difG=()=>G.dif===undefined||G.dif===null?1:lim(G.dif|0,0,3),difN=()=>J.lin||J.modo==='lec'?1:difG(),dif=()=>DIF[difN()],nomDif=i=>DIF[i].n[lg()];
 const mae=k=>lim(maestria(k)+dif().s,0,1);
 /* qué tan adentro vas: la ciudad, o el piso de la torre. De 0 a 5 */
 const etapa=()=>J.torre>=0?Math.min(5,Math.floor(J.torre*.6)):Math.max(J.niv,0);
 function ponDif(i,mudo){G.dif=lim(i,0,3);J.difMin=Math.min(J.difMin===undefined?3:J.difMin,G.dif);if(!mudo)clic();guarda();pintaDif()}
-const DIFS=()=>DIF.map((d,i)=>`<button data-dif="${i}" aria-pressed="${(G.dif===undefined?1:G.dif|0)===i}">${d.n[lg()]}</button>`).join('');
-function pintaDif(){$$('.difs').forEach(o=>o.innerHTML=DIFS());$('#bdif b').textContent=nomDif(G.dif===undefined?1:G.dif|0);$('#bluz b').textContent=T('luz'+(G.luz|0))}
+const DIFS=()=>DIF.map((d,i)=>`<button data-dif="${i}" aria-pressed="${difG()===i}">${d.n[lg()]}</button>`).join('');
+function pintaDif(){$$('.difs').forEach(o=>o.innerHTML=DIFS());$('#bdif b').textContent=nomDif(difG());$('#bluz b').textContent=T('luz'+(G.luz|0))}
 
 /* ================= la hora */
 /* el viaje parte de día en Linares, en Talca se está poniendo el sol y de San Javier en adelante es de noche. En Opciones se puede dejar siempre de día o siempre de noche */
@@ -49,7 +49,7 @@ const Torre={
   otro(i,us){const r=this.RANGOS[i],C=GENTE.filter(g=>g.n&&!MENOR.has(g.k)&&!us.has(g.k)&&r.includes(rango(g.k)));return C[al(C.length)].k},
   elige(){const mi=GENTE[G.jug].k,us=new Set([mi,'jair']);return this.RANGOS.map((r,i)=>{if(i===9&&mi!=='jair')return'jair';const k=this.otro(i,us);us.add(k);return k})},
   t(){let t=G.tor;if(!t||!Array.isArray(t.L)||t.L.length!==10||t.L.some(k=>!quienEs(k)||MENOR.has(k))||!(t.p>=0&&t.p<=10)){t=G.tor={p:0,d:3,L:this.elige(),gan:t&&t.gan||{}};guarda()}
-    /* si ahora juegas con alguien que estaba en la torre, su piso lo toma otra persona */const mi=GENTE[G.jug].k,z=t.L.indexOf(mi);if(z>=t.p){t.L[z]=this.otro(z,new Set([...t.L,mi]));guarda()}return t},
+    /* si ahora juegas con alguien que estaba en la torre, su piso lo toma otra persona */const mi=GENTE[G.jug].k;for(let z=t.p;z<10;z++)if(t.L[z]===mi){t.L[z]=this.otro(z,new Set([...t.L,mi]));guarda()}return t},
   nueva(){const g=this.t().gan;G.tor={p:0,d:3,L:this.elige(),gan:g};this.vista=false;guarda()},
   baja(o,suave){const h=o.querySelector('.hoy')||o.lastElementChild,r=h.getBoundingClientRect(),q=o.getBoundingClientRect(),top=Math.max(0,o.scrollTop+r.top-q.top-(q.height-r.height)*.55);if(suave)o.scrollTo({top,behavior:'smooth'});else o.scrollTop=top},
   abre(sube){const t=this.t(),o=$('#torp');pintaDif();muestra('torre');luzA(luzMenu());this.pinta(sube?t.p-1:t.p);
@@ -70,5 +70,5 @@ const Torre={
 function bajaD(compra){const o=$('#botra'),v=compra&&difN()>0;o.hidden=!v;o.textContent=v?T('bajaD',nomDif(difN()-1)):T('otra');o.dataset.b=v?1:''}
 (()=>{$('#btorre').onclick=()=>{if(J.ocupado)return;clic();oir(0);Torre.abre()};$('#btorv').onclick=()=>{if(J.ocupado)return;clic('ui1');if(J.modo==='menu'){pintaMenu();muestra('menu')}else menu()};$('#btor').onclick=()=>Torre.juega();
   document.addEventListener('click',e=>{const b=e.target.closest('[data-dif]');if(b)ponDif(+b.dataset.dif)});
-  $('#bdif').onclick=()=>ponDif(((G.dif===undefined?1:G.dif|0)+1)%4);
+  $('#bdif').onclick=()=>ponDif((difG()+1)%4);
   $('#bluz').onclick=()=>{clic();G.luz=((G.luz|0)+1)%3;guarda();pintaDif();luzA(J.modo==='menu'?luzMenu():luzDe(RUTA[lim(J.niv,0,5)].k))}})();

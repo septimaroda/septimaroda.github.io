@@ -4,7 +4,7 @@
    Quien prefiera los diez botones de siempre los vuelve a poner en la pausa. */
 Object.assign(TXT.es,{pe:'Esquiva',pg:'Golpe',pr:'Rasteira',pf:'Floreo',pt:'¡Truco!',cad:'Combinación',tip:'Deja apretado un botón y elige qué tirar',botones:'Botones',bp:'Pocos',bt:'Todos'});
 Object.assign(TXT.pt,{pe:'Esquiva',pg:'Golpe',pr:'Rasteira',pf:'Floreio',pt:'Especial!',cad:'Combinação',tip:'Segure um botão e escolha o que lançar',botones:'Botões',bp:'Poucos',bt:'Todos'});
-const pocos=()=>G.bot!=='t',tipoDe=g=>SALTOS[g]?'f':GOLPES[g].tipo==='barrida'?'r':'g';
+const pocos=()=>G.bot!=='t',tipoDe=g=>SALTOS[g]?'f':!GOLPES[g]?'':GOLPES[g].tipo==='barrida'?'r':'g';
 const ponGrande=(e,i)=>{const p=(i%9)*12.5+'% '+Math.floor(i/9)*20+'%';if(e.style.backgroundPosition!==p)e.style.backgroundPosition=p};
 const NOMESQ={izq:'izq',der:'der',abajo:'coc',arriba:'au'};
 const Pocos={b:null,i:{g:0,r:0,f:0},q:new Map(),fan:null,

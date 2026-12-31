@@ -7,7 +7,7 @@ const GB=['frente','queixada','armada','bencao','martelo','compasso','rasteira',
  GA=['frente','compasso','rasteira','bencao','costas','tesoura'],FA=['aufe','role','rins','banan'],ANG=[...GA,...FA],
  PREG=['martelo','armada','rasteira','rodado','compasso','gancho','queixada','solta','chapa','frente','bencao','arco','tesoura','costas'],
  PREF=['mortal','raiz','parafuso','dupla','seca','sdobrado','mariposa','batido','lua','macaco','bandeira','semmao','helico','piao','pirueta','macalat','piaocab','relogio','moinho','aucostas','au','banan','rins','troca','role','aufe'];
-const RANGO={n:1,N:1,a:2,s:2,v:2,t:2,d:3,D:3,e:3,o:4,f:4,i:5,I:5,w:5,p:6,P:6,c:7,m:8},BASE_N=[,[5,3],[6,5],[7,6],[8,8],[9,10],[10,13],[12,16],[14,20]];
+const RANGO={n:1,N:1,a:2,s:2,v:2,t:2,d:3,u:3,D:3,e:3,o:4,f:4,i:5,I:5,w:5,p:6,P:6,c:7,m:8},BASE_N=[,[5,3],[6,5],[7,6],[8,8],[9,10],[10,13],[12,16],[14,20]];
 const esGolpe=g=>!!GOLPES[g],rango=k=>{const g=quienEs(k);return g&&g.g?RANGO[g.g]:1},maestria=k=>(rango(k)-1)/7;
 const esA=k=>{const g=quienEs(k);return!!(g&&g.e==='a')};
 /* con qué movimientos parte cada uno */
@@ -36,7 +36,7 @@ function pideMios(){pintaMios();muestra('mios');$('#mios').scrollTop=0}
 function pintaMios(){const g=GENTE[G.jug],k=g.k,s=sabe(k),A=G.jue==='a',L=botonesDe(k,A),o=$('#mios'),f=ficha(k),fal=faltan(k).length;
   o.querySelector('h2').textContent=T('mios');o.querySelector('.fic i').style.backgroundImage=`url(${fotoDe(k)})`;o.querySelector('.fic b').textContent=nom(g);o.querySelector('.fic p').textContent=comoJuega(k)+'.';o.querySelector('.fic small').textContent=nomDon(k)+': '+DON[don(k)][1][lg()].toLowerCase()+'.';{const Q=$('#msec');Q.querySelector('b').textContent=T('suSec');Q.querySelector('div').innerHTML=secuDe(k).map(m=>`<i class="${COLOR(m)?'mor':''}"><u></u><em></em></i>`).join('');[...Q.querySelectorAll('i')].forEach((e,i)=>{const m=secuDe(k)[i];ponIcono(e.firstChild,ICM[m]);e.lastChild.textContent=NOMBRE[m]})}$('#msabe').textContent=fal?T('sabeN',s.length,s.length+fal):T('sabeT');
   o.querySelector('.juem').innerHTML=JUES();const e=$('#bestr');ponIcono(e.querySelector('i'),ICM[truco(k)]);e.querySelector('b').textContent=T('esp');e.querySelector('span span').textContent=MI.esp?T('espToca'):(A&&NOMBRE_A[truco(k)]||NOMBRE[truco(k)]);e.setAttribute('aria-pressed',MI.esp);
-  o.querySelector('.nota').textContent=A?T('miosA'):T('miosD',L.length);
+  o.querySelector('.nota').textContent=A?T('miosA'):T('miosD',L.length)+(pocos()&&!L.some(esGolpe)?' '+T('sinGol'):pocos()&&L.every(esGolpe)?' '+T('sinFlo'):'');
   const cel=m=>{const sb=s.includes(m),n=marcas(k,m);return`<button data-g="${m}" class="${COLOR(m)?'mor':''}${sb?'':' cand'}" aria-pressed="${L.includes(m)}" ${sb?'':'disabled'}><em><i></i></em><span>${A&&NOMBRE_A[m]||NOMBRE[m]}</span><small>${[1,2,3].map(x=>`<u class="${x<=n?'on':''}"></u>`).join('')}</small></button>`};
   const F=A?[[T('golpes'),GA],[T('floreos'),faDe(k)]]:[[T('golpes'),GB],[T('floreos'),FB]];$('#lmios').innerHTML=F.map(([t,l])=>`<h3>${t}</h3><div>${l.map(cel).join('')}</div>`).join('');$$('#lmios button').forEach(b=>ponIcono(b.querySelector('i'),ICM[b.dataset.g]))}
 function tocaMio(m){const k=GENTE[G.jug].k,f=ficha(k),A=G.jue==='a';clic();
