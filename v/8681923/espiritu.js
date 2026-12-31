@@ -64,7 +64,8 @@ const ESPIRITU={
   p3:["Golondrina","Andorinha",[0.259,0.639,1]],
   p4:["Gato","Gato",[0.632,0.369,1]],
   p5:["Raya","Arraia",[0.133,0.639,0.586]],
-  boris:["Leopardo de las nieves","Leopardo-das-neves",[0.465,0.966,0.812]]};
+  boris:["Leopardo de las nieves","Leopardo-das-neves",[0.465,0.966,0.812]],
+  talo:["Talos, gigante de bronce","Talos, gigante de bronze",[0.843,0.374,0.092]]};
 const ESPIK=Object.keys(ESPIRITU),nomEsp=k=>ESPIRITU[k]?ESPIRITU[k][lg()]:'';
 const V_ESP=`uniform vec3 uC;uniform vec4 uD;varying vec2 vU;void main(){vU=uv*1.44-.22;vec3 r=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);vec3 p=uC+r*(uv.x-.5)*uD.x*1.44*uD.z+vec3(0.,1.,0.)*(uv.y-.5)*uD.x*1.44;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
 const F_ESP=`precision highp float;uniform sampler2D tE;uniform vec4 uCel;uniform vec3 uCol;uniform float uP,uF,uT;varying vec2 vU;
