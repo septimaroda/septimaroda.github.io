@@ -10,7 +10,7 @@ const nomMov=g=>J.angola&&NOMBRE_A[g]||NOMBRE[g],vozMov=g=>J.angola&&VOZ_A[g]||V
 const trucoAhora=()=>{const t=truco(yo.quien);return J.angola&&!ANGT.has(t)?'rins':t};
 /* si la voz de ese idioma no llegó, habla en portugués */const v2=a=>M.son&&M.son[a+G.idi]?a+G.idi:a+(G.idi==='es'||a==='v_ini'&&G.idi!=='pt'?'es':'pt');
 /* con la roda grabada el pulso es siempre el suyo. Lo que cambia de una ciudad a otra es cuánto avisa el compañero antes del golpe y cuánto descansa */
-const holg=()=>M.ban&&M.ban.casa&&J.tk?lim(TEMPO[J.tk]/M.Tc,1,1.6):1,adel=()=>(J.tuto&&J.tuto.ad||.5*holg()*dif().ad)-.25,pausado=()=>lim(holg(),1,1.22);
+const holg=()=>M.ban&&M.ban.casa&&J.tk?lim(TEMPO[J.tk]/M.Tc,1,1.6):1,adel=()=>(J.tuto&&J.tuto.ad||.5*holg()*dif().ad*(1-.12*duro()))-.25,pausado=()=>lim(holg(),1,1.22);
 
 /* ================= los mandos: esquivas a la izquierda, golpes y floreos a la derecha */
 function armaMandos(){const o=$('#mov');if(!o.children.length){o.innerHTML=Array.from({length:10},(_,i)=>`<button data-i="${i}"><em><i></i></em><span></span></button>`).join('')+'<button id="esp"><em><i></i></em><span><b></b><small></small></span></button>';
@@ -40,7 +40,7 @@ function pintaDom(c){const o=pocos()?$('#poc'):$('#dom');if(!o||$('#hud').hidden
 /* todo lo que llega o cae, cae en un pulso del berimbau */
 const alPulso=c=>Math.round(c*8)/8;
 /* qué tan cerca del dom: 3 justo, 2 bien, 1 fuera del pulso */
-function calidad(c){const e=Math.abs((((c-.25+.5)%1+1)%1-.5)*M.Tc),m=don(yo.quien)==='oido'?.03:0,v=dif().ve;return e<=.115*v+m?3:e<=.24*Math.max(v,.86)+m?2:1}
+function calidad(c){const e=Math.abs((((c-.25+.5)%1+1)%1-.5)*M.Tc),m=don(yo.quien)==='oido'?.03:0,v=dif().ve*(1-.14*duro());return e<=.115*v+m?3:e<=.24*Math.max(v,.86)+m?2:1}
 const abajo=q=>!!(q.act&&q.act.cae&&(q.act.u||0)<.84);
 function libreYa(c,def){const a=yo.act;if(!a||yo.viaje)return!yo.viaje;if(a.cae)return(a.u||0)>.86;if(a.t==='golpe')return def?c<a.c0+.14||c>=a.ch+.05:c>=a.ch+.28;if(a.t==='salto'||a.t==='au')return(a.u||0)>.80;if(a.t==='pose')return def||c>=a.hasta-.12;return true}
 function ataca(g,c,esp,q){if(J.quieto||J.modo==='lec')return;if(esp){if(J.arco<1){M.toca('ui1',M.ahora(),.3);return}g=trucoAhora()}
@@ -91,7 +91,7 @@ function defiende(d,c){if(J.quieto)return;const a=J.at;if(!libreYa(c,true)){J.co
 function esquiva(d,c,a){const Tc=M.Tc,falta=Math.max((a?a.hit-c:.3)*Tc,.05),l=lim(falta*.85,.10,.27)/Tc,h=(a?a.hit:c+.3)+.16;
   if(d==='arriba'){if(a&&J.combo>=5&&J.modo==='roda'&&!J.angola){J.mort++;salta(yo,'semmao',c);nombre('semmao',1,1)}else{const s=J.lado>0,dur=Math.max(.62,.90/Tc);yo.lanza({t:'au',g:J.angola?'aufe':'au',esp:s,c0:c,c1:c+dur,yaw:yo.yaw,k:.74},c,.10/Tc);J.lado*=-1;M.toca('wh0',M.ahora(),.4)}}
   else{const v=a&&a.g?lado(a.g,a.esp):1,p=d==='abajo'?(v>0?MO.poses.cocI:MO.poses.coc):d==='izq'?MO.poses.lat:MO.poses.latD;yo.lanza({t:'pose',p,hasta:Math.max(h,c+.22)},c,l);M.toca('wh0',M.ahora(),.26,'fx',{r:1.2});M.toca('pi0',M.ahora()+l*Tc,.2)}}
-function responde(d,c){const a=J.at,e=(c-a.ideal)*M.Tc,om=don(yo.quien)==='oido'?.03:0,ve=dif().ve;
+function responde(d,c){const a=J.at,e=(c-a.ideal)*M.Tc,om=don(yo.quien)==='oido'?.03:0,ve=dif().ve*(1-.14*duro());
   if(a.finta){a.res='cayo';esquiva(d,c,null);voz(T('finta'),'med');axe(-.04);quita(0,.06);fallo();if(J.lin)J.lin.res(a,'mal',1);return}
   if(!a.vale.includes(d)){a.res='mal';voz(T('porahi'),'mal');marcado(c,a,a.w||.15);return}
   a.res='bien';if(a.g==='tesoura'&&el.act&&el.act.g===a.g)el.act.cc=c;esquiva(d,c,a);const m=Math.abs(e),L=J.tuto&&a.congela;let q;if(L||m<=.115*ve+om){q=3;voz(T('axe'),'oro')}else if(m<=.24*Math.max(ve,.86)+om){q=2;voz(T('bien'))}else{q=1;voz(T(e<0?'temprano':'limite'),'med')}
@@ -111,7 +111,7 @@ function empiezaGolpe(e,c){const g=GOLPES[e.g],k=e.c;if(J.modo==='roda'&&!J.lin&
 const pozo=()=>{if(J.angola)return GA;if(!J.libre&&etapa()<2)return J.L.g;const L=sabe(el.quien).filter(esGolpe);return L.length?L:J.L.g};
 const nivel=()=>J.libre?Math.min(J.vuelta,5):etapa();
 /* cuánto descansa antes de volver a atacar: esa es tu oportunidad */
-const descanso=()=>Math.max(.8-.12*(difN()>1)*(difN()-1),(2.7-1.25*mae(el.quien)-.13*nivel())*(.65+.7*Math.random())*dif().de/caracter(el.quien).at)*holg();
+const descanso=()=>Math.max((.8-.12*(difN()>1)*(difN()-1))*(1-.25*duro()),(2.7-1.25*mae(el.quien)-.13*nivel())*(.65+.7*Math.random())*dif().de*(1-.34*duro())/caracter(el.quien).at)*holg();
 /* de lo que sabe, casi siempre elige lo que le gusta */
 const escoge=P=>{const L=GUSTA[familia(el.quien)].filter(x=>P.includes(x));return L.length&&Math.random()<.58?L[al(L.length)]:P[al(P.length)]};
 const escogeF=L=>{const Q=GUSTAF[familia(el.quien)].filter(x=>L.includes(x));return Q.length&&Math.random()<.55?Q[al(Q.length)]:L[al(L.length)]};

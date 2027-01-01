@@ -66,7 +66,13 @@ const ESPIRITU={
   p4:["Gato","Gato",[0.632,0.369,1]],
   p5:["Raya","Arraia",[0.133,0.639,0.586]],
   boris:["Leopardo de las nieves","Leopardo-das-neves",[0.465,0.966,0.812]],
-  talo:["Talos, gigante de bronce","Talos, gigante de bronze",[0.843,0.374,0.092]]};
+  talo:["Talos, gigante de bronce","Talos, gigante de bronze",[0.843,0.374,0.092]],
+  bimba:["Guerrero del batuque","Guerreiro do batuque",[1,0.412,0.118]],
+  pastinha:["Cebra del engolo","Zebra do engolo",[0.98,0.82,0.36]],
+  ananias:["Gallo cantor","Galo cantador",[1,0.36,0.20]],
+  besouro:["Escarabajo de oro","Besouro de ouro",[1,0.74,0.10]],
+  mariafelipa:["Cangrejo de la marea","Caranguejo da maré",[0.18,0.60,1]],
+  manduca:["Pez espada","Espadarte",[0.32,0.70,0.86]]};
 const ESPIK=Object.keys(ESPIRITU),nomEsp=k=>ESPIRITU[k]?tl(ESPIRITU[k]):'';
 /* cada ancestro es una escultura de verdad (anc/<quién>.json): se mueve, gira y ruge. Solo se cargan los de quienes están jugando */
 const RUIDO_E=`float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -136,7 +142,7 @@ Object.assign(Escena.prototype,{
   _figura(){const f=x=>({value:x}),v=()=>new THREE.Vector4(),u={uC:f(new THREE.Vector3()),uD:f(new THREE.Vector4(2.7,0,0,0)),uCol:f(new THREE.Vector3()),uCo2:f(new THREE.Vector3()),uNar:f(new THREE.Vector3(0,.66,.4)),uP:f(0),uF:f(0),uT:f(0),uTx:f(new THREE.Vector4(1,1,40,0)),uMan:f(v()),uAla:f(v()),uCab:f(v()),uBrz:f(v()),uBrE:f(new THREE.Vector3(0,0,1)),uOnd:f(1),uK:f(9),uLl:f(1),uOs:f(1),uDi:f(0)},m=(vs,fs,o,x)=>new THREE.ShaderMaterial({uniforms:Object.assign({},u,x||{}),vertexShader:vs,fragmentShader:fs,transparent:true,premultipliedAlpha:true,depthTest:true,...o}),der={extensions:{derivatives:true}},G=new THREE.Group(),vac=new THREE.BufferGeometry(),
       hum=new THREE.Mesh(new THREE.PlaneGeometry(1,1),m(V_ESP,F_ESP,{depthWrite:false,side:THREE.DoubleSide})),fon=new THREE.Mesh(vac,m(V_ANC,'void main(){gl_FragColor=vec4(0.);}',{colorWrite:false,depthWrite:true,side:THREE.DoubleSide},{uInf:f(0)})),fig=new THREE.Mesh(vac,m(V_ANC,F_ANC,{depthWrite:false,side:THREE.DoubleSide,...der},{uInf:f(0)})),lla=new THREE.Mesh(vac,m(V_ANC,F_ANC,{depthWrite:false,side:THREE.BackSide,blending:THREE.AdditiveBlending,...der},{uInf:f(.05)}));
     const S=new Float32Array(90*3).map(()=>Math.random()),bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(90*3),3));bg.setAttribute('aS',new THREE.BufferAttribute(S,3));const bra=new THREE.Points(bg,m(V_BRA,F_BRA,{depthWrite:false,blending:THREE.AdditiveBlending}));
-    [hum,fon,lla,fig,bra].forEach((o,i)=>{o.frustumCulled=false;o.renderOrder=-8+i;G.add(o)});return{G,u,fon,fig,lla,bra}},
+    /* después de la gente de la roda: si van antes, su silueta la recorta */[hum,fon,lla,fig,bra].forEach((o,i)=>{o.frustumCulled=false;o.renderOrder=-4.95+i*.1;G.add(o)});return{G,u,fon,fig,lla,bra}},
   /* i: en qué cuerpo; k: quién; s: cuántos segundos */
   espiritu(i,k,s=2.6,o={}){if(!ESPIRITU[k]||!this.jug[i])return;const L=this.esp||(this.esp=[]);let e=L[i];if(!e){e=L[i]=Object.assign(this._figura(),{t:0,s:0});e.o=e.G;e.o.visible=false;this.S.add(e.o)}
     if(e.kt!==k){e.kt=k;e.ya=false;ANC.pide(k).then(a=>{if(e.kt!==k)return;this._viste(e,k,a);e.ya=true}).catch(()=>{if(e.kt===k)e.kt=null})}
