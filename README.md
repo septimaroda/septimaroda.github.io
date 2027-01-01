@@ -16,5 +16,6 @@ Juego y escuela de capoeira en 3D para el celular, en español, portugués, ingl
 - Berimbau y pandeiro: Paulo Gonçalves (Freesound), CC BY 4.0, adaptados.
 - Ancestros: 64 esculturas propias en tres dimensiones. El de Instructor Cicatriz es un weichafe, un guerrero mapuche antiguo.
 - Cuerpos: base anatómica de [MakeHuman](http://www.makehumancommunity.org), CC0.
-- Programas: three.js, @noble/curves y @noble/hashes, licencia MIT.
+- Programas: three.js, @noble/curves, @noble/hashes y el código corto de triángulos de meshoptimizer, licencia MIT.
+- Letras: Figtree (Erik Kennedy) y Lilita One (Juan Montoreano), SIL Open Font License. Las licencias van en `fuentes/`.
 - Los personajes son dibujos inspirados en personas reales. A quienes tienen foto de cerca se les dibujó la cara con medidas; ninguna foto va dentro del juego.
