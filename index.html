@@ -152,7 +152,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #tu>i{flex:none;width:56px;height:56px;border-radius:50%;background:#e39a4c center/cover;box-shadow:0 0 0 2.5px var(--vino)}#tu>span{flex:1;min-width:0;line-height:1.16}#tu small{display:block;font-size:12.5px;font-weight:800;color:var(--ladrillo);margin-right:58px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tu b{display:block;font:800 18px/1.18 Figtree,sans-serif;text-wrap:balance}#tu.sale{animation:tuS .34s cubic-bezier(.2,1.5,.4,1)}@keyframes tuS{0%{transform:translateY(-9px) scale(.95);opacity:.2}}
 #tup{display:flex;gap:4px;margin-top:5px}#tup i{flex:1;height:4px;border-radius:2px;background:rgba(58,20,32,.17)}#tup .ya{background:var(--ladrillo)}#tup .hoy{background:var(--oro)}
 #tuf{position:absolute;left:0;right:0;bottom:calc(var(--ab) + 14px);width:min(420px,calc(100% - 32px));margin:0 auto;display:grid;gap:12px;pointer-events:auto}#tuf[hidden]{display:none}#tuf .sec{min-height:50px;font-size:19px}
-#hud.tut :is(#voz,#nom,#combo,#paraq,#siguen,#pts,#ptsm,#cad,#viene){display:none!important}#hud.tut{padding-top:calc(var(--ar) + 93px)}#hud.tut:not(.arco) .fila,#hud.tut.arco #vidas{display:none}#hud.tut #ber{flex:none;width:min(300px,76vw);margin:0 auto}#hud.tut.arco .fila{justify-content:center}#hud.tut .fila>div{display:none}/* saltar vive dentro del globo, en la línea del nombre */#lec:has(#tu:not([hidden])) #bsalta{top:calc(var(--ar) + 1px);right:calc(max(12px,env(safe-area-inset-right,0px)) + 4px);min-height:36px;padding:0 13px;background:none;color:#6b4650;font-size:13.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;z-index:2}
+#hud.tut :is(#voz,#nom,#combo,#paraq,#siguen,#pts,#ptsm,#cad,#viene){display:none!important}#hud.tut{padding-top:calc(var(--ar) + 93px)}#hud.tut:not(.arco) .fila,#hud.tut.limpio{opacity:0;pointer-events:none;transition:opacity .25s}#hud.tut.limpio *{pointer-events:none}#hud.tut.arco #vidas{display:none}#hud.tut #ber{flex:none;width:min(300px,76vw);margin:0 auto}#hud.tut.arco .fila{justify-content:center}#hud.tut .fila>div{display:none}/* saltar vive dentro del globo, en la línea del nombre */#lec:has(#tu:not([hidden])) #bsalta{top:calc(var(--ar) + 1px);right:calc(max(12px,env(safe-area-inset-right,0px)) + 4px);min-height:36px;padding:0 13px;background:none;color:#6b4650;font-size:13.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;z-index:2}
 #poc[data-tu]>button{visibility:hidden}#poc[data-tu~=e]>[data-p=e],#poc[data-tu~=g]>[data-p=g],#poc[data-tu~=r]>[data-p=r],#poc[data-tu~=f]>[data-p=f],#poc[data-tu~=t]>[data-p=t]{visibility:visible}
 #poc[data-tu]>button:not(.aqui){opacity:.42!important;pointer-events:none!important;animation:none}#poc[data-tu]>.nace{animation:nace .5s cubic-bezier(.2,1.7,.4,1)}@keyframes nace{0%{transform:scale(.2);opacity:0}}
 #poc>.aqui{z-index:3}#poc>.aqui em{box-shadow:inset 0 0 0 3px rgba(20,6,10,.35),0 0 0 4px #fff4de,0 0 0 5.5px rgba(30,8,14,.55),0 7px 0 3px var(--o),0 0 30px 9px var(--k)}
@@ -379,33 +379,33 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #fin>div{grid-template-columns:1fr 1fr;column-gap:26px;max-width:840px!important}#fin>div>*{grid-column:1}#fin #apre{grid-area:1/2/4/3;align-self:end}#fin #bfin{grid-area:4/2}#fin .tri{grid-area:5/2}#fin dl{grid-row:4/6;align-self:start}#fin .ig{grid-area:6/1/7/3}.hoja{overflow-y:auto;justify-content:safe flex-end}.hoja>div{gap:8px;max-width:560px}#fin .mon i{width:40px;height:40px}#fin dl{grid-template-columns:1fr 1fr;column-gap:26px}#fin h2{font-size:28px}#pausa h2{font-size:28px}#pausa .op,#mas .op{min-height:44px}#pausa>div,#mas>div{grid-template-columns:1fr 1fr;column-gap:22px;max-width:780px}#pausa h2,#mas h2,#pausa small{grid-column:1/-1}#pausa .dosop{grid-column:2;grid-row:2/4;align-content:start}#mas h2{display:none}#mas h3{margin:0}#mas .ig{padding:0}
 }
 </style>
-<script src="v/8759147/three.min.js"></script>
-<script src="v/8759147/guardia.js"></script>
-<script src="v/8759147/cuerpo.js"></script>
-<script src="v/8759147/escena.js"></script>
-<script src="v/8759147/real.js"></script>
-<script src="v/8759147/espiritu.js"></script>
-<script src="v/8759147/musica.js"></script>
-<script src="v/8759147/cancion.js"></script>
-<script src="v/8759147/textos.js"></script>
-<script src="v/8759147/repertorio.js"></script>
-<script src="v/8759147/mapa.js"></script>
-<script src="v/8759147/mundo.js"></script>
-<script src="v/8759147/estilo.js"></script>
-<script src="v/8759147/pocos.js"></script>
-<script src="v/8759147/roda.js"></script>
-<script src="v/8759147/contacto.js"></script>
-<script src="v/8759147/juego.js"></script>
-<script src="v/8759147/tutor.js"></script>
-<script src="v/8759147/escuela.js"></script>
-<script src="v/8759147/saber.js"></script>
-<script src="v/8759147/personajes.js"></script>
-<script src="v/8759147/historia.js"></script>
-<script src="v/8759147/torre.js"></script>
-<script src="v/8759147/pelicula.js"></script>
-<script src="v/8759147/lente.js"></script>
-<script src="v/8759147/sala.js"></script>
-<script src="v/8759147/linea.js"></script>
-<script src="v/8759147/charla.js"></script>
+<script src="v/8761067/three.min.js"></script>
+<script src="v/8761067/guardia.js"></script>
+<script src="v/8761067/cuerpo.js"></script>
+<script src="v/8761067/escena.js"></script>
+<script src="v/8761067/real.js"></script>
+<script src="v/8761067/espiritu.js"></script>
+<script src="v/8761067/musica.js"></script>
+<script src="v/8761067/cancion.js"></script>
+<script src="v/8761067/textos.js"></script>
+<script src="v/8761067/repertorio.js"></script>
+<script src="v/8761067/mapa.js"></script>
+<script src="v/8761067/mundo.js"></script>
+<script src="v/8761067/estilo.js"></script>
+<script src="v/8761067/pocos.js"></script>
+<script src="v/8761067/roda.js"></script>
+<script src="v/8761067/contacto.js"></script>
+<script src="v/8761067/juego.js"></script>
+<script src="v/8761067/tutor.js"></script>
+<script src="v/8761067/escuela.js"></script>
+<script src="v/8761067/saber.js"></script>
+<script src="v/8761067/personajes.js"></script>
+<script src="v/8761067/historia.js"></script>
+<script src="v/8761067/torre.js"></script>
+<script src="v/8761067/pelicula.js"></script>
+<script src="v/8761067/lente.js"></script>
+<script src="v/8761067/sala.js"></script>
+<script src="v/8761067/linea.js"></script>
+<script src="v/8761067/charla.js"></script>
 </body>
 </html>
