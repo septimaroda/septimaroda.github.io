@@ -160,6 +160,7 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 #cad{position:absolute;left:2px;bottom:150px;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .2s;pointer-events:none;text-shadow:0 1px 4px #28101a,0 0 8px #28101a}#cad.on{opacity:1}#cad small{font-size:13.5px;font-weight:800;line-height:1}#cad div{display:flex;gap:7px;align-items:center}#cad i{width:15px;height:15px;border-radius:50%;background:#f7b733;box-shadow:0 0 0 2px rgba(22,13,16,.8);opacity:.62;transition:transform .15s}#cad .r{background:#e2563a}#cad .f{background:#1fae8c}#cad .va{opacity:1;transform:scale(1.3);box-shadow:0 0 0 2.5px #fff4de,0 0 12px 3px rgba(255,226,150,.8)}#cad .ok{opacity:1;background:#fff4de;box-shadow:0 0 0 2px #2fae46;position:relative}#viene{position:absolute;left:0;bottom:147px;padding:7px 14px 8px;border-radius:16px;background:#0f3468;box-shadow:0 0 0 2.5px #9fd8ff,0 5px 16px rgba(20,5,10,.5);font:400 18px/1 var(--tit);white-space:nowrap;opacity:0;transform:translateY(7px);transition:opacity .14s,transform .14s;pointer-events:none}#viene.on{opacity:1;transform:none}#viene.es{border:0;box-shadow:0 0 0 2.5px #ffd35c,0 0 18px 4px rgba(255,190,80,.8)}#poc:has(#viene.on) #cad{opacity:0}
 /* para qué sirve el golpe: abajo a la izquierda, donde no tapa a nadie */
 @media (orientation:portrait){#hud:has(#ctl.po) #paraq{left:max(14px,env(safe-area-inset-left,0px));transform:none;text-align:left;bottom:calc(var(--ab) + 136px)!important;max-width:200px;padding:7px 13px 8px}#hud:has(#paraq.on) #cad{opacity:0}}
+#paraq.on.lar{animation-duration:5s}
 #cad .ok::after{content:'';position:absolute;left:5px;top:2px;width:3.5px;height:7px;border:solid #1d8a35;border-width:0 2.6px 2.6px 0;transform:rotate(42deg)}
 /* la rueda para elegir: cada movimiento en su lado, el nombre al medio */
 #fan{--k:#f7b733;--o:#7a3d12;position:absolute;left:50%;bottom:92px;width:min(306px,calc(100vw - 22px));aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(16,10,14,.94) 0 29%,rgba(16,10,14,.80) 30% 100%);box-shadow:0 0 0 2.5px var(--k),0 16px 44px rgba(10,4,8,.55);pointer-events:auto;touch-action:none;z-index:4;animation:rueda_ .14s ease-out}
@@ -173,7 +174,7 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 #fan .falta{opacity:.62}#fan .falta em{filter:grayscale(1) brightness(.72)}#fan .falta em::after{content:'';position:absolute;right:-4px;bottom:-2px;width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 9V6.500a4 4 0 0 1 8 0V9' fill='none' stroke='%23fff4de' stroke-width='2.400'/%3E%3Crect x='4' y='8.500' width='12' height='9' rx='2.200' fill='%23fff4de'/%3E%3C/svg%3E") center/100% no-repeat}
 #eje{position:absolute;left:29%;right:29%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;color:#fff4de}
 #eje b{font:400 20px/1.02 var(--tit);color:#ffd35c}#eje small{font-size:11.5px;line-height:1.18;font-weight:600;text-wrap:balance}#eje small:empty{display:none}#eje button{padding:7px 12px;border-radius:14px;font-size:12.5px;font-weight:800;background:rgba(255,244,222,.16);color:#fff4de}
-#poc.elige>button{opacity:.30!important}
+#fan:not(.mu) #eje{top:39%;left:26%;right:26%}#poc.elige>button{opacity:.30!important}#hud:has(#poc.elige) #paraq{visibility:hidden}
 /* el botón azul también es la palanca: unas puntas le avisan al dedo que se puede arrastrar */
 #poc [data-p=e]::after{content:'';position:absolute;inset:-13px;pointer-events:none;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 130'%3E%3Cg fill='%239fd8ff' stroke='%23101c30' stroke-width='1.500' stroke-linejoin='round'%3E%3Cpath d='M65 1l8 9H57zM129 65l-9 8V57zM1 65l9 8V57z'/%3E%3C/g%3E%3C/svg%3E") center/100% no-repeat;transition:opacity .2s}
 #poc.guia [data-p=e]::after,#poc[data-tu] [data-p=e]::after,#hud:has([data-l]:not([data-l=""])) [data-p=e]::after{opacity:0}
@@ -429,34 +430,34 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 #vit button{background:linear-gradient(#ffd56e,#f3a01d);box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}#vit button:active{transform:scale(.94);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #hud :is(#ctl,.fila,#comb){transition:opacity .4s}#hud.abre :is(#ctl,.fila,#comb){opacity:0}
 </style>
-<script src="v/8856690/three.min.js"></script>
-<script src="v/8856690/guardia.js"></script>
-<script src="v/8856690/despensa.js"></script>
-<script src="v/8856690/cuerpo.js"></script>
-<script src="v/8856690/escena.js"></script>
-<script src="v/8856690/real.js"></script>
-<script src="v/8856690/espiritu.js"></script>
-<script src="v/8856690/musica.js"></script>
-<script src="v/8856690/cancion.js"></script>
-<script src="v/8856690/textos.js"></script>
-<script src="v/8856690/repertorio.js"></script>
-<script src="v/8856690/mapa.js"></script>
-<script src="v/8856690/mundo.js"></script>
-<script src="v/8856690/estilo.js"></script>
-<script src="v/8856690/pocos.js"></script>
-<script src="v/8856690/roda.js"></script>
-<script src="v/8856690/contacto.js"></script>
-<script src="v/8856690/juego.js"></script>
-<script src="v/8856690/tutor.js"></script>
-<script src="v/8856690/escuela.js"></script>
-<script src="v/8856690/saber.js"></script>
-<script src="v/8856690/personajes.js"></script>
-<script src="v/8856690/historia.js"></script>
-<script src="v/8856690/torre.js"></script>
-<script src="v/8856690/pelicula.js"></script><script src="v/8856690/campo.js"></script>
-<script src="v/8856690/lente.js"></script>
-<script src="v/8856690/sala.js"></script>
-<script src="v/8856690/linea.js"></script>
-<script src="v/8856690/charla.js"></script>
+<script src="v/8857358/three.min.js"></script>
+<script src="v/8857358/guardia.js"></script>
+<script src="v/8857358/despensa.js"></script>
+<script src="v/8857358/cuerpo.js"></script>
+<script src="v/8857358/escena.js"></script>
+<script src="v/8857358/real.js"></script>
+<script src="v/8857358/espiritu.js"></script>
+<script src="v/8857358/musica.js"></script>
+<script src="v/8857358/cancion.js"></script>
+<script src="v/8857358/textos.js"></script>
+<script src="v/8857358/repertorio.js"></script>
+<script src="v/8857358/mapa.js"></script>
+<script src="v/8857358/mundo.js"></script>
+<script src="v/8857358/estilo.js"></script>
+<script src="v/8857358/pocos.js"></script>
+<script src="v/8857358/roda.js"></script>
+<script src="v/8857358/contacto.js"></script>
+<script src="v/8857358/juego.js"></script>
+<script src="v/8857358/tutor.js"></script>
+<script src="v/8857358/escuela.js"></script>
+<script src="v/8857358/saber.js"></script>
+<script src="v/8857358/personajes.js"></script>
+<script src="v/8857358/historia.js"></script>
+<script src="v/8857358/torre.js"></script>
+<script src="v/8857358/pelicula.js"></script><script src="v/8857358/campo.js"></script>
+<script src="v/8857358/lente.js"></script>
+<script src="v/8857358/sala.js"></script>
+<script src="v/8857358/linea.js"></script>
+<script src="v/8857358/charla.js"></script>
 </body>
 </html>
