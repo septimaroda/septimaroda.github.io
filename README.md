@@ -18,7 +18,7 @@ Juego y escuela de capoeira en 3D para el celular, en español, portugués, ingl
 - Ancestros: 70 esculturas propias en tres dimensiones. El de Instructor Cicatriz es un weichafe, un guerrero mapuche antiguo.
 - Cuerpos: base anatómica de [MakeHuman](http://www.makehumancommunity.org), CC0.
 - Programas: three.js, @noble/curves, @noble/hashes y el código corto de triángulos de meshoptimizer, licencia MIT.
-- Lugares: los once son dibujos propios hechos por computador, con el sol de cada uno. Los de afuera del Maule se inspiran en la Plaza Dignidad de Santiago, la isla de Itaparica, el Terreiro de Jesus de Salvador, la Praça do Pacificador de Duque de Caxias y la Praça da República de São Paulo, sin ser copias exactas.
+- Lugares: los doce son dibujos propios hechos por computador, con la luz de cada uno. La Casa Mestre Ananias está dibujada mirando videos de la casa: no usa fotos ni grabaciones de ella, y las fotos de sus muros también son dibujos del juego. Los de afuera del Maule se inspiran en la Plaza Dignidad de Santiago, la isla de Itaparica, el Terreiro de Jesus de Salvador, la Praça do Pacificador de Duque de Caxias y la Praça da República de São Paulo, sin ser copias exactas.
 - Leyendas: Mestre Bimba, Mestre Pastinha, Mestre Ananias, Besouro Mangangá, Maria Felipa y Manduca da Praia se dibujaron con lo que cuentan los libros y los archivos, sin usar fotos. Las fuentes están en la Escuela, en Historias.
 - Letras: Figtree (Erik Kennedy), Lilita One (Juan Montoreano) y una versión recortada de Barlow Condensed (Jeremy Tribby), SIL Open Font License. Las licencias van en `fuentes/`.
 - Los personajes son dibujos inspirados en personas reales. A quienes tienen foto de cerca se les dibujó la cara con medidas; ninguna foto va dentro del juego.

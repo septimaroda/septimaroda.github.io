@@ -57,7 +57,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #iris{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;display:none}
 #bandas{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .24s}#bandas.on{visibility:visible;transition-delay:0s}#bandas i{position:absolute;left:0;right:0;height:14vh;background:rgba(6,3,5,.94);transform:translateY(-101%);transition:transform .22s cubic-bezier(.2,.8,.3,1)}#bandas i+i{top:auto;bottom:0;height:19vh;transform:translateY(101%)}#bandas.on i{transform:none}@media(orientation:landscape){#bandas i{height:10vh}#bandas i+i{height:10vh}}#iris::before{content:'';position:absolute;inset:0;padding:9px;background:conic-gradient(from 210deg,var(--siete),#ff3b46);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}#iris::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(255,90,220,.42),inset 0 0 26px rgba(80,200,255,.45)}
 </style>
-<div id="carga" class="capa"><img src="img/logo.webp" alt="7ma Roda Capoeira" width="640" height="442"><div class="barra" role="progressbar" aria-label="Carga"><i id="cb" data-kb="707"></i></div><p id="ct">Armando la roda</p><button id="bempieza" class="pri" hidden>Toca para empezar</button><div class="idis" role="group"></div><small id="autor"><span data-t="autor">Creador: Marco Marchant Muñoz (Instructor Monark)</span> <span data-t="autorG">Centro Cultural y Deportivo Biriba Nativa</span></small></div>
+<div id="carga" class="capa"><img src="img/logo.webp" alt="7ma Roda Capoeira" width="640" height="442"><div class="barra" role="progressbar" aria-label="Carga"><i id="cb" data-kb="709"></i></div><p id="ct">Armando la roda</p><button id="bempieza" class="pri" hidden>Toca para empezar</button><div class="idis" role="group"></div><small id="autor"><span data-t="autor">Creador: Marco Marchant Muñoz (Instructor Monark)</span> <span data-t="autorG">Centro Cultural y Deportivo Biriba Nativa</span></small></div>
 <script>
 /* lo primero se pide altiro, mientras llegan los programas; y la barra avanza a medida que llegan */
 (function(){var l='';try{l=JSON.parse(localStorage.getItem('septima-roda-juego')||'{}').idi||''}catch(e){}
@@ -158,6 +158,8 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 /* el consejo va arriba, bajo los marcadores: sobre los jugadores no deja ver la jugada */#hud:not([hidden])~#aviso{top:calc(var(--ar) + 126px);bottom:auto}@media (orientation:landscape) and (max-height:480px){#hud:not([hidden])~#aviso{top:calc(var(--ar) + 60px);bottom:auto}}
 /* cuánto falta para la combinación */
 #cad{position:absolute;left:2px;bottom:150px;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .2s;pointer-events:none;text-shadow:0 1px 4px #28101a,0 0 8px #28101a}#cad.on{opacity:1}#cad small{font-size:13.5px;font-weight:800;line-height:1}#cad div{display:flex;gap:7px;align-items:center}#cad i{width:15px;height:15px;border-radius:50%;background:#f7b733;box-shadow:0 0 0 2px rgba(22,13,16,.8);opacity:.62;transition:transform .15s}#cad .r{background:#e2563a}#cad .f{background:#1fae8c}#cad .va{opacity:1;transform:scale(1.3);box-shadow:0 0 0 2.5px #fff4de,0 0 12px 3px rgba(255,226,150,.8)}#cad .ok{opacity:1;background:#fff4de;box-shadow:0 0 0 2px #2fae46;position:relative}#viene{position:absolute;left:0;bottom:147px;padding:7px 14px 8px;border-radius:16px;background:#0f3468;box-shadow:0 0 0 2.5px #9fd8ff,0 5px 16px rgba(20,5,10,.5);font:400 18px/1 var(--tit);white-space:nowrap;opacity:0;transform:translateY(7px);transition:opacity .14s,transform .14s;pointer-events:none}#viene.on{opacity:1;transform:none}#viene.es{border:0;box-shadow:0 0 0 2.5px #ffd35c,0 0 18px 4px rgba(255,190,80,.8)}#poc:has(#viene.on) #cad{opacity:0}
+/* para qué sirve el golpe: abajo a la izquierda, donde no tapa a nadie */
+@media (orientation:portrait){#hud:has(#ctl.po) #paraq{left:max(14px,env(safe-area-inset-left,0px));transform:none;text-align:left;bottom:calc(var(--ab) + 136px)!important;max-width:200px;padding:7px 13px 8px}#hud:has(#paraq.on) #cad{opacity:0}}
 #cad .ok::after{content:'';position:absolute;left:5px;top:2px;width:3.5px;height:7px;border:solid #1d8a35;border-width:0 2.6px 2.6px 0;transform:rotate(42deg)}
 /* todos los de un tipo, para elegir */
 #fan{--k:#f7b733;--o:#7a3d12;position:absolute;right:-6px;bottom:138px;width:min(330px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;padding:14px 10px 12px;border-radius:24px;background:rgba(22,13,16,.94);box-shadow:0 0 0 3px var(--k),0 16px 40px rgba(20,5,10,.6);pointer-events:auto;touch-action:none;z-index:4;animation:abre_ .16s ease-out}#fan.r{--k:#e2563a;--o:#741d14}#fan.f{--k:#1fae8c;--o:#0b4d43}@keyframes abre_{0%{transform:translateY(12px) scale(.94);opacity:0}}
@@ -230,7 +232,7 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 #mnom{position:absolute;left:16px;right:16px;bottom:13%;text-align:center;opacity:0;transform:translateY(18px) scale(.94);transition:opacity .35s,transform .45s cubic-bezier(.2,1.5,.4,1);pointer-events:none;text-shadow:0 4px 0 rgba(0,0,0,.55),0 8px 30px #000}#mnom.on{opacity:1;transform:none}#mnom b{display:block;font:400 clamp(50px,15vw,86px)/1 var(--tit);color:#ffd35c}#mnom span{font-size:19px;font-weight:800}#mnom.largo b{font-size:clamp(34px,10.5vw,64px)}
 /* Angola o Regional */
 .jue{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;border-radius:28px;background:rgba(22,13,16,.66);width:100%}.jue button{min-height:46px;border-radius:23px;line-height:1.12;text-align:center;padding:5px 8px;opacity:.82}.jue b{display:block;font:400 19px/1.05 var(--tit)}.jue small{display:block;font-size:12.5px;font-weight:700}.jue [aria-pressed=true]{opacity:1;background:#fff4de;color:var(--vino);box-shadow:0 3px 10px rgba(20,5,10,.4)}
-#lugs .jue{grid-column:1/-1;background:rgba(22,13,16,.88);box-shadow:inset 0 0 0 2px rgba(255,211,92,.28)}#lugs .jue button{display:block;min-height:44px;background:none;box-shadow:none;text-align:center;border-radius:23px;padding:4px 8px}#lugs .jue b{font-size:18px}#lugs .jue small{margin:0}#lugs .jue [aria-pressed=true]{background:#fff4de;color:var(--vino)}#lugs .zon{grid-template-columns:1.18fr 1fr}#lugs .zon b{font-size:20px}#lugs .zon [data-zon="0"]{color:#ffd35c}#lugs .zon [data-zon="0"][aria-pressed=true]{background:linear-gradient(180deg,#ffe394,#ffb631);color:var(--vino)}#lugs .ruda{grid-column:1/-1;background:linear-gradient(90deg,#8a2418,#5a1a26);box-shadow:inset 0 0 0 2px #ff9d2e}#lugs .ruda b{color:#ffd35c}#lugs button.ruda small{display:block!important}@media (max-height:700px) and (orientation:portrait){#lugs .jue{padding:4px}#lugs .jue button{min-height:38px;padding-block:2px}#lugs .jue small{display:none}#lugs .jue.zon [data-zon] small{display:block;font-size:11.5px}#lugs .jue b{font-size:17px}#lugs .zon b{font-size:18px}}
+#lugs .jue{grid-column:1/-1;background:rgba(22,13,16,.88);box-shadow:inset 0 0 0 2px rgba(255,211,92,.28)}#lugs .jue button{display:block;min-height:44px;background:none;box-shadow:none;text-align:center;border-radius:23px;padding:4px 8px}#lugs .jue b{font-size:18px}#lugs .jue small{margin:0}#lugs .jue [aria-pressed=true]{background:#fff4de;color:var(--vino)}#lugs .zon{grid-template-columns:1.18fr 1fr}#lugs .zon b{font-size:20px}#lugs .zon [data-zon="0"]{color:#ffd35c}#lugs .zon [data-zon="0"][aria-pressed=true]{background:linear-gradient(180deg,#ffe394,#ffb631);color:var(--vino)}#lugs .ancha{grid-column:1/-1}#lugs .ruda{grid-column:1/-1;background:linear-gradient(90deg,#8a2418,#5a1a26);box-shadow:inset 0 0 0 2px #ff9d2e}#lugs .ruda b{color:#ffd35c}#lugs button.ruda small{display:block!important}@media (max-height:700px) and (orientation:portrait){#lugs .jue{padding:4px}#lugs .jue button{min-height:38px;padding-block:2px}#lugs .jue small{display:none}#lugs .jue.zon [data-zon] small{display:block;font-size:11.5px}#lugs .jue b{font-size:17px}#lugs .zon b{font-size:18px}}
 /* mis movimientos */
 #mios .fic{display:flex;align-items:center;gap:15px;width:100%;max-width:760px;align-self:center;line-height:1.25}#mios .fic i{flex:none;width:84px;height:84px;border-radius:50%;background:#e39a4c center/cover;box-shadow:0 0 0 3px var(--oro)}#mios .fic b{display:block;font:400 23px/1.05 var(--tit)}#mios .fic p{font-size:15px;font-weight:600;color:#ffd9a0;margin:3px 0}#mios .fic small{font-size:14px;font-weight:600;display:block}
 #bestr{display:flex;align-items:center;gap:13px;width:100%;max-width:760px;align-self:center;flex:none;min-height:68px;padding:7px 18px 7px 9px;border-radius:34px;text-align:left;border:3px solid transparent;background:linear-gradient(#4a1a29,#4a1a29) padding-box,linear-gradient(90deg,var(--siete)) border-box;line-height:1.2}#bestr em{position:relative;width:52px;height:52px;border-radius:50%;background:#fff0c6;flex:none}#bestr i{position:absolute;inset:7%;background:url(img/iconos.webp) 0 0/5400% 100% no-repeat}#bestr b{display:block;font-size:14px;color:#ffd9a0;font-weight:800}#bestr span span{font:400 21px/1.1 var(--tit)}#bestr[aria-pressed=true]{animation:late .7s infinite}#bestr[aria-pressed=true] span span{font:700 17px/1.2 Figtree,sans-serif}
@@ -382,7 +384,7 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 </style>
 <section id="torre" class="capa" hidden><div class="cab"><button id="btorv" aria-label="Volver"><i></i></button><h2 data-t="torT"></h2><div id="tormed"></div></div><p id="tord"></p><div id="torp"></div><div class="jue difs" role="group"></div><button class="pri" id="btor"></button></section>
 <section id="pausa" class="capa hoja" hidden><div><h2 data-t="pausa"></h2><button class="pri" id="bsigue" data-t="seguir"></button><button class="sec" id="bcamb" data-t="cambiarP"></button><div class="dos"><button class="sec" id="brep" data-t="repetir"></button><button class="sec" id="bsale" data-t="salir"></button></div><div class="dosop"><button class="op" id="bdif"><span data-t="difT"></span><b></b></button><button class="op" id="bbot2"><span data-t="botones"></span><b></b></button><button class="op" id="blen2"><span data-t="rep"></span><b></b></button><button class="op" id="bayu"><span data-t="ayudas"></span><b></b></button><button class="op" id="bmus2"><span data-t="musica"></span><b></b></button><button class="op" id="bson2"><span data-t="sonido"></span><b></b></button></div><button class="op" id="bcorre" hidden><span data-t="e_corre"></span></button><small class="tec" data-t="teclas"></small></div></section>
-<section id="mas" class="capa hoja" hidden><div><h2 data-t="mas"></h2><div class="bl"><h3 data-t="jueT"></h3><div id="juem"></div></div><div class="bl"><h3 data-t="difT"></h3><div class="jue difs" role="group"></div></div><div class="bl"><h3 data-t="musica"></h3><div class="jue" role="group" id="musm"></div></div><div class="dosop"><button class="op" id="bidi2"><span data-t="idiomaT"></span><b></b></button><button class="op" id="bbot"><span data-t="botones"></span><b></b></button><button class="op" id="bluz"><span data-t="luzT"></span><b></b></button><button class="op" id="blen"><span data-t="rep"></span><b></b></button><button class="op" id="bprueba"><span data-t="probar"></span></button></div><div class="dos"><button class="sec" id="bmov" data-t="mios"></button><button class="sec" id="bhis"></button></div><button class="pri" id="bmascer" data-t="listo"></button><p class="ig"><a href="https://www.instagram.com/septima_roda/" target="_blank" rel="noopener">@septima_roda</a></p><p class="autor"><span data-t="autor"></span><br><span data-t="autorG"></span></p></div></section>
+<section id="mas" class="capa hoja" hidden><div><h2 data-t="mas"></h2><div class="bl"><h3 data-t="jueT"></h3><div id="juem"></div></div><div class="bl"><h3 data-t="difT"></h3><div class="jue difs" role="group"></div></div><div class="bl"><h3 data-t="musica"></h3><div class="jue" role="group" id="musm"></div></div><div class="dosop"><button class="op" id="bidi2"><span data-t="idiomaT"></span><b></b></button><button class="op" id="bbot"><span data-t="botones"></span><b></b></button><button class="op" id="blar"><span data-t="larT"></span><b></b></button><button class="op" id="bluz"><span data-t="luzT"></span><b></b></button><button class="op" id="blen"><span data-t="rep"></span><b></b></button><button class="op" id="bprueba"><span data-t="probar"></span></button></div><div class="dos"><button class="sec" id="bmov" data-t="mios"></button><button class="sec" id="bhis"></button></div><button class="pri" id="bmascer" data-t="listo"></button><p class="ig"><a href="https://www.instagram.com/septima_roda/" target="_blank" rel="noopener">@septima_roda</a></p><p class="autor"><span data-t="autor"></span><br><span data-t="autorG"></span></p></div></section>
 <section id="fin" class="capa hoja" hidden><div><h2></h2><p class="txt"></p><div class="mon"></div><dl></dl><div id="apre" hidden><b></b><div></div></div><button class="pri" id="bfin"></button><div class="tri"><button class="sec" id="botra" data-t="otra"></button><button class="sec" id="bper" data-t="persona"></button><button class="sec" id="blug" data-t="lugares"></button></div><p class="ig"><a href="https://www.instagram.com/septima_roda/" target="_blank" rel="noopener">@septima_roda</a></p></div></section>
 
 <style>
@@ -413,34 +415,34 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 #vit button{background:linear-gradient(#ffd56e,#f3a01d);box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}#vit button:active{transform:scale(.94);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #hud :is(#ctl,.fila,#comb){transition:opacity .4s}#hud.abre :is(#ctl,.fila,#comb){opacity:0}
 </style>
-<script src="v/8842009/three.min.js"></script>
-<script src="v/8842009/guardia.js"></script>
-<script src="v/8842009/despensa.js"></script>
-<script src="v/8842009/cuerpo.js"></script>
-<script src="v/8842009/escena.js"></script>
-<script src="v/8842009/real.js"></script>
-<script src="v/8842009/espiritu.js"></script>
-<script src="v/8842009/musica.js"></script>
-<script src="v/8842009/cancion.js"></script>
-<script src="v/8842009/textos.js"></script>
-<script src="v/8842009/repertorio.js"></script>
-<script src="v/8842009/mapa.js"></script>
-<script src="v/8842009/mundo.js"></script>
-<script src="v/8842009/estilo.js"></script>
-<script src="v/8842009/pocos.js"></script>
-<script src="v/8842009/roda.js"></script>
-<script src="v/8842009/contacto.js"></script>
-<script src="v/8842009/juego.js"></script>
-<script src="v/8842009/tutor.js"></script>
-<script src="v/8842009/escuela.js"></script>
-<script src="v/8842009/saber.js"></script>
-<script src="v/8842009/personajes.js"></script>
-<script src="v/8842009/historia.js"></script>
-<script src="v/8842009/torre.js"></script>
-<script src="v/8842009/pelicula.js"></script><script src="v/8842009/campo.js"></script>
-<script src="v/8842009/lente.js"></script>
-<script src="v/8842009/sala.js"></script>
-<script src="v/8842009/linea.js"></script>
-<script src="v/8842009/charla.js"></script>
+<script src="v/8854896/three.min.js"></script>
+<script src="v/8854896/guardia.js"></script>
+<script src="v/8854896/despensa.js"></script>
+<script src="v/8854896/cuerpo.js"></script>
+<script src="v/8854896/escena.js"></script>
+<script src="v/8854896/real.js"></script>
+<script src="v/8854896/espiritu.js"></script>
+<script src="v/8854896/musica.js"></script>
+<script src="v/8854896/cancion.js"></script>
+<script src="v/8854896/textos.js"></script>
+<script src="v/8854896/repertorio.js"></script>
+<script src="v/8854896/mapa.js"></script>
+<script src="v/8854896/mundo.js"></script>
+<script src="v/8854896/estilo.js"></script>
+<script src="v/8854896/pocos.js"></script>
+<script src="v/8854896/roda.js"></script>
+<script src="v/8854896/contacto.js"></script>
+<script src="v/8854896/juego.js"></script>
+<script src="v/8854896/tutor.js"></script>
+<script src="v/8854896/escuela.js"></script>
+<script src="v/8854896/saber.js"></script>
+<script src="v/8854896/personajes.js"></script>
+<script src="v/8854896/historia.js"></script>
+<script src="v/8854896/torre.js"></script>
+<script src="v/8854896/pelicula.js"></script><script src="v/8854896/campo.js"></script>
+<script src="v/8854896/lente.js"></script>
+<script src="v/8854896/sala.js"></script>
+<script src="v/8854896/linea.js"></script>
+<script src="v/8854896/charla.js"></script>
 </body>
 </html>
