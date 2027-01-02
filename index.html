@@ -57,7 +57,7 @@ h1,h2,h3{font-family:var(--tit);font-weight:400;line-height:1.05;margin:0;text-w
 #iris{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;display:none}
 #bandas{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;visibility:hidden;transition:visibility 0s .24s}#bandas.on{visibility:visible;transition-delay:0s}#bandas i{position:absolute;left:0;right:0;height:14vh;background:rgba(6,3,5,.94);transform:translateY(-101%);transition:transform .22s cubic-bezier(.2,.8,.3,1)}#bandas i+i{top:auto;bottom:0;height:19vh;transform:translateY(101%)}#bandas.on i{transform:none}@media(orientation:landscape){#bandas i{height:10vh}#bandas i+i{height:10vh}}#iris::before{content:'';position:absolute;inset:0;padding:9px;background:conic-gradient(from 210deg,var(--siete),#ff3b46);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}#iris::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 70px rgba(255,90,220,.42),inset 0 0 26px rgba(80,200,255,.45)}
 </style>
-<div id="carga" class="capa"><img src="img/logo.webp" alt="7ma Roda Capoeira" width="640" height="442"><div class="barra" role="progressbar" aria-label="Carga"><i id="cb" data-kb="709"></i></div><p id="ct">Armando la roda</p><button id="bempieza" class="pri" hidden>Toca para empezar</button><div class="idis" role="group"></div><small id="autor"><span data-t="autor">Creador: Marco Marchant Muñoz (Instructor Monark)</span> <span data-t="autorG">Centro Cultural y Deportivo Biriba Nativa</span></small></div>
+<div id="carga" class="capa"><img src="img/logo.webp" alt="7ma Roda Capoeira" width="640" height="442"><div class="barra" role="progressbar" aria-label="Carga"><i id="cb" data-kb="712"></i></div><p id="ct">Armando la roda</p><button id="bempieza" class="pri" hidden>Toca para empezar</button><div class="idis" role="group"></div><small id="autor"><span data-t="autor">Creador: Marco Marchant Muñoz (Instructor Monark)</span> <span data-t="autorG">Centro Cultural y Deportivo Biriba Nativa</span></small></div>
 <script>
 /* lo primero se pide altiro, mientras llegan los programas; y la barra avanza a medida que llegan */
 (function(){var l='';try{l=JSON.parse(localStorage.getItem('septima-roda-juego')||'{}').idi||''}catch(e){}
@@ -161,9 +161,23 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 /* para qué sirve el golpe: abajo a la izquierda, donde no tapa a nadie */
 @media (orientation:portrait){#hud:has(#ctl.po) #paraq{left:max(14px,env(safe-area-inset-left,0px));transform:none;text-align:left;bottom:calc(var(--ab) + 136px)!important;max-width:200px;padding:7px 13px 8px}#hud:has(#paraq.on) #cad{opacity:0}}
 #cad .ok::after{content:'';position:absolute;left:5px;top:2px;width:3.5px;height:7px;border:solid #1d8a35;border-width:0 2.6px 2.6px 0;transform:rotate(42deg)}
-/* todos los de un tipo, para elegir */
-#fan{--k:#f7b733;--o:#7a3d12;position:absolute;right:-6px;bottom:138px;width:min(330px,calc(100vw - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:10px 4px;padding:14px 10px 12px;border-radius:24px;background:rgba(22,13,16,.94);box-shadow:0 0 0 3px var(--k),0 16px 40px rgba(20,5,10,.6);pointer-events:auto;touch-action:none;z-index:4;animation:abre_ .16s ease-out}#fan.r{--k:#e2563a;--o:#741d14}#fan.f{--k:#1fae8c;--o:#0b4d43}@keyframes abre_{0%{transform:translateY(12px) scale(.94);opacity:0}}
-#fan button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:800;line-height:1.05;text-align:center;touch-action:none}#fan em{position:relative;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 50% 36%,var(--k),var(--o) 80%);box-shadow:0 0 0 2px var(--k)}#fan em i{position:absolute;inset:4%;background:url(img/golpes.webp) 0 0/900% 600% no-repeat;filter:drop-shadow(0 2px 2px rgba(20,5,10,.5))}#fan .va em{box-shadow:0 0 0 4px #fff4de,0 0 20px 5px var(--k);transform:scale(1.1)}
+/* la rueda para elegir: cada movimiento en su lado, el nombre al medio */
+#fan{--k:#f7b733;--o:#7a3d12;position:absolute;left:50%;bottom:92px;width:min(306px,calc(100vw - 22px));aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(16,10,14,.94) 0 29%,rgba(16,10,14,.80) 30% 100%);box-shadow:0 0 0 2.5px var(--k),0 16px 44px rgba(10,4,8,.55);pointer-events:auto;touch-action:none;z-index:4;animation:rueda_ .14s ease-out}
+@keyframes rueda_{from{opacity:0;transform:translateX(-50%) scale(.86)}}
+#fan.r{--k:#e2563a;--o:#741d14}#fan.f{--k:#1fae8c;--o:#0b4d43}
+#fan>button{position:absolute;width:66px;margin:-33px 0 0 -33px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11.5px;font-weight:800;line-height:1.02;text-align:center;touch-action:none;color:#fff4de;text-shadow:0 1px 2px #000,0 0 5px #000;transition:transform .09s}
+#fan:not(.mu)>button{width:92px;margin:-46px 0 0 -46px;font-size:14px;gap:4px}
+#fan em{position:relative;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 50% 36%,var(--k),var(--o) 84%);box-shadow:0 0 0 1.5px rgba(255,244,222,.35)}#fan:not(.mu) em{width:64px;height:64px}
+#fan em i{position:absolute;inset:4%;background:url(img/golpes.webp) 0 0/900% 600% no-repeat;filter:drop-shadow(0 2px 2px rgba(20,5,10,.5))}
+#fan .hoy em{box-shadow:0 0 0 2.5px #fff4de}#fan .va{transform:scale(1.22);z-index:2}#fan .va em{box-shadow:0 0 0 3px #fff4de,0 0 18px 5px var(--k)}
+#fan .falta{opacity:.62}#fan .falta em{filter:grayscale(1) brightness(.72)}#fan .falta em::after{content:'';position:absolute;right:-4px;bottom:-2px;width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 9V6.500a4 4 0 0 1 8 0V9' fill='none' stroke='%23fff4de' stroke-width='2.400'/%3E%3Crect x='4' y='8.500' width='12' height='9' rx='2.200' fill='%23fff4de'/%3E%3C/svg%3E") center/100% no-repeat}
+#eje{position:absolute;left:29%;right:29%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;color:#fff4de}
+#eje b{font:400 20px/1.02 var(--tit);color:#ffd35c}#eje small{font-size:11.5px;line-height:1.18;font-weight:600;text-wrap:balance}#eje small:empty{display:none}#eje button{padding:7px 12px;border-radius:14px;font-size:12.5px;font-weight:800;background:rgba(255,244,222,.16);color:#fff4de}
+#poc.elige>button{opacity:.30!important}
+/* el botón azul también es la palanca: unas puntas le avisan al dedo que se puede arrastrar */
+#poc [data-p=e]::after{content:'';position:absolute;inset:-13px;pointer-events:none;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 130'%3E%3Cg fill='%239fd8ff' stroke='%23101c30' stroke-width='1.500' stroke-linejoin='round'%3E%3Cpath d='M65 1l8 9H57zM129 65l-9 8V57zM1 65l9 8V57z'/%3E%3C/g%3E%3C/svg%3E") center/100% no-repeat;transition:opacity .2s}
+#poc.guia [data-p=e]::after,#poc[data-tu] [data-p=e]::after,#hud:has([data-l]:not([data-l=""])) [data-p=e]::after{opacity:0}
+#poc [data-p=e] em{transition:transform .10s ease-out}#poc .anda em{transform:translate(var(--mx,0),var(--my,0)) scale(.90)!important;box-shadow:inset 0 0 0 2px #fff,0 0 0 3px var(--h),0 0 26px 6px var(--k)}
 /* en la lección aparecen de a poco */
 #poc[data-l=e]>:not([data-p=e]),#poc[data-l=a]>[data-p=e]{visibility:hidden}
 @media (max-width:374px){#poc :is([data-p=e],[data-p=g]){--d:100px}#poc [data-p=r]{--d:74px;right:110px}#poc [data-p=f]{--d:74px;right:74px;bottom:102px}#poc [data-p=t]{bottom:130px}}
@@ -397,7 +411,7 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 @media (max-height:480px) and (orientation:landscape){
 .pri,.sec{min-height:46px;font-size:19px}
 #menu{display:block;background:linear-gradient(90deg,rgba(27,16,19,0) 42%,rgba(27,16,19,.86) 60%,rgba(27,16,19,.95) 74%)}#menu .cab{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:calc(47vw + 30px);top:var(--ar)}#menu .cab img{width:112px}#vit{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:calc(47vw + 30px);top:88px;bottom:40px;margin:0}#menu .pie{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:var(--ar);bottom:var(--ab);width:47vw;max-width:none;gap:8px;align-content:center}#mfic{text-align:left}#mfic b{font-size:36px}#mfic small{display:inline;font-size:14px}#mfic span{font-size:13.5px;margin-top:1px}#mret{margin:0;padding:6px 4px 4px}#mret button{line-height:1.2}#mret i{width:54px;height:54px}#mret button{width:64px;font-size:12px;gap:5px}#mele b{font-size:18px}#bquien{min-height:32px}
-#hud .fila{max-width:900px;justify-content:flex-end;height:0;align-items:flex-start}#hud{--ba:calc(var(--ar) + 58px)}#hud #ber{position:absolute;top:calc(var(--ar) + 58px);left:max(8px,env(safe-area-inset-left,0px));width:168px;height:52px}#hud.enlec #ber{top:calc(var(--ar) + 2px);left:50%;transform:translateX(-50%);width:30vw}#comb{position:absolute;bottom:calc(var(--ab) + 8px);left:50%;translate:-50% 0;margin:0}#voz{font-size:30px!important}#lenta{--lw:108px;top:calc(var(--ar) + 109px)}#paraq{bottom:calc(var(--ab) + 6px)}#cartel{top:20%}#cartel h2{font-size:44px}#cartel.riri h2{font-size:30px}#combo{top:calc(var(--ar) + 118px)}#viene{bottom:134px}#oir{top:calc(var(--ar) + 60px)}#carga img{width:min(210px,52vh)}#ctl{max-width:none;margin-top:auto;grid-template-columns:140px minmax(0,1fr)}#ctl.po{max-width:none;height:206px}#poc :is([data-p=e],[data-p=g]){--d:104px}#poc [data-p=r]{--d:78px;right:116px}#poc [data-p=f]{--d:78px;right:76px;bottom:106px}#poc [data-p=t]{--d:74px;bottom:134px;right:-6px}#cad{bottom:138px}#fan{bottom:112px}#mov{width:min(260px,32vw);justify-self:end;gap:4px 3px}#mov button{min-height:55px}#mov em{width:40px;height:40px}#canta{bottom:calc(var(--ab) + 64px)}#lugs{margin:0;width:44vw;align-self:flex-end;gap:7px;margin-top:auto}#lugs button{min-height:46px}#lugs b{font-size:17px}#ruta .cred{width:44vw;align-self:flex-end;font-size:10.5px}#mnom{bottom:8%}#mnom b{font-size:60px}#linq{top:calc(var(--ar) + 60px)}#ruta .cred{display:none}
+#hud .fila{max-width:900px;justify-content:flex-end;height:0;align-items:flex-start}#hud{--ba:calc(var(--ar) + 58px)}#hud #ber{position:absolute;top:calc(var(--ar) + 58px);left:max(8px,env(safe-area-inset-left,0px));width:168px;height:52px}#hud.enlec #ber{top:calc(var(--ar) + 2px);left:50%;transform:translateX(-50%);width:30vw}#comb{position:absolute;bottom:calc(var(--ab) + 8px);left:50%;translate:-50% 0;margin:0}#voz{font-size:30px!important}#lenta{--lw:108px;top:calc(var(--ar) + 109px)}#paraq{bottom:calc(var(--ab) + 6px)}#cartel{top:20%}#cartel h2{font-size:44px}#cartel.riri h2{font-size:30px}#combo{top:calc(var(--ar) + 118px)}#viene{bottom:134px}#oir{top:calc(var(--ar) + 60px)}#carga img{width:min(210px,52vh)}#ctl{max-width:none;margin-top:auto;grid-template-columns:140px minmax(0,1fr)}#ctl.po{max-width:none;height:206px}#poc :is([data-p=e],[data-p=g]){--d:104px}#poc [data-p=r]{--d:78px;right:116px}#poc [data-p=f]{--d:78px;right:76px;bottom:106px}#poc [data-p=t]{--d:74px;bottom:134px;right:-6px}#cad{bottom:138px}#fan{bottom:8px;width:min(330px,calc(100vh - 20px))}#mov{width:min(260px,32vw);justify-self:end;gap:4px 3px}#mov button{min-height:55px}#mov em{width:40px;height:40px}#canta{bottom:calc(var(--ab) + 64px)}#lugs{margin:0;width:44vw;align-self:flex-end;gap:7px;margin-top:auto}#lugs button{min-height:46px}#lugs b{font-size:17px}#ruta .cred{width:44vw;align-self:flex-end;font-size:10.5px}#mnom{bottom:8%}#mnom b{font-size:60px}#linq{top:calc(var(--ar) + 60px)}#ruta .cred{display:none}
 #sala{flex-direction:row;flex-wrap:wrap}#sala .hojab{margin:0;width:46vw;margin-left:auto;border-radius:24px 24px 0 0;max-height:calc(100vh - 84px);align-self:flex-end}#sala .gir{display:none}#escs button{min-height:136px}#coro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px 22px;align-content:start;justify-items:stretch}#coro[hidden]{display:none!important}#coro .cab,#coro .cab+.nota{grid-column:1/-1}#coro .ver{grid-column:1;grid-row:3/8;gap:5px}#coro .ver li{padding:4px 14px 8px}#coro .ver b{font-size:21px}#coro .chi{display:none}#bresp{min-height:70px}#pulso{display:grid;grid-template-columns:1fr auto;align-content:start}#pulso .cab{grid-column:1/-1}#pmon{width:150px;grid-row:2/5;grid-column:2;margin:0 20px}#pulso[hidden]{display:none!important}#berim{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:start;justify-content:center;gap:9px 16px}#berim[hidden]{display:none!important}#berim #toques{justify-self:end}#berim :is(#patr,#berd,#cuerdas,.par,.en){grid-column:1/-1;justify-self:center}#berim #cuerdas{order:2}#berim .par{order:3}#berim .en{order:4}#berim #cuerdas button{min-height:84px;padding-block:6px}#berim .sec,#berim .par button{min-height:42px}
 #lt{margin-top:66px}#lt p{font-size:16px}
 #torre:not([hidden]){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto auto 1fr auto auto;gap:8px 26px;align-items:start}#torre>*{max-width:none}#torre #torp{grid-area:1/1/6/2;height:100%;align-self:stretch}#torre .cab{grid-area:1/2}#tord{grid-area:2/2}#torre .difs{grid-area:4/2}#btor{grid-area:5/2}
@@ -415,34 +429,34 @@ window.BARRA=setInterval(function(){v+=v<o?(o-v)*.2:navigator.onLine!==false&&Da
 #vit button{background:linear-gradient(#ffd56e,#f3a01d);box-shadow:0 6px 18px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}#vit button:active{transform:scale(.94);box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #hud :is(#ctl,.fila,#comb){transition:opacity .4s}#hud.abre :is(#ctl,.fila,#comb){opacity:0}
 </style>
-<script src="v/8854896/three.min.js"></script>
-<script src="v/8854896/guardia.js"></script>
-<script src="v/8854896/despensa.js"></script>
-<script src="v/8854896/cuerpo.js"></script>
-<script src="v/8854896/escena.js"></script>
-<script src="v/8854896/real.js"></script>
-<script src="v/8854896/espiritu.js"></script>
-<script src="v/8854896/musica.js"></script>
-<script src="v/8854896/cancion.js"></script>
-<script src="v/8854896/textos.js"></script>
-<script src="v/8854896/repertorio.js"></script>
-<script src="v/8854896/mapa.js"></script>
-<script src="v/8854896/mundo.js"></script>
-<script src="v/8854896/estilo.js"></script>
-<script src="v/8854896/pocos.js"></script>
-<script src="v/8854896/roda.js"></script>
-<script src="v/8854896/contacto.js"></script>
-<script src="v/8854896/juego.js"></script>
-<script src="v/8854896/tutor.js"></script>
-<script src="v/8854896/escuela.js"></script>
-<script src="v/8854896/saber.js"></script>
-<script src="v/8854896/personajes.js"></script>
-<script src="v/8854896/historia.js"></script>
-<script src="v/8854896/torre.js"></script>
-<script src="v/8854896/pelicula.js"></script><script src="v/8854896/campo.js"></script>
-<script src="v/8854896/lente.js"></script>
-<script src="v/8854896/sala.js"></script>
-<script src="v/8854896/linea.js"></script>
-<script src="v/8854896/charla.js"></script>
+<script src="v/8856690/three.min.js"></script>
+<script src="v/8856690/guardia.js"></script>
+<script src="v/8856690/despensa.js"></script>
+<script src="v/8856690/cuerpo.js"></script>
+<script src="v/8856690/escena.js"></script>
+<script src="v/8856690/real.js"></script>
+<script src="v/8856690/espiritu.js"></script>
+<script src="v/8856690/musica.js"></script>
+<script src="v/8856690/cancion.js"></script>
+<script src="v/8856690/textos.js"></script>
+<script src="v/8856690/repertorio.js"></script>
+<script src="v/8856690/mapa.js"></script>
+<script src="v/8856690/mundo.js"></script>
+<script src="v/8856690/estilo.js"></script>
+<script src="v/8856690/pocos.js"></script>
+<script src="v/8856690/roda.js"></script>
+<script src="v/8856690/contacto.js"></script>
+<script src="v/8856690/juego.js"></script>
+<script src="v/8856690/tutor.js"></script>
+<script src="v/8856690/escuela.js"></script>
+<script src="v/8856690/saber.js"></script>
+<script src="v/8856690/personajes.js"></script>
+<script src="v/8856690/historia.js"></script>
+<script src="v/8856690/torre.js"></script>
+<script src="v/8856690/pelicula.js"></script><script src="v/8856690/campo.js"></script>
+<script src="v/8856690/lente.js"></script>
+<script src="v/8856690/sala.js"></script>
+<script src="v/8856690/linea.js"></script>
+<script src="v/8856690/charla.js"></script>
 </body>
 </html>

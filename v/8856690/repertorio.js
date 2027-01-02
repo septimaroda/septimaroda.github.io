@@ -1,13 +1,13 @@
 'use strict';
 /* El repertorio de cada jugador: con qué parte según su grado, qué aprende al ganar, su truco especial y su don.
    El grado no cambia nunca dentro del juego: ese se lo entrega su mestre. Lo que crece son los movimientos y la práctica. */
-const GB=['frente','queixada','armada','bencao','martelo','compasso','rasteira','gancho','rodado','solta','chapa','costas','tesoura','arco'],
+const GB=['martelo','bencao','chapa','frente','queixada','armada','rasteira','compasso','banda','gancho','rodado','costas','solta','tesoura','arco'],
  FB=['au','role','macaco','mortal','raiz','banan','sdobrado','batido','rins','semmao','macalat','piao','seca','aufe','aucostas','dupla','mariposa','troca','lua','parafuso','bandeira','moinho','relogio','helico','piaocab','pirueta'],
  /* el juego de Angola: bajo, con las manos en el suelo y sin mortales */
- GA=['frente','compasso','rasteira','bencao','costas','tesoura'],FA=['aufe','role','rins','banan'],ANG=[...GA,...FA],
- PREG=['martelo','armada','rasteira','rodado','compasso','gancho','queixada','solta','chapa','frente','bencao','arco','tesoura','costas'],
+ GA=['frente','compasso','rasteira','bencao','costas','tesoura','banda'],FA=['aufe','role','rins','banan'],ANG=[...GA,...FA],
+ PREG=['martelo','armada','rasteira','rodado','compasso','gancho','queixada','solta','chapa','frente','bencao','arco','tesoura','banda','costas'],
  PREF=['mortal','raiz','parafuso','dupla','seca','sdobrado','mariposa','batido','lua','macaco','bandeira','semmao','helico','piao','pirueta','macalat','piaocab','relogio','moinho','aucostas','au','banan','rins','troca','role','aufe'];
-const RANGO={n:1,N:1,a:2,s:2,v:2,t:2,d:3,u:3,D:3,e:3,o:4,f:4,i:5,I:5,w:5,p:6,P:6,c:7,m:8,L:8},BASE_N=[,[5,3],[6,5],[7,6],[8,8],[9,10],[10,13],[12,16],[14,20]];
+const RANGO={n:1,N:1,a:2,s:2,v:2,t:2,d:3,u:3,D:3,e:3,o:4,f:4,i:5,I:5,w:5,p:6,P:6,c:7,m:8,L:8},/* los golpes de la base los saben todos: martelo, bênção, chapa, las medias lunas, queixada, armada y rasteira */BASE_N=[,[7,3],[8,5],[9,6],[10,8],[12,10],[13,13],[15,16],[15,20]];
 const esGolpe=g=>!!GOLPES[g],rango=k=>{const g=quienEs(k);return g&&g.g?RANGO[g.g]:1},maestria=k=>(rango(k)-1)/7;
 const esA=k=>{const g=quienEs(k);return!!(g&&g.e==='a')};
 /* con qué movimientos parte cada uno */
@@ -18,7 +18,7 @@ function sabe(k){const s=new Set([...base(k),truco(k),...secuDe(k),...ficha(k).a
 const faltan=k=>{const s=sabe(k);return[...GB,...FB].filter(m=>!s.includes(m))};
 const orden=L=>[...L.filter(esGolpe),...L.filter(m=>!esGolpe(m))];
 /* los diez botones de tu turno: los que elegiste, o una mano armada según lo que sabe el jugador */
-function botonesDe(k,angola){if(angola)return[...GA,...faDe(k)];const s=sabe(k),m=(ficha(k).mios||[]).filter(x=>s.includes(x));if(m.length>=4)return orden(m).slice(0,10);
+function botonesDe(k,angola){if(angola)return[...GA.slice(0,6),...faDe(k)];const s=sabe(k),m=(ficha(k).mios||[]).filter(x=>s.includes(x));if(m.length>=4)return orden(m).slice(0,10);
   /* primero su secuencia, después lo que le gusta a su manera de jugar */const t=truco(k),z=familia(k),q=secuDe(k),arma=(P,n,gu)=>{const L=[...new Set([...q.filter(x=>P.includes(x)),...gu,...P])].filter(x=>s.includes(x)&&P.includes(x)),r=L.slice(0,n);if(P.includes(t)&&!r.includes(t))r[Math.min(r.length,n)-1]=t;return r};const g=arma(PREG,5,GUSTA[z]),f=arma(PREF,5,GUSTAF[z]);
   for(const x of s)if(g.length+f.length<10&&!g.includes(x)&&!f.includes(x))(esGolpe(x)?g:f).push(x);return[...g,...f]}
 /* la práctica: cada movimiento hecho justo en el pulso cuenta; con diez, treinta y ochenta gana una marca y quita un poco más de vida */
